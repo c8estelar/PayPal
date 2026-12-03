@@ -11,8 +11,8 @@
             <div class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center">
                 <img src="assets/img/PayPal.svg" alt="PayPal Logo" class="mx-auto mb-6">
 
-                <form action=""> <!-- ========== formulario Debe separarse por secciones visibles en pantalla ========== -->
-                    <section>
+                <form action="" id="regisForm"> <!-- ========== formulario Debe separarse por secciones visibles en pantalla ========== -->
+                    <section data-step class="" >
                         <label for="email">Correo electrónico</label>
                         <input
                             type="email"
@@ -28,7 +28,7 @@
                             Siguiente
                         </button>
                     </section>
-                    <section>
+                    <section data-step class="hidden">
                         <label for="name">Nombre Completo</label>
                         <input
                             type="text"
@@ -44,7 +44,7 @@
                             Siguiente
                         </button>
                     </section>
-                    <section>
+                    <section data-step class="hidden">
                         <label for="date">fecha de nacimiento</label>
                         <input
                             type="date"
@@ -59,7 +59,7 @@
                             Siguiente
                         </button>
                     </section>
-                    <section>
+                    <section data-step class="hidden">
                         <label for="document">Numero de documento</label>
                         <input
                             type="text"
@@ -75,7 +75,7 @@
                             Siguiente
                         </button>
                     </section>
-                    <section>
+                    <section data-step class="hidden">
                         <label for="number">Numero de telefono</label>
                         <input
                             type="number"
@@ -91,7 +91,7 @@
                             Siguiente
                         </button>
                     </section>
-                    <section>
+                    <section data-step class="hidden">
                         <label for="password">Contrasena</label>
                         <input
                             type="password"
@@ -109,5 +109,6 @@
                 </form>
             </div>
         </main>
+        <script src="assets/js/register.js"></script>
     </body>
 </html>
