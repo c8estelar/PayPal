@@ -1,61 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>   
-    <title>Inicie sesión en su cuenta de Paypal</title>
-</head>
-<body>
-    <div class="grid place-items-center min-h-screen">
-        <div class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center">
-            <!--<img src="paypal-logo.png" alt="PayPal Logo" class="mx-auto mb-6"> ESTA LÍNEA SE ACTIVA CUANDO ESTÉ INGRESADO EL LOGO DE PAYPAL-->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.tailwindcss.com"></script>   
+        <title>Inicie sesión en su cuenta de Paypal</title>
+    </head>
+    <body>
+        <main class="grid place-items-center min-h-screen">
+            <div class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center">
+                <img src="assets/img/PayPal.svg" alt="PayPal Logo" class="mx-auto mb-6">
 
-            <form action="">
 
-                <input type="text" placeholder="Correo electrónico o número de teléfono"
-                    class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <a href="#" class="block font-semibold mt-5 mb-4 text-blue-500 hover:text-blue-700">¿Olvidó su correo
-                    electrónico?</a>
 
-                <button
-                    class="block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    Siguiente
-                </button>
+                
+                <form action=""> 
 
-                <div class="flex items-center my-6">
-                    <div class="flex-1 h-px bg-gray-300"></div>
-                    <span class="px-4 text-sm font-semibold text-gray-600">o</span>
-                    <div class="flex-1 h-px bg-gray-300"></div>
-                </div>
+                    <input
+                        type="text"
+                        placeholder="Correo electrónico o número de teléfono"
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                    <a href="#" class="block font-semibold mt-5 mb-4 text-blue-500 hover:text-blue-700">¿Olvidó su correo
+                        electrónico?</a>
 
-                <button
+                    <button
+                        class="block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                        Siguiente
+                    </button>
+
+                    <div class="flex items-center my-6">
+                        <div class="flex-1 h-px bg-gray-300"></div>
+                        <span class="px-4 text-sm font-semibold text-gray-600">o</span>
+                        <div class="flex-1 h-px bg-gray-300"></div>
+                    </div>
+
+                    <button
                     class="block mx-auto mt-7 bg-white border border-gray-900 hover:text-blue-700 hover:border-blue-700 text-black font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    Registrarse
-                </button> <!--Este botón debe abrir el modal que se mencionó, que contiene el formulario de registro-->
+                        <a href="register.html">Registrarse</a>
+                    </button>
 
-            </form>
+                </form>
 
-            <div class="flex justify-between flex-wrap text-sm gap-1 mt-6">
-                <select name="país" id="" class="w-6">
-                    <option value="">banderita col</option>
-                    <option value="">banderita otro pais</option>
-                    <option value="">banderita tercer pais</option>
-                </select>
+                <div class="flex justify-between flex-wrap text-sm gap-1 mt-6">
+                    <select name="país" id="" class="w-6">
+                        <option value="">banderita col</option>
+                        <option value="">banderita otro pais</option>
+                        <option value="">banderita tercer pais</option>
+                    </select>
 
-                <a href="">Español</a>
-                <a href="">English</a>
-                <a href="">Français</a>
-                <a href="">中文</a>
+                    <a href="">Español</a>
+                    <a href="">English</a>
+                    <a href="">Français</a>
+                    <a href="">中文</a>
+                </div>
             </div>
-        </div>
-    </div>
+        </main>
 
-    <div class="flex justify-between flex-wrap gap-1 text-sm">
-        <a href="">Contáctenos</a>
-        <a href="">Privacidad</a>
-        <a href="">Acuerdos legales</a>
-        <a href="">En todo el mundo</a>
-    </div>
-</body>
+        <div class="flex justify-between flex-wrap gap-1 text-sm">
+            <a href="">Contáctenos</a>
+            <a href="">Privacidad</a>
+            <a href="">Acuerdos legales</a>
+            <a href="">En todo el mundo</a>
+        </div>
+    </body>
 </html>
