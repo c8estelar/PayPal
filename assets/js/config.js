@@ -4,3 +4,4 @@ export const endpoints ={
     cuentas: "/cuentas",
     transacciones: "/transacciones"
 }
+export const SESSION_KEY = 'currentSession'
