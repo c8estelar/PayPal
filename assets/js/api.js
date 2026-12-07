@@ -26,3 +26,18 @@ async function registrarUsuarios() {
         console.error("Error en POST:", error);
     }
 }
+async function crearCuentas(cuenta) {
+        try {
+        const res = await fetch(`${API_URL}${endpoints.cuentas}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(cuenta),
+        });
+        const data = await res.json();
+    } catch (error) {
+        console.error("Error en POST:", error);
+    }
+    
+}
