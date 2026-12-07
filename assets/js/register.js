@@ -26,8 +26,8 @@ function getValidationError(step) {
                 : "Ingresa un nombre válido, sin números ni símbolos.";
         case 2: {
             const now = new Date();
-            const today = [
-                now.getFullYear(),
+            const minAdultDate = [
+                now.getFullYear() - 18,
                 String(now.getMonth() + 1).padStart(2, "0"),
                 String(now.getDate()).padStart(2, "0"),
             ].join("-");
@@ -39,9 +39,16 @@ function getValidationError(step) {
                 birthDate.getFullYear() === year &&
                 birthDate.getMonth() === month - 1 &&
                 birthDate.getDate() === day;
-            return isValidDate && value <= today
-                ? ""
-                : "Ingresa una fecha de nacimiento válida que no sea futura.";
+
+            if (!isValidDate){
+                return "Ingresa una fecha de nacimiento válida.";
+            }
+            
+            if (value > minAdultDate){
+                return "Debes tener al menos 18 años. Para crear una cuenta de Paypal siendo menor de edad, por favor dirigirse a las oficinas más cercanas con un adulto a cargo"
+            }
+
+            return "";
         }
         case 3:
             return /^\d{6,10}$/.test(value)
