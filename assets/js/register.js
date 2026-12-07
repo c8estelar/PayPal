@@ -1,28 +1,95 @@
-const buttonSend = document.querySelectorAll('.btn-send')
-const steps = document.querySelectorAll('[data-step]')
-const regisForm = document.getElementById('regisForm')
-let ActualStep = 0
+import { formSteps, showSteps } from "./steps.js";
 
-regisForm.addEventListener("submit", async (event)=> {
-    event.preventDefault();
-    const formData = new FormData(regisForm);
-    const Usuarios = Object.fromEntries(formData.entries()) //Registro usuarios
-    console.log(Usuarios)
-})
+const regisForm = document.getElementById("regisForm");
+const fields = [
+    document.getElementById("email"),
+    document.getElementById("name"),
+    document.getElementById("date"),
+    document.getElementById("document"),
+    document.getElementById("number"),
+    document.getElementById("password"),
+];
 
-function ShowSteps(i){
-    steps.forEach((step, idx) => {
-        step.classList.toggle('hidden', idx!== i)
-    });
-    ActualStep = i
+function getValidationError(step) {
+    const value = fields[step].value.trim();
 
+    if (!value) return "Este campo es obligatorio.";
+
+    switch (step) {
+        case 0:
+            return fields[step].validity.valid
+                ? ""
+                : "Ingresa un correo electrónico válido.";
+        case 1:
+            return /^[\p{L}][\p{L}\s'-]*$/u.test(value) && value.length >= 3
+                ? ""
+                : "Ingresa un nombre válido, sin números ni símbolos.";
+        case 2: {
+            const now = new Date();
+            const today = [
+                now.getFullYear(),
+                String(now.getMonth() + 1).padStart(2, "0"),
+                String(now.getDate()).padStart(2, "0"),
+            ].join("-");
+            const [year, month, day] = value.split("-").map(Number);
+            const birthDate = new Date(year, month - 1, day);
+            const isValidDate =
+                /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+                !Number.isNaN(birthDate.getTime()) &&
+                birthDate.getFullYear() === year &&
+                birthDate.getMonth() === month - 1 &&
+                birthDate.getDate() === day;
+            return isValidDate && value <= today
+                ? ""
+                : "Ingresa una fecha de nacimiento válida que no sea futura.";
+        }
+        case 3:
+            return /^\d{6,10}$/.test(value)
+                ? ""
+                : "El documento debe tener entre 6 y 10 dígitos.";
+        case 4:
+            return /^3\d{9}$/.test(value)
+                ? ""
+                : "Ingresa un celular colombiano de 10 dígitos que empiece por 3.";
+        case 5:
+            return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(value)
+                ? ""
+                : "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula, número y símbolo.";
+        default:
+            return "";
+    }
 }
 
+function showValidationError(message) {
+    Swal.fire({
+        icon: "warning",
+        title: "Revisa tus datos",
+        text: message,
+        confirmButtonText: "Entendido",
+    });
+}
 
-buttonSend.forEach(btn => {
-    btn.addEventListener('click', (event)=>{
-        if(ActualStep < steps.length -1){
-            ShowSteps(ActualStep + 1)
-        }
-    })
+formSteps((step) => {
+    const error = getValidationError(step);
+    if (error) showValidationError(error);
+    return !error;
 });
+
+regisForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    for (let step = 0; step < fields.length; step += 1) {
+        const error = getValidationError(step);
+        if (error) {
+            showSteps(step);
+            showValidationError(error);
+            fields[step].focus();
+            return;
+        }
+    }
+
+    const formData = new FormData(regisForm);
+    const usuarios = Object.fromEntries(formData.entries()); // AQUÍ ESTÁ EL REGISTRO
+    console.log(usuarios);
+});
+
