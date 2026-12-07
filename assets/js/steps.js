@@ -7,12 +7,13 @@ export function showSteps(i) {
     });
     actualStep = i;
 }
-export function formSteps() {
+export function formSteps(validateStep) {
     buttonSend.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            if (actualStep < steps.length - 1) {
-                showSteps(actualStep + 1);
-            }
+        btn.addEventListener("click", (event) => {
+            if (actualStep >= steps.length - 1) return;
+            event.preventDefault();
+            if (validateStep && !validateStep(actualStep)) return;
+            showSteps(actualStep + 1);
         });
     });
 }
