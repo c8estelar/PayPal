@@ -12,7 +12,7 @@ export async function indexUsuarios(campo, valor) {
         return [];
     }
 }
-async function registrarUsuarios() {
+export async function registrarUsuarios() {
     try {
         const res = await fetch(`${API_URL}${endpoints.usuarios}`, {
             method: "POST",
@@ -26,7 +26,7 @@ async function registrarUsuarios() {
         console.error("Error en POST:", error);
     }
 }
-async function crearCuentas(cuenta) {
+export async function crearCuentas(cuenta) {
         try {
         const res = await fetch(`${API_URL}${endpoints.cuentas}`, {
             method: "POST",
@@ -41,3 +41,22 @@ async function crearCuentas(cuenta) {
     }
     
 }
+export async function borrarCuentas(id) {
+        try {
+        const res = await fetch(`${API_URL}${endpoints.cuentas}/${id}`, {
+            method: "DELETE",
+        });
+    } catch (error) {
+        console.error("Error en POST:", error);
+    }
+}
+export async function borrarUsuarios(id) {
+        try {
+        const res = await fetch(`${API_URL}${endpoints.usuarios}/${id}`, {
+            method: "DELETE",
+        });
+    } catch (error) {
+        console.error("Error en POST:", error);
+    }
+}
+
