@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
             <div class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center">
                 <img src="assets/img/PayPal.svg" alt="PayPal Logo" class="mx-auto mb-6">
 
-                <form action="" id="regisForm"> <!-- ========== formulario Debe separarse por secciones visibles en pantalla ========== -->
+                <form action="" id="regisForm" novalidate>
                     <section data-step class="" >
                         <label for="email">Correo electrónico</label>
                         <input
@@ -19,10 +19,12 @@
                             id="email"
                             placeholder="Correo electrónico"
                             name="email"
+                            required
                             class=" w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                         
                         <button
+                            type="button"
                             class=" btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                             Siguiente
@@ -35,10 +37,12 @@
                             id="name"
                             placeholder="Nombre completo"
                             name="name"
+                            required
                             class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                         
                         <button
+                            type="button"
                             class=" btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                             Siguiente
@@ -50,10 +54,12 @@
                             type="date"
                             id="date"
                             name="date"
+                            required
                             class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                         
                         <button
+                            type="button"
                             class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                             Siguiente
@@ -66,10 +72,12 @@
                             id="document"
                             placeholder="Numero de Cedula"
                             name="document"
+                            required
                             class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                         
                         <button
+                            type="button"
                             class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                             Siguiente
@@ -78,14 +86,16 @@
                     <section data-step class="hidden">
                         <label for="number">Numero de telefono</label>
                         <input
-                            type="number"
+                            type="tel"
                             id="number"
                             placeholder="Numero de telefono"
                             name="number"
+                            required
                             class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                         
                         <button
+                            type="button"
                             class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                             Siguiente
@@ -97,10 +107,12 @@
                             type="password"
                             id="password"
                             name="password"
+                            required
                             class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                         
                         <button
+                            type="submit"
                             class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                             Siguiente
@@ -109,6 +121,7 @@
                 </form>
             </div>
         </main>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script src="assets/js/register.js" type="module"></script>
     </body>
 </html>
