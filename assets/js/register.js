@@ -89,7 +89,7 @@ regisForm.addEventListener("submit", (event) => {
     }
 
     const formData = new FormData(regisForm);
-    const usuarios = Object.fromEntries(formData.entries());
+    const usuarios = Object.fromEntries(formData.entries()); // AQUÍ ESTÁ EL REGISTRO
     console.log(usuarios);
 });
 
