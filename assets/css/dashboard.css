@@ -1,0 +1,29 @@
+body {
+    margin: 0;
+}
+
+.dashboard {
+    box-sizing: border-box;
+    width: min(100%, 68rem);
+    margin-inline: auto;
+    padding: clamp(0.75rem, 4vw, 3rem);
+}
+
+.dashboard__welcome {
+    padding: clamp(0.875rem, 5vw, 2.5rem);
+    border: 1px solid var(--paypal-gray-border);
+    border-radius: 1rem;
+    background-color: var(--paypal-white);
+}
+
+.dashboard__greeting {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.25rem + 2vw, 2.75rem);
+    color: var(--paypal-text-dark);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+#dashboard-user-name {
+    color: var(--paypal-blue-dark);
+}
