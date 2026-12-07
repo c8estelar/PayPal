@@ -43,10 +43,15 @@ function getValidationError(step) {
             if (!isValidDate){
                 return "Ingresa una fecha de nacimiento válida.";
             }
+
+            if (value > now.toISOString().split("T")[0]) {
+                return "La fecha de nacimiento no puede ser futura.";
+            }
             
             if (value > minAdultDate){
                 return "Debes tener al menos 18 años. Para crear una cuenta de Paypal siendo menor de edad, por favor dirigirse a las oficinas más cercanas con un adulto a cargo"
             }
+
 
             return "";
         }
