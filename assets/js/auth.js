@@ -1,6 +1,7 @@
 import { indexUsuarios } from "./api.js";
 import { SESSION_KEY } from "./config.js";
 import { formSteps } from "./steps.js";
+import { userAlert } from "./Alerts.js";
 const logForm = document.getElementById("logForm");
 formSteps()
 logForm.addEventListener("submit", async (event) => {
@@ -18,11 +19,11 @@ logForm.addEventListener("submit", async (event) => {
             user.telefono === logInData.user || user.email === logInData.user,
     );
     if (!validUser) {
-        console.log("Usuario no encontrado");
+        userAlert()
         return;
     }
     if (logInData.password !== validUser.contrasena) {
-        console.log("contrasena incorrecta vuelva a intentar");
+        userAlert()
         return;
     }
     const sessionData = {
