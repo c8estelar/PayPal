@@ -1,5 +1,4 @@
 import { SESSION_KEY } from "./config.js";
-
 const userSession = sessionStorage.getItem(SESSION_KEY)
 const logout = document.getElementById("logout")
 if (!userSession){
@@ -31,4 +30,3 @@ logout.addEventListener('click', (event)=>{
     logoutAlert()
 
 })
-
