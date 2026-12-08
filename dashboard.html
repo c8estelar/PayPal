@@ -19,6 +19,12 @@
             </h1>
             <button type="button" id="logout">Cerrar Sesion</button>
         </header>
+        <!-- PPL-21: Saldo total consolidado | Rama: PPL-21-Saldo-total-consolidado. La sección toma su nombre accesible del h2. -->
+        <section class="rounded-2xl border border-paypal-border bg-paypal-surface p-4 sm:p-6" aria-labelledby="dashboard-balance-title">
+            <h2 id="dashboard-balance-title" class="mb-3 font-display text-2xl font-bold text-paypal-dark">Saldo total</h2>
+            <!-- PPL-21: El texto inicial se reemplaza al consultar los saldos. role="status" permite anunciar el cambio sin mover el foco. -->
+            <p id="dashboard-balance" class="m-0 break-words text-lg font-semibold text-paypal-text sm:text-xl" role="status">Consultando tus saldos…</p>
+        </section>
         <section class="rounded-2xl border border-paypal-border bg-paypal-surface p-4 sm:p-6" aria-labelledby="quick-access-title">
             <h2 id="quick-access-title" class="mb-6 font-display text-2xl font-bold text-paypal-dark">Accesos rápidos</h2>
             <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">

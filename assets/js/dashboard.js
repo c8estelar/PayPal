@@ -1,4 +1,6 @@
 import { SESSION_KEY } from "./config.js";
+// PPL-21: Saldo total consolidado | Rama: PPL-21-Saldo-total-consolidado. El cálculo vive en un módulo separado.
+import { startDashboardBalance } from "./dashboard-balance.js";
 
 const userSession = sessionStorage.getItem(SESSION_KEY)
 const logout = document.getElementById("logout")
@@ -9,6 +11,9 @@ if (!userSession){
 
     const userName = document.getElementById("dashboard-user-name");
     userName.textContent = validUserSession.name;
+
+    // PPL-21: Usa el ID de la sesión para pedir sus cuentas y entrega el elemento donde se mostrará el saldo.
+    startDashboardBalance(validUserSession.id, document.getElementById("dashboard-balance"));
 }
 function logoutAlert(){
 Swal.fire({
