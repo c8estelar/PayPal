@@ -1,5 +1,5 @@
 import { formSteps, showSteps } from "./steps.js";
-
+import { showValidationError } from "./Alerts.js";
 const regisForm = document.getElementById("regisForm");
 const fields = [
     document.getElementById("email"),
@@ -70,15 +70,6 @@ function getValidationError(step) {
         default:
             return "";
     }
-}
-
-function showValidationError(message) {
-    Swal.fire({
-        icon: "warning",
-        title: "Revisa tus datos",
-        text: message,
-        confirmButtonText: "Entendido",
-    });
 }
 
 formSteps((step) => {
