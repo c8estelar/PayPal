@@ -12,22 +12,25 @@ export async function indexUsuarios(campo, valor) {
         return [];
     }
 }
-export async function registrarUsuarios() {
+export async function registrarUsuario(usuario) {
     try {
         const res = await fetch(`${API_URL}${endpoints.usuarios}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify(Usuarios),
+            body: JSON.stringify(usuario),
         });
+        if (!res.ok) return null;
         const data = await res.json();
+        return data;
     } catch (error) {
         console.error("Error en POST:", error);
+        return null;
     }
 }
-export async function crearCuentas(cuenta) {
-        try {
+export async function crearCuenta(cuenta) {
+    try {
         const res = await fetch(`${API_URL}${endpoints.cuentas}`, {
             method: "POST",
             headers: {
@@ -35,14 +38,16 @@ export async function crearCuentas(cuenta) {
             },
             body: JSON.stringify(cuenta),
         });
+        if (!res.ok) return null;
         const data = await res.json();
+        return data;
     } catch (error) {
         console.error("Error en POST:", error);
+        return null;
     }
-    
 }
-export async function borrarCuentas(id) {
-        try {
+export async function borrarCuenta(id) {
+    try {
         const res = await fetch(`${API_URL}${endpoints.cuentas}/${id}`, {
             method: "DELETE",
         });
@@ -51,7 +56,7 @@ export async function borrarCuentas(id) {
     }
 }
 export async function borrarUsuarios(id) {
-        try {
+    try {
         const res = await fetch(`${API_URL}${endpoints.usuarios}/${id}`, {
             method: "DELETE",
         });
@@ -59,4 +64,3 @@ export async function borrarUsuarios(id) {
         console.error("Error en POST:", error);
     }
 }
-
