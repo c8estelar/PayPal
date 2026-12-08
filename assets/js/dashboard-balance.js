@@ -6,11 +6,14 @@ import { API_URL, endpoints } from "./config.js";
 const REFRESH_DELAY = 5000;
 
 // PPL-21: Recibe el ID del usuario y el elemento donde se mostrará su saldo.
-export function startDashboardBalance(userId, output) {
+// PPL-22: El tercer argumento es opcional y permite renderizar las tarjetas con esta consulta.
+export function startDashboardBalance(userId, output, onAccounts) {
     // PPL-21: `== null` cubre `null` y `undefined`; la segunda condición detecta un ID vacío.
     if (userId == null || userId === "") {
         // PPL-21: Muestra un aviso y sale antes de consultar la API sin un usuario.
         output.textContent = "No se pudo identificar al usuario.";
+        // PPL-22: Evita dejar las tarjetas en carga si no hay un ID de usuario.
+        onAccounts?.(null);
         return;
     }
 
@@ -21,13 +24,18 @@ export function startDashboardBalance(userId, output) {
 
     // PPL-21: Cada consulta vuelve a calcular el total desde cero con los datos más recientes.
     async function refresh() {
+        // PPL-22: null distingue una consulta fallida de una respuesta vacía.
+        let accounts = null;
         try {
             // PPL-21: `await` espera la respuesta sin bloquear la página. `no-store` evita usar la caché y la señal cancela la petición tras 4 segundos.
             const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(4000) });
             // PPL-21: `fetch` puede devolver un 404 o 500 sin lanzar un error. `throw` manda esos casos a `catch` en vez de tratarlos como un saldo cero.
             if (!response.ok) throw new Error("La API de cuentas no respondió correctamente.");
             // PPL-21: Lee el cuerpo JSON de la respuesta; se espera un arreglo de cuentas.
-            const accounts = await response.json();
+            const data = await response.json();
+            // PPL-22: Solo entrega a las tarjetas una respuesta que sea un arreglo.
+            if (!Array.isArray(data)) throw new Error("La respuesta de cuentas no es un arreglo.");
+            accounts = data;
             // PPL-21: El `Map` guarda un total por código de moneda. Así no se suman COP y USD entre sí.
             const totalsByCurrency = new Map();
 
@@ -63,6 +71,8 @@ export function startDashboardBalance(userId, output) {
         } finally {
             // PPL-21: `finally` se ejecuta tanto si la consulta tuvo éxito como si falló. `setTimeout` agenda el siguiente intento sin solapar peticiones.
             setTimeout(refresh, REFRESH_DELAY);
+            // PPL-22: Envía el resultado a las tarjetas; ?. permite omitir el renderizador.
+            onAccounts?.(accounts);
         }
     }
 
