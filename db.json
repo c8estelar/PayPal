@@ -1,7 +1,7 @@
 {
     "usuarios": [
         {
-            "id": "1",
+            "id": "u1",
             "email": "camila.ruiz@example.com",
             "nombre": "Camila Ruiz",
             "fechaNacimiento": "1995-04-18",
@@ -10,7 +10,7 @@
             "contrasena": "Camila123!"
         },
         {
-            "id": "2",
+            "id": "u2",
             "email": "juan.perez@example.com",
             "nombre": "Juan Perez",
             "fechaNacimiento": "1988-09-12",
@@ -19,21 +19,21 @@
             "contrasena": "Juan123!"
         },
         {
-            "id": "3",
+            "id": "u3",
             "email": "sofia.gomez@example.com",
             "nombre": "Sofia Gomez",
             "fechaNacimiento": "2012-02-24",
             "documento": "1034567890",
             "telefono": "3023456789",
             "contrasena": "Sofia123!",
-            "tutorId": "2",
+            "tutorId": "u2",
             "menor": true
         }
     ],
     "cuentas": [
         {
             "id": "101",
-            "usuarioId": "1",
+            "usuarioId": "u1",
             "tipo": "ahorros",
             "moneda": "COP",
             "saldo": 1850000,
@@ -41,7 +41,7 @@
         },
         {
             "id": "102",
-            "usuarioId": "1",
+            "usuarioId": "u1",
             "tipo": "corriente",
             "moneda": "USD",
             "saldo": 520,
@@ -49,7 +49,7 @@
         },
         {
             "id": "201",
-            "usuarioId": "2",
+            "usuarioId": "u2",
             "tipo": "ahorros",
             "moneda": "COP",
             "saldo": 2350000,
@@ -57,7 +57,7 @@
         },
         {
             "id": "202",
-            "usuarioId": "2",
+            "usuarioId": "u2",
             "tipo": "corriente",
             "moneda": "COP",
             "saldo": 980000,
@@ -65,7 +65,7 @@
         },
         {
             "id": "301",
-            "usuarioId": "3",
+            "usuarioId": "u3",
             "tipo": "ahorros-menor",
             "moneda": "COP",
             "saldo": 150000,
