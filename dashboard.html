@@ -1,77 +1,166 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Saludo de bienvenida</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="assets/js/tailwind-config.js"></script>
-    <link rel="stylesheet" href="assets/css/base.css">
-    <script type="module" src="assets/js/dashboard.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-</head>
-<body class="m-0 bg-paypal-background font-body text-paypal-text">
-    <main class="mx-auto box-border w-full max-w-[68rem] space-y-6 p-[clamp(0.75rem,4vw,3rem)]">
-        <header class="rounded-2xl border border-paypal-border bg-paypal-surface p-[clamp(0.875rem,5vw,2.5rem)]">
-            <h1 class="m-0 break-words font-display text-[clamp(1.5rem,1.25rem+2vw,2.75rem)] font-bold leading-[1.15] text-paypal-text">
-                Hola,
-                <span id="dashboard-user-name" class="text-paypal-dark"></span>
-            </h1>
-            <button type="button" id="logout">Cerrar Sesion</button>
-        </header>
-        <!-- PPL-21: Saldo total consolidado | Rama: PPL-21-Saldo-total-consolidado. La sección toma su nombre accesible del h2. -->
-        <section class="rounded-2xl border border-paypal-border bg-paypal-surface p-4 sm:p-6" aria-labelledby="dashboard-balance-title">
-            <h2 id="dashboard-balance-title" class="mb-3 font-display text-2xl font-bold text-paypal-dark">Saldo total</h2>
-            <!-- PPL-21: El texto inicial se reemplaza al consultar los saldos. role="status" permite anunciar el cambio sin mover el foco. -->
-            <p id="dashboard-balance" class="m-0 break-words text-lg font-semibold text-paypal-text sm:text-xl" role="status">Consultando tus saldos…</p>
-        </section>
-        <!-- PPL-22: Tarjetas de cuentas | Rama: PPL-22-Tarjetas-de-cuentas. -->
-        <section class="rounded-2xl border border-paypal-border bg-paypal-surface p-4 sm:p-6" aria-labelledby="dashboard-accounts-title">
-            <h2 id="dashboard-accounts-title" class="mb-4 font-display text-2xl font-bold text-paypal-dark">Mis cuentas</h2>
-            <!-- PPL-22: Este aviso se actualiza cuando no hay cuentas o cuando falla la consulta. -->
-            <p id="dashboard-account-status" class="text-sm text-paypal-text" role="status">Consultando tus cuentas.</p>
-            <!-- PPL-22: Las tarjetas empiezan en una columna y se distribuyen según el ancho disponible. -->
-            <ul id="dashboard-account-list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list"></ul>
-            <!-- PPL-22: La plantilla no se muestra sola. JavaScript la clona por cada cuenta del usuario. -->
-            <template id="dashboard-account-template">
-                <li class="min-w-0 rounded-xl border border-paypal-border bg-paypal-background p-4">
-                    <h3 class="break-words font-display text-base font-semibold text-paypal-dark" data-account-type></h3>
-                    <!-- PPL-22: El número llega a este elemento ya enmascarado. -->
-                    <p class="mt-2 break-words text-sm text-paypal-text" data-account-number></p>
-                    <p class="mt-3 break-words text-lg font-bold text-paypal-text" data-account-balance></p>
-                </li>
-            </template>
-        </section>
-        <section class="rounded-2xl border border-paypal-border bg-paypal-surface p-4 sm:p-6" aria-labelledby="quick-access-title">
-            <h2 id="quick-access-title" class="mb-6 font-display text-2xl font-bold text-paypal-dark">Accesos rápidos</h2>
-            <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                <button class="flex min-h-28 cursor-pointer flex-col items-center gap-3 rounded-xl border border-paypal-border bg-paypal-surface px-3 py-5 text-center font-semibold text-paypal-dark transition-colors hover:border-paypal-primary hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paypal-primary motion-reduce:transition-none" type="button">
-                    <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M4 7h16m-5-5 5 5-5 5M20 17H4m5-5-5 5 5 5" />
-                    </svg>
-                    <span>Transferir</span>
-                </button>
-                <button class="flex min-h-28 cursor-pointer flex-col items-center gap-3 rounded-xl border border-paypal-border bg-paypal-surface px-3 py-5 text-center font-semibold text-paypal-dark transition-colors hover:border-paypal-primary hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paypal-primary motion-reduce:transition-none" type="button">
-                    <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6" />
-                    </svg>
-                    <span>Depositar</span>
-                </button>
-                <button class="flex min-h-28 cursor-pointer flex-col items-center gap-3 rounded-xl border border-paypal-border bg-paypal-surface px-3 py-5 text-center font-semibold text-paypal-dark transition-colors hover:border-paypal-primary hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paypal-primary motion-reduce:transition-none" type="button">
-                    <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 15V3m-5 5 5-5 5 5M4 15v6h16v-6" />
-                    </svg>
-                    <span>Retirar</span>
-                </button>
-                <button class="flex min-h-28 cursor-pointer flex-col items-center gap-3 rounded-xl border border-paypal-border bg-paypal-surface px-3 py-5 text-center font-semibold text-paypal-dark transition-colors hover:border-paypal-primary hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paypal-primary motion-reduce:transition-none" type="button">
-                    <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v5l3 2" />
-                    </svg>
-                    <span>Historial</span>
-                </button>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard | Saludo de bienvenida</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="assets/js/tailwind.config.js"></script>
+        <link rel="stylesheet" href="assets/css/base.css">
+        <script type="module" src="assets/js/dashboard.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </head>
+    <body class="m-0 bg-paypal-background font-body text-paypal-text">
+        <header class="bg-paypal-dark">
+            <div class="mx-auto flex max-w-[68rem] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3 lg:flex-nowrap lg:py-4">
+                <img src="assets/img/Panel.svg" alt="" class="h-8 w-auto shrink-0 lg:h-10">
+                <!-- Móvil: fila completa debajo con scroll horizontal. Desde lg: en medio, en la misma fila -->
+                <nav class="order-last -mx-4 flex w-[calc(100%+2rem)] items-center gap-1 overflow-x-auto px-4 pb-1 lg:order-none lg:mx-0 lg:w-auto lg:flex-1 lg:overflow-visible lg:px-0 lg:pb-0">
+                    <a class="shrink-0 whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-sm text-[#d1f1ff] lg:px-4 lg:text-base transition-colors hover:border-white/20 aria-[current=page]:bg-white/10 aria-[current=page]:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-current="page" href="#">INICIO</a>
+                    <a class="shrink-0 whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-sm text-[#d1f1ff] lg:px-4 lg:text-base transition-colors hover:border-white/20 aria-[current=page]:bg-white/10 aria-[current=page]:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#">PYUSD</a>
+                    <a class="shrink-0 whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-sm text-[#d1f1ff] lg:px-4 lg:text-base transition-colors hover:border-white/20 aria-[current=page]:bg-white/10 aria-[current=page]:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#">Enviar y solicitar</a>
+                    <a class="shrink-0 whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-sm text-[#d1f1ff] lg:px-4 lg:text-base transition-colors hover:border-white/20 aria-[current=page]:bg-white/10 aria-[current=page]:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#">Cartera</a>
+                    <a class="shrink-0 whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-sm text-[#d1f1ff] lg:px-4 lg:text-base transition-colors hover:border-white/20 aria-[current=page]:bg-white/10 aria-[current=page]:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#">Movimientos</a>
+                    <a class="shrink-0 whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-sm text-[#d1f1ff] lg:px-4 lg:text-base transition-colors hover:border-white/20 aria-[current=page]:bg-white/10 aria-[current=page]:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#">Ayuda</a>
+                </nav>
+                <div class="flex shrink-0">
+                    <button type="button" id="logout" class=" btn-paypal-primary">Cerrar Sesion</button>
+                </div>
             </div>
-        </section>
-    </main>
+        </header>
+        <main class="mx-auto w-full max-w-[68rem] px-4 py-6 md:py-8">
+            <h1 class="mb-6 text-2xl md:text-3xl">Hola, <span id="dashboard-user-name"></span></h1>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+                <section class="flex flex-col rounded-2xl bg-paypal-surface p-5 shadow-sm md:p-6" aria-labelledby="debit-title">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="debit-title" class="m-0 text-base">Cuenta de Débito PayPal</h2>
+                        <span class="rounded bg-paypal-dark px-2 py-0.5 text-xs font-bold uppercase text-white">Nuevo</span>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between gap-4">
+                        <div class="min-w-0">
+                            <p class="m-0 text-sm text-paypal-muted">Saldo de cuenta:</p>
+                            <p id="dashboard-balance" class="m-0 break-words text-2xl font-semibold text-paypal-text"></p>
+                            <p class="m-0 text-sm text-paypal-muted">Disponible</p>
+                        </div>
+                    </div>
 
-</body>
+                    <div class="mt-auto space-y-2 pt-6">
+                        <a href="#" class="block rounded-full bg-paypal-primary py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary">Ver cuenta de débito</a>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" class="rounded-full border border-paypal-primary px-2 py-1.5 text-sm leading-tight font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary">Ingresar dinero</button>
+                            <button type="button" class="rounded-full border border-paypal-primary px-2 py-1.5 text-sm leading-tight font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary">Transferir / Pagar</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="flex flex-col rounded-2xl bg-paypal-surface p-5 shadow-sm md:p-6" aria-labelledby="accounts-title">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="accounts-title" class="m-0 text-base">Saldo de PayPal</h2>
+                    </div>
+
+                    <p id="dashboard-account-status" class="mt-4 text-sm text-paypal-muted" role="status">Consultando tus cuentas…</p>
+                    <ul id="dashboard-account-list" class="m-0 list-none divide-y divide-paypal-border p-0"></ul>
+                    <template id="dashboard-account-template">
+                        <li class="flex items-center justify-between gap-3 py-3">
+                            <div class="min-w-0">
+                                <p class="m-0 truncate text-sm font-semibold text-paypal-text" data-account-type></p>
+                            </div>
+                            <p class="m-0 shrink-0 text-sm font-semibold text-paypal-text" data-account-balance></p>
+                        </li>
+                    </template>
+                    <div class="mt-auto pt-6">
+                        <button type="button" class="rounded-full bg-paypal-primary px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary">Transferir fondos</button>
+                    </div>
+                </section>
+                <section class="flex flex-col rounded-2xl bg-paypal-surface p-5 shadow-sm md:col-span-2 md:p-6 lg:col-span-1" aria-labelledby="pyusd-title">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="pyusd-title" class="m-0 flex items-center gap-2 text-base">
+                            Acciones
+                        </h2>
+                    </div>
+                    <ul class="mt-4 list-none divide-y divide-paypal-border p-0">
+                        <li>
+                            <button href="#" class="flex items-center gap-3 py-3 text-sm text-paypal-text hover:text-paypal-primary">
+                                <img src="assets/img/envioPaypal.svg" alt="" class="h-5 w-5 shrink-0">
+                                Enviar
+                            </button>
+                        </li>
+                        <li>
+                            <button href="#" class="flex items-center gap-3 py-3 text-sm text-paypal-text hover:text-paypal-primary">
+                                <img src="assets/img/transferir.svg" alt="" class="h-5 w-5 shrink-0">
+                                Transferir
+                            </button>
+                        </li>
+                        <li>
+                            <button class="flex items-center gap-3 py-3 text-sm text-paypal-text hover:text-paypal-primary" id="depositar">
+                                <img src="assets/img/depositar.svg" alt="" class="h-5 w-5 shrink-0">
+                                Depositar
+                            </button>
+                        </li>
+                        <li>
+                            <button href="#" class="flex items-center gap-3 py-3 text-sm text-paypal-text hover:text-paypal-primary">
+                                <img src="assets/img/retirar.svg" alt="" class="h-5 w-5 shrink-0">
+                                Retirar
+                            </button>
+                        </li>
+                        <li>
+                            <button href="#" class="block py-3 text-sm text-paypal-text hover:text-paypal-primary">Asociar tarjeta o cuenta bancaria</button>
+                        </li>
+                        <li>
+                            <button href="#" class="block py-3 text-sm text-paypal-text hover:text-paypal-primary">Crear cuenta de débito</button>
+                        </li>
+                    </ul>
+                </section>
+                <section class="flex flex-col rounded-2xl bg-paypal-surface p-5 shadow-sm col-span-full md:p-6" aria-labelledby="transactions-title">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="transactions-title" class="m-0 flex items-center gap-2 text-base">
+                            Últimos movimientos
+                        </h2>
+                        <a href="#" class="text-sm font-semibold text-paypal-primary hover:underline">Ver todo</a>
+                    </div>
+                    <ul id="dashboard-transaction-list" class="m-0 list-none divide-y divide-paypal-border p-0">
+                        <li class="flex items-center gap-3 py-3">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
+                                <img src="assets/img/transferir.svg" alt="" class="h-5 w-5">
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <p class="m-0 truncate text-sm font-semibold text-paypal-text">Pago de almuerzo</p>
+                                <p class="m-0 text-xs text-paypal-muted">1 nov 2026 · Transferencia</p>
+                            </div>
+                            <div class="shrink-0 text-right">
+                                <p class="m-0 text-sm font-semibold text-paypal-text">− COP 120.000,00</p>
+                                <p class="m-0 text-xs capitalize text-paypal-muted">completada</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3 py-3">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
+                                <img src="assets/img/transferir.svg" alt="" class="h-5 w-5">
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <p class="m-0 truncate text-sm font-semibold text-paypal-text">Reembolso</p>
+                                <p class="m-0 text-xs text-paypal-muted">2 nov 2026 · Transferencia</p>
+                            </div>
+                            <div class="shrink-0 text-right">
+                                <p class="m-0 text-sm font-semibold text-paypal-success">+ COP 45.000,00</p>
+                                <p class="m-0 text-xs capitalize text-paypal-muted">completada</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3 py-3">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
+                                <img src="assets/img/depositar.svg" alt="" class="h-5 w-5">
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <p class="m-0 truncate text-sm font-semibold text-paypal-text">Depósito</p>
+                                <p class="m-0 text-xs text-paypal-muted">3 nov 2026 · Depósito</p>
+                            </div>
+                            <div class="shrink-0 text-right">
+                                <p class="m-0 text-sm font-semibold text-paypal-success">+ USD 200,00</p>
+                                <p class="m-0 text-xs capitalize text-paypal-muted">completada</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+
+    </body>
 </html>

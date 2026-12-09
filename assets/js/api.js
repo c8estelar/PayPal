@@ -64,3 +64,17 @@ export async function borrarUsuarios(id) {
         console.error("Error en POST:", error);
     }
 }
+
+const url = new URL(endpoints.cuentas, API_URL);
+export async function refresh() {
+        try {
+            const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(4000) });
+            if (!response.ok) throw new Error("La API de cuentas no respondió correctamente.");
+            const data = await response.json();
+            if (!Array.isArray(data)) throw new Error("La respuesta de cuentas no es un arreglo.");
+            return data
+        } catch {
+            const message = "No se pudo actualizar el saldo. Reintentando…";
+            if (output.textContent !== message) output.textContent = message;
+        }
+}

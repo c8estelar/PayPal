@@ -9,11 +9,10 @@
     <body>
         <main class="grid place-items-center min-h-screen">
             <div class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center">
-                <img src="assets/img/PayPal.svg" alt="PayPal Logo" class="mx-auto mb-6">
+                <img src="assets/img/loginLogo.svg" alt="PayPal Logo" class="mx-auto mb-6">
 
                 <form action="" id="regisForm" novalidate>
-                    <section data-step class="" >
-                        <label for="email">Correo electrónico</label>
+                    <section data-step class="">
                         <input
                             type="email"
                             id="email"
@@ -31,7 +30,6 @@
                         </button>
                     </section>
                     <section data-step class="hidden">
-                        <label for="name">Nombre Completo</label>
                         <input
                             type="text"
                             id="name"
@@ -49,7 +47,6 @@
                         </button>
                     </section>
                     <section data-step class="hidden">
-                        <label for="date">fecha de nacimiento</label>
                         <input
                             type="date"
                             id="date"
@@ -66,7 +63,6 @@
                         </button>
                     </section>
                     <section data-step class="hidden">
-                        <label for="document">Numero de documento</label>
                         <input
                             type="text"
                             id="document"
@@ -84,7 +80,6 @@
                         </button>
                     </section>
                     <section data-step class="hidden">
-                        <label for="number">Numero de telefono</label>
                         <input
                             type="tel"
                             id="number"
@@ -102,21 +97,33 @@
                         </button>
                     </section>
                     <section data-step class="hidden">
-                        <label for="password">Contrasena</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            required
-                            class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                        
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Escriba su contraseña"
+                                required
+                                class="w-full border border-gray-300 rounded-md py-2.5 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                            <button
+                                type="button"
+                                id="toggle-password"
+                                class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-md text-gray-500 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false"
+                            >
+                            <img src="assets/img/eye.svg" alt="" class="h-5 w-5" id="toggle-password-icon">
+                            </button>
+                                
+                        </div>
                         <button
                             type="submit"
                             class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                             Siguiente
                         </button>
+
                     </section>
                 </form>
             </div>

@@ -39,9 +39,8 @@ export function createAccountCardsRenderer(userId) {
         // PPL-22: null indica una consulta fallida. Un arreglo vacío indica que no hay cuentas.
         const ownAccounts = accounts?.filter((account) => String(account.usuarioId) === String(userId));
         // PPL-22: Prepara solo los textos visibles de las tarjetas, sin guardar números completos en el DOM.
-        const cards = ownAccounts?.map(({ tipo, numeroCuenta, saldo, moneda }) => ({
+        const cards = ownAccounts?.map(({ tipo, saldo, moneda }) => ({
             type: accountTypes.get(tipo) ?? "Tipo de cuenta no disponible",
-            number: maskAccountNumber(numeroCuenta),
             balance: formatBalance(saldo, moneda),
         }));
         // PPL-22: Compara los datos ya formateados para evitar cambios de DOM innecesarios.
@@ -56,7 +55,6 @@ export function createAccountCardsRenderer(userId) {
             const item = template.content.cloneNode(true);
             // PPL-22: textContent inserta los valores como texto, sin interpretarlos como HTML.
             item.querySelector("[data-account-type]").textContent = card.type;
-            item.querySelector("[data-account-number]").textContent = card.number;
             item.querySelector("[data-account-balance]").textContent = card.balance;
             fragment.append(item);
         }

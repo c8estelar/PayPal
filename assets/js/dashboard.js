@@ -3,6 +3,7 @@ import { SESSION_KEY } from "./config.js";
 import { startDashboardBalance } from "./dashboard-balance.js";
 // PPL-22: Tarjetas de cuentas | Rama: PPL-22-Tarjetas-de-cuentas.
 import { createAccountCardsRenderer } from "./dashboard-accounts.js";
+import { logoutAlert } from "./Alerts.js";
 
 const userSession = sessionStorage.getItem(SESSION_KEY)
 const logout = document.getElementById("logout")
@@ -19,22 +20,7 @@ if (!userSession){
     const renderAccounts = createAccountCardsRenderer(validUserSession.id);
     startDashboardBalance(validUserSession.id, document.getElementById("dashboard-balance"), renderAccounts);
 }
-function logoutAlert(){
-Swal.fire({
-  title: 'Cerrar sesion',
-  text: 'Desea cerrar sesion?',
-  icon: 'warning',
-  showCancelButton: true,
-  confirmButtonColor: '#d33',
-  cancelButtonColor: 'rgb(116, 116, 116)',
-  confirmButtonText: 'cerrar sesion'
-}).then((result) => {
-  if (result.isConfirmed) {
-    sessionStorage.removeItem(SESSION_KEY)
-    window.location.replace('./index.html')
-  }
-})
-}
+
 logout.addEventListener('click', (event)=>{
     event.preventDefault()
     logoutAlert()
