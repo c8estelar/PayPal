@@ -1,89 +1,442 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
-        <title>Inicie sesión en su cuenta de Paypal</title>
-    </head>
-    <body>
-        <main class="grid place-items-center min-h-screen">
-            <div class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center">
-                <img src="assets/img/PayPal.svg" alt="PayPal Logo" class="mx-auto mb-6">
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fa">
+    <!--esta línea define el color de tema para el navegador en dispositivos móviles que lo admitan-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!--se importa una nueva fuente para conseguir cierto grosor para los enlaces del header-->
+    <title>Pagos | Una forma simple de organizar tus pagos</title>
+</head>
+
+<body class="bg-white">
+
+    <header class="relative z-20 border-b border-[var(--paypal-gray-border)] bg-white">
+        <div
+            class="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-12 md:justify-start md:gap-0">
+            <a class="flex shrink-0 items-center gap-2.5" href="index.html">
+                <img src="./assets/img/paypal-svgrepo-com.svg" alt="logo Paypal" class="h-8 w-auto" width="32"
+                    height="32">
+            </a>
+
+            <nav class="hidden items-center gap-2 md:ml-6 md:flex">
+                <a class="rounded-full 
+                px-2 py-2.5 
+                inline-flex items-center gap-1 
+                text-sm font-semibold text-[var(--paypal-text-dark)] 
+                transition-colors 
+                hover:bg-[var(--paypal-gray-bg)]" href="#Personal">
+                    Personal
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                    <!--este bloque comprendido por svg y path, únicamente es para generar el indicador de flechita hacia abajo dentro de cada uno de los enlaces del header. Igual que los siguientes-->
+                </a>
+                <a class="rounded-full
+                px-2 py-2.5 
+                inline-flex items-center gap-1 
+                text-sm font-semibold text-[var(--paypal-text-dark)] 
+                transition-colors 
+                hover:bg-[var(--paypal-gray-bg)]" href="#Empresas">
+                    Empresas
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg> <!--indicador de flechita hacia abajo-->
+                </a>
+                <a class="rounded-full 
+                px-2 py-2.5 
+                inline-flex items-center gap-1 
+                text-sm font-semibold text-[var(--paypal-text-dark)] 
+                transition-colors 
+                hover:bg-[var(--paypal-gray-bg)]" href="#Ayuda">
+                    Ayuda
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg> <!--indicador de flechita hacia abajo-->
+                </a>
+            </nav>
 
 
+            <div class="hidden items-center gap-3 md:ml-auto md:flex">
+                <!--estilo para el contenedor de los botones de inicio de sesión y registro en pantallas grandes, se esconde en pantallas pequeñas-->
+                <a class="rounded-full 
+                px-4 py-2.5 
+                text-sm font-semibold text-[var(--paypal-black)] 
+                transition-colors 
+                hover:bg-[var(--paypal-gray-bg)]" href="login.html">Iniciar sesión</a>
 
-                
-                <form id="logForm" novalidate> 
-                    <section data-step class="">
-                        <input
-                            name="user"
-                            type="text"
-                            placeholder="Correo electrónico o número de teléfono"
-                            class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
+                <a class="rounded-full 
+                bg-[var(--paypal-black)] 
+                px-5 py-3 
+                text-sm font-bold text-white 
+                transition-colors 
+                hover:bg-[var(--paypal-black)]" href="register.html">Registrarse</a>
+            </div>
 
+            <button id="menu-toggle" class="grid 
+            h-11 w-11 
+            place-items-center 
+            rounded-full border border-[var(--paypal-border)] 
+            text-[var(--paypal-black)] 
+            transition-colors 
+            hover:bg-[#f5f7fa] 
+            md:hidden" type="button">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+            </button>
+        </div>
 
-                        <button type="button"
-                            class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            Siguiente
-                        </button>
-                    </section>
-                    <section data-step class="hidden">
-                        <input
-                        name="password"
-                            type="password"
-                            placeholder="escribe tu contraseña"
-                            class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-
-
-                        <button type="submit"
-                            class="block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            Acceder
-                        </button>
-                    </section>
-                    <a href="#" class="block font-semibold mt-5 mb-4 text-blue-500 hover:text-blue-700">¿Olvidó su correo
-                        electrónico?</a>
-
-                    <div class="flex items-center my-6">
-                        <div class="flex-1 h-px bg-gray-300"></div>
-                        <span class="px-4 text-sm font-semibold text-gray-600">o</span>
-                        <div class="flex-1 h-px bg-gray-300"></div>
-                    </div>
-
-                    <button type="button"
-                        class="block mx-auto mt-7 bg-white border border-gray-900 hover:text-blue-700 hover:border-blue-700 text-black font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                        <a href="register.html">Registrarse</a>
-                    </button>
-
-                </form>
-
-                <div class="flex justify-between flex-wrap text-sm gap-1 mt-6">
-                    <select name="país" id="" class="w-6">
-                        <option value="">banderita col</option>
-                        <option value="">banderita otro pais</option>
-                        <option value="">banderita tercer pais</option>
-                    </select>
-
-                    <a href="">Español</a>
-                    <a href="">English</a>
-                    <a href="">Français</a>
-                    <a href="">中文</a>
+        <nav id="mobile-menu" class="hidden 
+        border-t border-[var(--paypal-border)] 
+        bg-white 
+        px-5 py-5 
+        md:hidden">
+            <div class="mx-auto 
+            flex max-w-7xl 
+            flex-col 
+            gap-1">
+                <a class="rounded-full 
+                px-4 py-2.5 
+                inline-flex items-center justify-between 
+                font-semibold 
+                hover:bg-[var(--paypal-gray-bg)]" href="#Personal">
+                    Personal
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </a>
+                <a class="rounded-full 
+                px-4 py-2.5 
+                inline-flex items-center justify-between 
+                font-semibold 
+                hover:bg-[var(--paypal-gray-bg)]" href="#Empresas">
+                    Empresas
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </a>
+                <a class="rounded-full 
+                px-4 py-2.5 
+                inline-flex items-center justify-between 
+                font-semibold 
+                hover:bg-[var(--paypal-gray-bg)]" href="#Ayuda">
+                    Ayuda
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </a>
+                <div class="mt-3 grid grid-cols-2 gap-3 
+                border-t border-[var(--paypal-border)] 
+                pt-4">
+                    <a class="rounded-full 
+                    border border-[var(--paypal-blue)] 
+                    px-4 py-3 
+                    text-center text-sm font-bold text-[var(--paypal-blue)]" href="login.html">Iniciar sesión</a>
+                    <a class="rounded-full 
+                    bg-[var(--paypal-blue)] 
+                    px-4 py-3 
+                    text-center text-sm font-bold text-white" href="register.html">Registrarse</a>
                 </div>
             </div>
-        </main>
+        </nav>
+    </header>
 
-        <div class="flex justify-between flex-wrap gap-1 text-sm">
-            <a href="">Contáctenos</a>
-            <a href="">Privacidad</a>
-            <a href="">Acuerdos legales</a>
-            <a href="">En todo el mundo</a>
+    <main id="contenido">
+        <section class="bg-white 
+        px-5 pb-16 pt-10 
+        text-center 
+        sm:px-8 sm:pb-20">
+            <div class="mx-auto max-w-5xl">
+                <div class="inline-flex 
+                rounded-full 
+                bg-[var(--paypal-gray-bg)] 
+                p-1.5" role="group" aria-label="Seleccionar tipo de cuenta">
+                    <button class="inline-flex items-center justify-center 
+                        rounded-full bg-[var(--paypal-gray-bg)] 
+                        px-6 py-3
+                        text-sm 
+                        font-bold 
+                        text-[var(--paypal-black)] 
+                        transition-colors 
+                        hover:bg-[var(--paypal-gray-border)]" type="button" data-audience="business">Empresas</button>
+
+                    <button class="inline-flex items-center justify-center 
+                        rounded-full bg-[var(--paypal-gray-bg)] 
+                        px-6 py-3
+                        text-sm 
+                        font-bold 
+                        text-[var(--paypal-text-dark)] 
+                        transition-colors 
+                        hover:bg-[var(--paypal-gray-border)]" type="button" data-audience="personal">Personal</button>
+                </div>
+
+                <h1 id="hero-title" class="mt-14 
+                text-5xl font-extrabold text-black
+                leading-tight  
+                sm:text-6xl">
+                    PayPal Open</h1>
+
+                <h2 id="hero-subtitle" class="mt-4 
+                text-xl font-bold text-black
+                leading-snug 
+                sm:text-2xl">
+                    Una plataforma para las necesidades de tu negocio</h2>
+
+                <p id="hero-description" class="mx-auto mt-5 
+                max-w-5xl 
+                text-lg text-black
+                leading-[1.5] 
+                sm:text-xl">
+                    PayPal Open unifica tus soluciones empresariales de PayPal para ayudarte a recibir pagos, crecer y
+                    avanzar.
+                </p>
+
+                <div class="mt-5 
+                flex flex-col items-stretch justify-center gap-4 
+                sm:flex-row sm:items-center">
+                    <a id="hero-primary-action" class="inline-flex items-center justify-center 
+                        min-h-[60px] 
+                        rounded-full bg-black 
+                        px-7 
+                        text-lg 
+                        font-bold text-white 
+                        transition-colors 
+                        hover:bg-[var(--paypal-black)]" href="register.html">
+                        Registrarse</a>
+                    <a id="hero-secondary-action" class="inline-flex items-center justify-center 
+                        min-h-[60px] 
+                        rounded-full bg-[var(--paypal-gray-bg)] 
+                        px-7 
+                        text-lg 
+                        font-bold 
+                        text-[var(--paypal-black)] 
+                        transition-colors 
+                        hover:bg-[var(--paypal-gray-border)]" href="https://www.paypal.com/co/business/contact-sales">
+                        Contactar con Ventas</a>
+                </div>
+            </div>
+        </section>
+
+        <picture class="block w-full">
+            <source media="(max-width: 767px)"
+                srcset="https://www.paypalobjects.com/marketing/web23/row/merchant/merchant-homepage/medlatam_en/medlatam-suite-all-page-homepage-component-hero-size-mobile.jpg?quality=75&amp;width=900">
+            <img class="block h-auto w-full"
+                alt="Fotos que muestran a comercios de diversas industrias llevando a cabo tareas cotidianas para apoyar sus negocios"
+                sizes="100vw"
+                src="https://www.paypalobjects.com/marketing/web23/row/merchant/merchant-homepage/medlatam_en/medlatam-suite-all-page-homepage-component-hero-size-desktop.jpg?quality=75&amp;width=1500"
+                srcset="https://www.paypalobjects.com/marketing/web23/row/merchant/merchant-homepage/medlatam_en/medlatam-suite-all-page-homepage-component-hero-size-desktop.jpg?quality=75&amp;width=900 900w, https://www.paypalobjects.com/marketing/web23/row/merchant/merchant-homepage/medlatam_en/medlatam-suite-all-page-homepage-component-hero-size-desktop.jpg?quality=75&amp;width=1200 1200w, https://www.paypalobjects.com/marketing/web23/row/merchant/merchant-homepage/medlatam_en/medlatam-suite-all-page-homepage-component-hero-size-desktop.jpg?quality=75&amp;width=1500 1500w">
+        </picture>
+    </main>
+
+    <section class="my-[30px] w-full px-6 py-24
+    bg-[var(--paypal-blue-dark)] 
+    text-center 
+    sm:px-8 sm:py-32 lg:py-36">
+        <h2 class="mx-auto max-w-3xl 
+        text-4xl font-extrabold text-white
+        leading-[1.05] 
+        sm:text-6xl lg:text-8xl">
+            Diseñado para impulsar tu negocio
+        </h2>
+    </section>
+
+    <section class="bg-[var(--paypal-white)]
+    px-5 py-16
+    sm:px-8 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+            <header class="mx-auto 
+        max-w-4xl 
+        text-center">
+                <h2
+                    class="mx-auto max-w-2xl text-center text-5xl font-extrabold text-[var(--paypal-black)] leading-tight sm:text-4xl">
+                    Acelera el crecimiento más allá de las fronteras</h2>
+            </header>
+            <p class="mx-auto max-w-2xl mt-7 text-md leading-relaxed text-center text-[var(--paypal-black)]">
+                Recibe pagos. Empieza a crecer. Adelántate. Conectamos a millones de empresas y consumidores en todo el
+                mundo. Con soluciones y conocimientos para cada etapa del negocio</p>
         </div>
-        <script src="assets/js/auth.js" type="module"></script>
-    </body>
+
+        <div class="mt-12 grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16">
+            <img class="aspect-[3/4] w-full rounded-2xl object-cover" src="./assets/img/s2landing1.jpg" alt="">
+            <div class="divide-y divide-[var(--paypal-gray-border)]">
+                <article class="py-6">
+                    <h3 class="text-2xl font-extrabold text-[var(--paypal-black)]">
+                        Acepta pagos de todo el mundo
+                    </h3>
+                </article>
+
+                <article class="py-6">
+                    <h3 class="text-2xl font-extrabold text-[var(--paypal-black)]">
+                        Ofrece a los clientes opciones en cuanto a cómo pagar
+                    </h3>
+                    <p class="mt-4 text-lg leading-relaxed text-black">
+                        Ayuda a aumentar las ventas al ofrecer a tus clientes los métodos de pago rápidos y flexibles
+                        que desean.
+                    </p>
+                </article>
+
+                <article class="py-6">
+                    <h3 class="text-2xl font-extrabold text-[var(--paypal-black)]">
+                        Accede hasta 400 millondes de cuentas activas en todo el mundo
+                    </h3>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="my-[30px] w-full px-6 py-24
+    bg-[var(--paypal-blue-dark)] 
+    text-center 
+    sm:px-8 sm:py-32 lg:py-36">
+        <h2 class="mx-auto max-w-1xl 
+        text-2xl font-extrabold text-white
+        leading-[1.5]">
+            PayPal Open
+        </h2>
+        <p class="mx-auto max-w-1xl 
+        text-4xl font-extrabold text-white
+        leading-[1.5] 
+        sm:text-6xl lg:text-8xl">
+            Una plataforma para todos los negocios
+        </p>
+        <p class="mt-4 mx-auto max-w-2xl text-lg leading-relaxed text-[var(--paypal-white)]">
+            <span class="block">Recibe pagos. Empieza a crecer. Adelántate.</span> 
+            <span class="block">Aprovecha al máximo la plataforma diseñada para impulsar el
+            comercio.</span>
+        </p>
+
+        <div class="mt-5 
+                flex flex-col items-stretch justify-center gap-4 
+                sm:flex-row sm:items-center">
+            <a id="hero-primary-action" class="inline-flex items-center justify-center 
+                        min-h-[45px] 
+                        rounded-full 
+                        bg-[var(--paypal-white)]
+                        px-7 
+                        text-md
+                        font-bold text-[var(--paypal-black)]
+                        transition-colors 
+                        hover:bg-[var(--paypal-gray-border)]" href="register.html">
+                Registrarse</a>
+            <a id="hero-secondary-action" class="inline-flex items-center justify-center 
+                        min-h-[45px] 
+                        rounded-full bg-[var(--paypal-blue-navy)] 
+                        px-7 
+                        text-md 
+                        font-bold 
+                        text-[var(--paypal-white)] 
+                        transition-colors 
+                        hover:bg-[var(--paypal-blue-primary)]" href="https://www.paypal.com/co/business/contact-sales">
+                Contactar con Ventas</a>
+        </div>
+    </section>
+
+    <footer class="bg-[var(--paypal-black)] text-[var(--paypal-white)] px-[80px]">
+        <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-16">
+            <a href="index.html">
+                <img
+                class="h-10 w-auto"
+                src="./assets/img/PayPal.svg" 
+                alt="PayPal logo">
+            </a>
+            <div class="mt-10 flex flex-col gap-6 border-b border-[var(--paypal-gray-muted)] sm:flex-row sm:items-center sm:justify-between">
+                <nav class="flex flex-wrap gap-x-7 gap-y-4 mb-5 text-sm font-semibold">
+                    <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Ayuda</a>
+                    <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Contacto</a>
+                    <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Comisiones</a>
+                    <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Seguridad</a>
+                    <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Comprar</a>
+                </nav>
+
+                <div class="flex items-center gap-3 text-sm font-semibold">
+                <!--insertar logo-->
+                <span>Colombia</span>
+                <span class="text-white/40">|</span>
+                <a class="hover:text-[var(--paypal-blue-dark)]" href="#">English</a>
+            </div>
+        </div>
+
+        <nav class="mt-6 flex flex-wrap gap-x-7 gap-y-4 text-sm font-semibold">
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Acerca de PayPal</a>
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Newsroom</a>
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Empleos</a>
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Desarrolladores</a>
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Programa de partners</a>
+        </nav>
+
+        <div class="mt-6 flex flex-wrap gap-x-7 gap-y-4 text-sm font-semibold text-white/80">
+            <span>&copy; 1999 - 2026</span>
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Accesibilidad</a>
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Privacidad</a>
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Cookies</a>
+            <a class="hover:text-[var(--paypal-blue-dark)]" href="#">Acuerdos legales</a>
+        </div>
+
+        <p class="mt-6 text-sm leading-6">
+            PayPal Pte. Ltd. tiene licencia otorgada por la Autoridad Monetaria de Singapur como institución de Pago Principal en virtud de la Ley de Servicios de Pago de 2019.
+        </p>
+
+        <div class="mt-24 space-y-3 text-sm leading-6 text-white/80">
+            <p>La información y las imágenes de esta demostración son ilustrativas.</p>
+            <p>Las condiciones y la disponibilidad de los servicios pueden variar según el proveedor.</p>
+            <p>Consulta los términos aplicables antes de utilizar un servicio financiero.</p>
+        </div>
+
+    </footer>
+
+    <script>
+        const audienceButtons = document.querySelectorAll("[data-audience]");
+        const heroTitle = document.querySelector("#hero-title");
+        const heroSubtitle = document.querySelector("#hero-subtitle");
+        const heroDescription = document.querySelector("#hero-description");
+        const secondaryAction = document.querySelector("#hero-secondary-action");
+
+        const audienceContent = {
+            business: {
+                title: "PayPal Open",
+                subtitle: "Una plataforma para las necesidades de tu negocio",
+                description: "PayPal Open unifica tus soluciones empresariales de PayPal para ayudarte a recibir pagos, crecer y avanzar.",
+                action: "Contactar con Ventas",
+                href: "https://www.paypal.com/co/business/contact-sales",
+            },
+            personal: {
+                title: "PayPal",
+                subtitle: "Una forma más simple de pagar y enviar dinero",
+                description: "Compra en línea, envía dinero y administra tus pagos desde un solo lugar.",
+                action: "Iniciar sesión",
+                href: "login.html",
+            },
+        };
+
+        audienceButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const audience = button.dataset.audience;
+                const content = audienceContent[audience];
+
+                audienceButtons.forEach((item) => {
+                    item.setAttribute("aria-pressed", String(item === button));
+                });
+
+                heroTitle.textContent = content.title;
+                heroSubtitle.textContent = content.subtitle;
+                heroDescription.textContent = content.description;
+                secondaryAction.textContent = content.action;
+                secondaryAction.href = content.href;
+            });
+        });
+    </script>
+</body>
+
 </html>
