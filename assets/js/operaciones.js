@@ -1,5 +1,5 @@
-import { showValidationError } from "./Alerts.js";
-import { actualizarSaldo, crearTransaccion } from "./api.js";
+import { showValidationError, confirmAlert, successMovement } from "./Alerts.js";
+import { actualizarSaldo, crearTransaccion, indexCuentaUsuario } from "./api.js";
 
 export async function pedirDatosDeposito() {
     const { value: formValues } = await Swal.fire({
@@ -21,28 +21,38 @@ export async function pedirDatosDeposito() {
         return formValues;
     }
 }
-async function confirmAlert(datos) {
-    Swal.fire({
-        title: "Confirmacion",
-        text: `Deseas transferir: ${datos} confirmar?`,
-        icon: "success",
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "success",
-    });const result = await swal.fire()
-    };
-export async function depositarSaldo() {
+function armarDeposito(cuentaId, monto, moneda,  fecha, descripcion){
+    return {
+        cuentaId : cuentaId,
+        tipo : "deposito",
+        monto: monto,
+        moneda : moneda,
+        fecha : fecha,
+        estado : "completada",
+        descripcion: descripcion
+    }   
+}
+
+export async function depositarSaldo(validUserSession) {
     const datos = await pedirDatosDeposito();
     if (!datos) return
     if(datos.monto === "") return showValidationError("Ingresa un monto")
     datos.monto = Number(datos.monto);
     if(!Number.isFinite(datos.monto)) return showValidationError("El monto debe ser un numero")
     if (datos.monto <= 0) return showValidationError("El monto debe ser mayor a cero");
-    console.log(datos);
-    await confirmAlert(datos.monto)
-    // const cuenta = await actualizarSaldo(id, nuevoSaldo)
-    // if (cuenta === null) error
-    // transaccion = armarDeposito()
-    // const Enviartransaccion = await crearTransaccion(transaccion)
+    const usuarioId = validUserSession.id
+    const cuentasUsuario = await indexCuentaUsuario(usuarioId)
+    const cuentaDondeTransfiere = cuentasUsuario.find((cuenta) => cuenta.tipo === datos.cuenta)
+    if(!cuentaDondeTransfiere) return showValidationError(`No tienes una cuenta ${datos.cuenta}`)
+    const confirmacion = await confirmAlert(datos.monto, cuentaDondeTransfiere.moneda, cuentaDondeTransfiere.tipo)
+    if (!confirmacion) return
+    const nuevoSaldo = cuentaDondeTransfiere.saldo + datos.monto
+    const cuentaActualizada = await actualizarSaldo(cuentaDondeTransfiere.id, nuevoSaldo)
+    if (cuentaActualizada === null) return showValidationError("no se pudo realizar la actualizacion");
+    const fechaDeposito = new Date().toISOString()
+    const transaccion = armarDeposito(cuentaDondeTransfiere.id,datos.monto, cuentaDondeTransfiere.moneda ,fechaDeposito,datos.descripcion)
+    const Enviartransaccion = await crearTransaccion(transaccion)
+    if (Enviartransaccion === null) return showValidationError("no se pudo realizar la transaccion")
+    successMovement()
+    return Enviartransaccion
 }

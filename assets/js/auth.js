@@ -21,6 +21,7 @@ logForm.addEventListener("submit", async (event) => {
     if (!validUser) {
         userAlert()
         return;
+        
     }
     if (logInData.password !== validUser.contrasena) {
         userAlert()
