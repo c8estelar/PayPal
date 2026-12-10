@@ -1,4 +1,3 @@
-
 import { formSteps, showSteps } from "./steps.js";
 import { showValidationError } from "./Alerts.js";
 
@@ -21,8 +20,25 @@ const fields = [
 const accountButtons = document.querySelectorAll("[data-account]");
 const accountCards = document.querySelectorAll("[data-account-card]");
 const accountInput = document.getElementById("accountType");
+const accountNumberInput = document.getElementById("accountNumber");
 
 let selectedAccount = null;
+
+// ==========================================
+// GENERAR NÚMERO DE CUENTA
+// ==========================================
+
+function getNextAccountNumber(accountType) {
+
+    const key = `accountNumber_${accountType}`;
+    const lastNumber = Number(localStorage.getItem(key) || "0");
+    const nextNumber = lastNumber + 1;
+
+    localStorage.setItem(key, String(nextNumber));
+
+    return nextNumber;
+
+}
 
 // ==========================================
 // AMPLIAR EL FORMULARIO EN EL ÚLTIMO PASO
@@ -276,6 +292,9 @@ regisForm.addEventListener("submit", (event) => {
 
         return;
     }
+
+    // Asignar número de cuenta correlativo según el tipo seleccionado
+    accountNumberInput.value = String(getNextAccountNumber(selectedAccount));
 
     // Obtener datos del formulario
     const formData = new FormData(regisForm);
