@@ -71,6 +71,64 @@
                 </button>
             </div>
         </section>
+        <!-- PPL-23: Maquetado de 5 últimos movimientos | Rama: PPL-23-Ultimos-movimientos. -->
+        <!-- PPL-23: aria-labelledby enlaza la sección con su h2 para identificarla al navegar con un lector de pantalla. -->
+        <section class="rounded-2xl border border-paypal-border bg-paypal-surface p-4 sm:p-6" aria-labelledby="dashboard-movements-title">
+            <h2 id="dashboard-movements-title" class="font-display text-2xl font-bold text-paypal-dark">Últimos movimientos</h2>
+            <!-- PPL-23: El aviso aclara que la lista no muestra operaciones de la cuenta ni se carga desde la API. -->
+            <p class="mt-1 text-sm text-paypal-text">Datos de ejemplo. No corresponden a tu cuenta.</p>
+
+            <!-- PPL-23: La lista va de la fecha más reciente a la más antigua; role="list" conserva su semántica con el reset de Tailwind. -->
+            <ol class="mt-4 divide-y divide-paypal-border" role="list">
+                <!-- PPL-23: En móvil, el importe queda debajo del tipo y la fecha. Desde sm, la cuadrícula reserva una columna para el importe. -->
+                <!-- PPL-23: time muestra una fecha corta, pero datetime conserva la fecha completa en formato ISO (AAAA-MM-DD). -->
+                <!-- PPL-23: El signo distingue entradas (+) y salidas (−) sin depender del color; COP identifica la moneda. -->
+                <!-- PPL-23: Entrada de dinero por un depósito en cuenta propia. -->
+                <li class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
+                    <div class="min-w-0">
+                        <p class="break-words font-semibold text-paypal-dark">Depósito</p>
+                        <time class="block text-sm text-paypal-text" datetime="2026-12-08">8 dic 2026</time>
+                    </div>
+                    <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">+ $150.000 COP</p>
+                </li>
+
+                <!-- PPL-23: Salida de dinero hacia otra cuenta. -->
+                <li class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
+                    <div class="min-w-0">
+                        <p class="break-words font-semibold text-paypal-dark">Transferencia enviada</p>
+                        <time class="block text-sm text-paypal-text" datetime="2026-12-07">7 dic 2026</time>
+                    </div>
+                    <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">− $45.000 COP</p>
+                </li>
+
+                <!-- PPL-23: Salida de dinero por un retiro. -->
+                <li class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
+                    <div class="min-w-0">
+                        <p class="break-words font-semibold text-paypal-dark">Retiro</p>
+                        <time class="block text-sm text-paypal-text" datetime="2026-12-06">6 dic 2026</time>
+                    </div>
+                    <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">− $70.000 COP</p>
+                </li>
+
+                <!-- PPL-23: Entrada de dinero desde otra cuenta. -->
+                <li class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
+                    <div class="min-w-0">
+                        <p class="break-words font-semibold text-paypal-dark">Transferencia recibida</p>
+                        <time class="block text-sm text-paypal-text" datetime="2026-12-05">5 dic 2026</time>
+                    </div>
+                    <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">+ $120.000 COP</p>
+                </li>
+
+                <!-- PPL-23: Salida de dinero por un pago. -->
+                <li class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
+                    <div class="min-w-0">
+                        <p class="break-words font-semibold text-paypal-dark">Compra</p>
+                        <time class="block text-sm text-paypal-text" datetime="2026-12-04">4 dic 2026</time>
+                    </div>
+                    <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">− $32.500 COP</p>
+                </li>
+            </ol>
+        </section>
     </main>
 
 </body>
