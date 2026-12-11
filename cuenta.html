@@ -5,26 +5,26 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Cuenta | PayPal</title>
         <script src="https://cdn.tailwindcss.com"></script>
-        <script src="assets/js/tailwind.config.js"></script>
-        <link rel="stylesheet" href="assets/css/base.css">
-        <script type="module" src="assets/js/cuenta.js"></script>
+        <script src="./assets/js/tailwind.config.js"></script>
+        <link rel="stylesheet" href="./assets/css/base.css">
+        <script type="module" src="./assets/js/cuenta.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
     <body class="m-0 bg-paypal-surface font-body text-paypal-text">
         <!-- ================= NAVBAR ================= -->
         <header class="bg-paypal-dark">
             <div class="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 lg:flex-nowrap lg:py-5">
-                <img src="assets/img/Panel.svg" alt="PayPal" class="h-7 w-auto shrink-0 lg:h-8">
+                <img src="./assets/img/Panel.svg" alt="PayPal" class="h-7 w-auto shrink-0 lg:h-8">
 
                 <!-- Móvil: fila completa debajo. Desde lg: en medio, en la misma fila -->
                 <nav class="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto lg:flex-1 lg:pl-6">
-                    <a href="dashboard.html" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Inicio</a>
+                    <a href="./dashboard.html" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Inicio</a>
 
                     <!-- Dropdown "Cuenta" sin JS: se abre con hover o al enfocar con teclado (group-focus-within) -->
                     <div class="group relative">
                         <button type="button" aria-current="page" aria-haspopup="true" class="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 aria-[current=page]:bg-white/10 lg:px-4 lg:text-base">
                             Cuenta
-                            <img src="assets/img/flecha-abajo-blanca.svg" alt="" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
+                            <img src="./assets/img/flecha-abajo-blanca.svg" alt="" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
                         </button>
                         <!-- pt-2 deja un "puente" invisible para que el hover no se pierda al bajar el mouse -->
                         <div class="invisible absolute left-0 top-full z-20 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
@@ -47,10 +47,10 @@
 
                 <div class="flex shrink-0 items-center gap-4">
                     <button type="button" aria-label="Notificaciones" class="hover:opacity-80">
-                        <img src="assets/img/campana.svg" alt="" class="h-5 w-5">
+                        <img src="./assets/img/campana.svg" alt="" class="h-5 w-5">
                     </button>
                     <button type="button" aria-label="Configuración" class="hover:opacity-80">
-                        <img src="assets/img/configuracion.svg" alt="" class="h-5 w-5">
+                        <img src="./assets/img/configuracion.svg" alt="" class="h-5 w-5">
                     </button>
                     <button type="button" id="logout" class="text-sm font-semibold uppercase text-white hover:underline">Cerrar sesión</button>
                 </div>
@@ -69,10 +69,10 @@
                     <p id="cuenta-saldo" class="m-0 mt-2 break-words text-3xl text-paypal-text md:text-4xl"></p>
 
                     <div class="mt-6 grid grid-cols-2 gap-4">
-                        <button type="button" id="depositar" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="assets/img/depositar.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Depositar</button>
-                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="assets/img/retirar.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Retirar</button>
-                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="assets/img/transferir.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Transferir a cuenta</button>
-                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="assets/img/envioPaypal.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Enviar</button>
+                        <button type="button" id="depositar" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="./assets/img/depositar.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Depositar</button>
+                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="./assets/img/retirar.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Retirar</button>
+                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="./assets/img/transferir.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Transferir a cuenta</button>
+                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="./assets/img/envioPaypal.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Enviar</button>
                     </div>
                 </section>
 
@@ -85,7 +85,7 @@
                     <ul id="dashboard-transaction-list" class="m-0 list-none divide-y divide-paypal-border rounded-xl border border-paypal-border px-5 py-1">
                         <li class="flex items-center gap-3 py-3">
                             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
-                                <img src="assets/img/transferir.svg" alt="" class="h-5 w-5">
+                                <img src="./assets/img/transferir.svg" alt="" class="h-5 w-5">
                             </span>
                             <div class="min-w-0 flex-1">
                                 <p class="m-0 truncate text-sm font-semibold text-paypal-text">Pago de almuerzo</p>
@@ -95,7 +95,7 @@
                         </li>
                         <li class="flex items-center gap-3 py-3">
                             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
-                                <img src="assets/img/depositar.svg" alt="" class="h-5 w-5">
+                                <img src="./assets/img/depositar.svg" alt="" class="h-5 w-5">
                             </span>
                             <div class="min-w-0 flex-1">
                                 <p class="m-0 truncate text-sm font-semibold text-paypal-text">Depósito</p>
@@ -113,22 +113,22 @@
                 <nav aria-label="Cuentas" class="mb-6 flex justify-end">
                     <ol class="m-0 flex list-none items-center gap-2 p-0 text-sm text-paypal-muted">
                         <li class="flex items-center gap-1.5">
-                            <img src="assets/img/banco.svg" alt="" class="h-4 w-4">
+                            <img src="./assets/img/banco.svg" alt="" class="h-4 w-4">
                             Cuentas
                         </li>
                         <li aria-hidden="true">/</li>
                         <li class="group relative">
                             <button type="button" aria-current="page" aria-haspopup="true" class="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-paypal-text transition-colors hover:bg-paypal-background group-focus-within:bg-paypal-background">
-                                <img src="assets/img/marcador.svg" alt="" class="h-4 w-4">
+                                <img src="./assets/img/marcador.svg" alt="" class="h-4 w-4">
                                 <span id="cuenta-breadcrumb"></span>
-                                <img id="cuenta-flecha" src="assets/img/flecha-abajo.svg" alt="" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
+                                <img id="cuenta-flecha" src="./assets/img/flecha-abajo.svg" alt="" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
                             </button>
 
                             <!-- pt-2 deja un "puente" invisible para que el hover no se pierda al bajar el mouse -->
                             <div id="cuenta-alterna-menu" class="invisible absolute right-0 top-full z-20 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                                 <div class="w-64 rounded-xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
                                     <a id="cuenta-alterna-link" href="#" class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-paypal-background">
-                                        <img src="assets/img/marcador.svg" alt="" class="h-4 w-4 shrink-0">
+                                        <img src="./assets/img/marcador.svg" alt="" class="h-4 w-4 shrink-0">
                                         <span id="cuenta-alterna-nombre" class="min-w-0 flex-1 truncate text-sm text-paypal-text"></span>
                                     </a>
                                 </div>
@@ -142,19 +142,19 @@
                     <button id="depositar"
                     type="button" class="flex min-h-[8.5rem] items-center justify-between gap-4 rounded-xl bg-paypal-dark p-4 text-left text-white transition-opacity hover:opacity-90">
                         <p class="m-0 text-base font-bold">Depositar</p>
-                        <img src="assets/img/depositar.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
+                        <img src="./assets/img/depositar.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
                     </button>
                     <button type="button" class="flex min-h-[8.5rem] items-center justify-between gap-4 rounded-xl bg-paypal-dark p-4 text-left text-white transition-opacity hover:opacity-90">
                         <p class="m-0 text-base font-bold">Retirar</p>
-                        <img src="assets/img/retirar.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
+                        <img src="./assets/img/retirar.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
                     </button>
                     <button type="button" class="flex min-h-[8.5rem] items-center justify-between gap-4 rounded-xl bg-paypal-dark p-4 text-left text-white transition-opacity hover:opacity-90">
                         <p class="m-0 text-base font-bold">Transferir a cuenta</p>
-                        <img src="assets/img/transferir.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
+                        <img src="./assets/img/transferir.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
                     </button>
                     <button type="button" class="flex min-h-[8.5rem] items-center justify-between gap-4 rounded-xl bg-paypal-dark p-4 text-left text-white transition-opacity hover:opacity-90">
                         <p class="m-0 text-base font-bold">Enviar</p>
-                        <img src="assets/img/envioPaypal.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
+                        <img src="./assets/img/envioPaypal.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
                     </button>
                 </div>
             </aside>

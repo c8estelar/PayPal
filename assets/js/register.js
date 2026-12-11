@@ -10,13 +10,13 @@ toggler.addEventListener('click', (event)=>{
         passwordField.type = "text"
         toggler.setAttribute("aria-pressed", "true")
         toggler.setAttribute("aria-label", "Ocultar contraseña")
-        togglerIcon.src = "assets/img/eye_show.svg"
+        togglerIcon.src = "./assets/img/eye_show.svg"
     }
     else{
         passwordField.type = "password"
         toggler.setAttribute("aria-pressed", "false")
         toggler.setAttribute("aria-label", "Mostrar contraseña")
-        togglerIcon.src = "assets/img/eye.svg"
+        togglerIcon.src = "./assets/img/eye.svg"
     }
 })
 const fields = [

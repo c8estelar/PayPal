@@ -43,7 +43,7 @@ async function mostrarCuenta() {
         cuentaFlecha.hidden = true
         return
     }
-    cuentaAlternaLink.href = `cuenta.html?tipo=${cuentaAlterna.tipo}`
+    cuentaAlternaLink.href = `./cuenta.html?tipo=${cuentaAlterna.tipo}`
     cuentaAlternaNombre.textContent = accountTypes.get(cuentaAlterna.tipo)
 }
 
