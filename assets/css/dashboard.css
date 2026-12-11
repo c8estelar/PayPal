@@ -102,6 +102,12 @@
     list-style: none;
 }
 
+.bank-card-status {
+    margin: 0.75rem 0 0;
+    color: var(--paypal-gray-muted);
+    font-size: 0.875rem;
+}
+
 .bank-card-shortcut {
     display: flex;
     align-items: center;
@@ -114,16 +120,19 @@
     background: transparent;
     color: var(--paypal-text-dark);
     text-align: left;
-    cursor: pointer;
+    text-decoration: none;
     transition: background-color 150ms;
 }
 
-.bank-card-shortcut:hover {
+.bank-card-shortcut[href] {
+    cursor: pointer;
+}
+
+.bank-card-shortcut[href]:hover {
     background: var(--paypal-gray-bg);
 }
 
-.bank-card-shortcut:focus-visible,
-.bank-card-add:focus-visible {
+.bank-card-shortcut:focus-visible {
     outline: 2px solid var(--paypal-blue-primary);
     outline-offset: 3px;
 }
@@ -160,7 +169,8 @@
 }
 
 .bank-card-name,
-.bank-card-details {
+.bank-card-details,
+.bank-card-balance {
     display: block;
     overflow-wrap: anywhere;
 }
@@ -174,19 +184,9 @@
     font-size: 0.875rem;
 }
 
-.bank-card-add {
-    margin-top: 1.5rem;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    color: var(--paypal-blue-primary);
-    font: inherit;
+.bank-card-balance {
+    margin-top: 0.25rem;
     font-weight: 600;
-    cursor: pointer;
-}
-
-.bank-card-add:hover {
-    text-decoration: underline;
 }
 
 @media (min-width: 640px) {

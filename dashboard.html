@@ -8,58 +8,51 @@
     <script src="./assets/js/tailwind.config.js"></script>
     <link rel="stylesheet" href="./assets/css/base.css">
     <link rel="stylesheet" href="./assets/css/dashboard.css">
-    <script type="module" src="./assets/js/dashboard-navbar.js"></script>
     <script type="module" src="./assets/js/dashboard.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="m-0 bg-paypal-background font-body text-paypal-text">
     <a class="dashboard-skip-link" href="#dashboard-main">Saltar al contenido</a>
-    <header class="dashboard-navbar">
-        <nav class="dashboard-navbar-inner" aria-label="Navegación principal">
-            <a class="dashboard-navbar-brand" href="./dashboard.html" aria-label="PayPal, inicio">
-                <img src="./assets/img/logoTab.svg" alt="" width="48" height="48">
-            </a>
-            <button class="dashboard-navbar-toggle" type="button" aria-expanded="false" aria-controls="dashboard-navigation" hidden>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-                <span>Menú</span>
-            </button>
-            <div id="dashboard-navigation" class="dashboard-navbar-menu">
-                <ul class="dashboard-navbar-links">
-                    <li><a href="./dashboard.html" aria-current="page">Inicio</a></li>
-                    <li><button class="dashboard-navbar-link-button" type="button">PYUSD</button></li>
-                    <li><a href="#dashboard-quick-access">Enviar y solicitar</a></li>
-                    <li>
-                        <details id="account-dropdown" class="account-dropdown">
-                            <summary>Mis cuentas <span aria-hidden="true">▾</span></summary>
-                            <div class="account-options" aria-label="Tipo de cuenta">
-                                <a href="./cuenta.html?tipo=ahorros">Ahorros</a>
-                                <a href="./cuenta.html?tipo=corriente">Corriente</a>
-                            </div>
-                        </details>
-                    </li>
-                    <li><a href="#dashboard-movements">Actividad</a></li>
-                    <li><button class="dashboard-navbar-link-button" type="button">Ayuda</button></li>
-                </ul>
-                <div class="dashboard-navbar-actions">
-                    <button class="dashboard-navbar-icon" type="button" aria-label="Notificaciones">
-                        <!--Genera el icono de la campana-->
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4a2 2 0 0 1-4 0Z" />
-                        </svg>
+    <header class="bg-paypal-dark">
+        <div class="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 lg:flex-nowrap lg:py-5">
+            <img src="./assets/img/Panel.svg" alt="PayPal" class="h-7 w-auto shrink-0 lg:h-8">
+
+            <nav class="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto lg:flex-1 lg:pl-6" aria-label="Navegación principal">
+                <a href="./dashboard.html" aria-current="page" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 aria-[current=page]:bg-white/10 lg:px-4 lg:text-base">Inicio</a>
+
+                <div id="account-dropdown" class="group relative">
+                    <button type="button" aria-haspopup="true" class="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">
+                        Cuenta
+                        <img src="./assets/img/flecha-abajo-blanca.svg" alt="" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
                     </button>
-                    <button class="dashboard-navbar-icon" type="button" aria-label="Configuración">
-                        <!--Genera el icono del engranaje-->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.09a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-                            <circle cx="12" cy="12" r="3" />
-                        </svg>
-                    </button>
-                    <button class="dashboard-navbar-logout" type="button" id="logout">Cerrar sesión</button>
+                    <div class="invisible absolute left-0 top-full z-20 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                        <ul class="m-0 w-56 list-none overflow-hidden rounded-2xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
+                            <li>
+                                <a href="./cuenta.html?tipo=ahorros" class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta ahorro</a>
+                            </li>
+                            <li>
+                                <a href="./cuenta.html?tipo=corriente" class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta corriente</a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
+
+                <a href="#dashboard-quick-access" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Enviar y solicitar</a>
+                <a href="#dashboard-accounts" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Cartera</a>
+                <a href="#dashboard-movements" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Movimientos</a>
+                <a href="#" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Ayuda</a>
+            </nav>
+
+            <div class="flex shrink-0 items-center gap-4">
+                <button type="button" aria-label="Notificaciones" class="hover:opacity-80">
+                    <img src="./assets/img/campana.svg" alt="" class="h-5 w-5">
+                </button>
+                <button type="button" aria-label="Configuración" class="hover:opacity-80">
+                    <img src="./assets/img/configuracion.svg" alt="" class="h-5 w-5">
+                </button>
+                <button type="button" id="logout" class="text-sm font-semibold uppercase text-white hover:underline">Cerrar sesión</button>
             </div>
-        </nav>
+        </div>
     </header>
     <main id="dashboard-main" tabindex="-1" class="dashboard-content">
         <div class="dashboard-layout">
@@ -165,22 +158,24 @@
 
             <aside class="dashboard-bank-cards" aria-labelledby="dashboard-bank-cards-title">
                 <h2 id="dashboard-bank-cards-title" class="font-display text-2xl font-bold text-paypal-dark">Bancos y tarjetas</h2>
+                <p id="bank-card-status" class="bank-card-status" role="status" aria-live="polite">Consultando tus cuentas…</p>
                 <ul class="bank-card-shortcuts" role="list">
                     <li>
-                        <button class="bank-card-shortcut" type="button">
+                        <a class="bank-card-shortcut" data-account-shortcut="ahorros" aria-disabled="true">
                             <span class="bank-card-icon bank-card-icon-bank" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="m3 9 9-5 9 5M5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M4 19h16" />
                                 </svg>
                             </span>
                             <span class="bank-card-copy">
-                                <span class="bank-card-name">Banco Andino S.A.</span>
-                                <span class="bank-card-details">Ahorros •••• 4821</span>
+                                <span class="bank-card-name">Cuenta de ahorros</span>
+                                <span class="bank-card-details" data-account-status>Consultando cuenta…</span>
+                                <span class="bank-card-balance" data-account-balance></span>
                             </span>
-                        </button>
+                        </a>
                     </li>
                     <li>
-                        <button class="bank-card-shortcut" type="button">
+                        <a class="bank-card-shortcut" data-account-shortcut="corriente" aria-disabled="true">
                             <span class="bank-card-icon bank-card-icon-card" aria-hidden="true">
                                 <svg viewBox="0 0 48 32">
                                     <rect x="1" y="1" width="46" height="30" rx="4" fill="#f3d16b" />
@@ -191,13 +186,13 @@
                                 </svg>
                             </span>
                             <span class="bank-card-copy">
-                                <span class="bank-card-name">Tarjeta débito</span>
-                                <span class="bank-card-details">Débito •••• 9016</span>
+                                <span class="bank-card-name">Cuenta corriente</span>
+                                <span class="bank-card-details" data-account-status>Consultando cuenta…</span>
+                                <span class="bank-card-balance" data-account-balance></span>
                             </span>
-                        </button>
+                        </a>
                     </li>
                 </ul>
-                <button class="bank-card-add" type="button">Vincular tarjeta o banco</button>
             </aside>
         </div>
     </main>
