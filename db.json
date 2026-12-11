@@ -17,84 +17,28 @@
       "documento": "1023456789",
       "telefono": "3012345678",
       "contrasena": "Juan123!"
-    },
-    {
-      "id": "3",
-      "email": "sofia.gomez@example.com",
-      "nombre": "Sofia Gomez",
-      "fechaNacimiento": "2012-02-24",
-      "documento": "1034567890",
-      "telefono": "3023456789",
-      "contrasena": "Sofia123!",
-      "tutorId": "2",
-      "menor": true
-    },
-    {
-      "id": "VleRE3Nk7bQ",
-      "email": "fasdfl@jsadfgj.com",
-      "name": "falsdjf asldfj lkj",
-      "date": "1936-12-18",
-      "document": "3694526",
-      "number": "3216596542",
-      "password": "dasjlfjlk@1A"
-    },
-    {
-      "id": "CU8ieIg2VTw",
-      "email": "fasdfl@jsadfgj.com",
-      "name": "falsdjf asldfj lkj",
-      "date": "1936-12-18",
-      "document": "3694526",
-      "number": "3216596542",
-      "password": "dasjlfjlk@1A"
-    },
-    {
-      "email": "fasdfl@jsadfgj.com",
-      "name": "falsdjf asldfj lkj",
-      "date": "1936-12-18",
-      "document": "3694526",
-      "number": "3216596542",
-      "password": "dasjlfjlk@1A",
-      "id": "_KOzsE6k4YA"
-    },
-    {
-      "id": "MNYzG6NWCb4",
-      "email": "fasdfl@jsadfgj.com",
-      "name": "falsdjf asldfj lkj",
-      "date": "1936-12-18",
-      "document": "3694526",
-      "number": "3216596542",
-      "password": "dasjlfjlk@1A"
-    },
-    {
-      "id": "hYPZuSWiV88",
-      "email": "fasdfl@jsadfgj.com",
-      "name": "falsdjf asldfj lkj",
-      "date": "1936-12-18",
-      "document": "3694526",
-      "number": "3216596542",
-      "password": "dasjlfjlk@1A"
     }
   ],
   "cuentas": [
     {
       "id": "101",
-      "usuarioId": "1",
+      "usuarioId": 1,
       "tipo": "ahorros",
       "moneda": "COP",
-      "saldo": 1850000,
+      "saldo": 2150000,
       "estado": "activa"
     },
     {
       "id": "102",
-      "usuarioId": "1",
+      "usuarioId": 1,
       "tipo": "corriente",
-      "moneda": "USD",
-      "saldo": 520,
+      "moneda": "COP",
+      "saldo": 540000,
       "estado": "activa"
     },
     {
       "id": "201",
-      "usuarioId": "2",
+      "usuarioId": 2,
       "tipo": "ahorros",
       "moneda": "COP",
       "saldo": 2350000,
@@ -102,54 +46,11 @@
     },
     {
       "id": "202",
-      "usuarioId": "2",
+      "usuarioId": 2,
       "tipo": "corriente",
       "moneda": "COP",
       "saldo": 980000,
       "estado": "activa"
-    },
-    {
-      "id": "301",
-      "usuarioId": "3",
-      "tipo": "ahorros-menor",
-      "moneda": "COP",
-      "saldo": 150000,
-      "estado": "restringida"
-    },
-    {
-      "id": "cVYbwl0RBQw",
-      "userId": "68504b5c-e968-4b84-88c5-4d25ac5d8b98",
-      "type": "corriente",
-      "accountName": "Cuenta Corriente",
-      "accountNumber": 5,
-      "balance": 0,
-      "createdAt": "2026-12-11T20:10:32.800Z"
-    },
-    {
-      "id": "VH1dJh2AK-k",
-      "userId": "eaf26f9d-f292-4796-9876-b93708fb8558",
-      "type": "corriente",
-      "accountName": "Cuenta Corriente",
-      "accountNumber": 6,
-      "balance": 0,
-      "createdAt": "2026-12-11T20:17:11.947Z"
-    },
-    {
-      "id": "fJB-WDabKMU",
-      "type": "ahorros",
-      "accountName": "Cuenta de Ahorros",
-      "accountNumber": 6,
-      "balance": 0,
-      "createdAt": "2026-12-11T20:18:27.148Z"
-    },
-    {
-      "id": "3M5C5IPjiec",
-      "userId": "c24da100-2acb-461f-abfe-0c04230ffe15",
-      "type": "ahorros",
-      "accountName": "Cuenta de Ahorros",
-      "accountNumber": 7,
-      "balance": 0,
-      "createdAt": "2026-12-11T20:20:48.409Z"
     }
   ],
   "transacciones": [
@@ -207,28 +108,6 @@
       "descripcion": "Retiro de efectivo"
     },
     {
-      "id": "5006",
-      "cuentaId": "301",
-      "cuentaDestinoId": "201",
-      "tipo": "pago",
-      "monto": 25000,
-      "moneda": "COP",
-      "fecha": "2026-11-06T18:10:00",
-      "estado": "completada",
-      "descripcion": "Compra escolar"
-    },
-    {
-      "id": "5007",
-      "cuentaId": "201",
-      "cuentaDestinoId": "301",
-      "tipo": "transferencia",
-      "monto": 50000,
-      "moneda": "COP",
-      "fecha": "2026-11-07T08:35:00",
-      "estado": "completada",
-      "descripcion": "Mesada"
-    },
-    {
       "id": "5008",
       "cuentaId": "102",
       "tipo": "compra",
@@ -271,17 +150,6 @@
       "descripcion": "Consignacion"
     },
     {
-      "id": "5012",
-      "cuentaId": "301",
-      "cuentaDestinoId": "101",
-      "tipo": "pago",
-      "monto": 30000,
-      "moneda": "COP",
-      "fecha": "2026-11-12T17:15:00",
-      "estado": "pendiente",
-      "descripcion": "Pago pendiente"
-    },
-    {
       "id": "5013",
       "cuentaId": "102",
       "cuentaDestinoId": "201",
@@ -303,15 +171,34 @@
       "descripcion": "Compra de inventario"
     },
     {
-      "id": "5015",
       "cuentaId": "101",
-      "cuentaDestinoId": "301",
-      "tipo": "transferencia",
-      "monto": 60000,
+      "tipo": "deposito",
+      "monto": 100000,
       "moneda": "COP",
-      "fecha": "2026-11-15T09:45:00",
+      "fecha": "2026-12-11T08:20:11.632Z",
       "estado": "completada",
-      "descripcion": "Apoyo familiar"
+      "descripcion": "asada",
+      "id": "DuFgplje6Q4"
+    },
+    {
+      "cuentaId": "101",
+      "tipo": "deposito",
+      "monto": 200000,
+      "moneda": "COP",
+      "fecha": "2026-12-11T08:30:27.418Z",
+      "estado": "completada",
+      "descripcion": "ewe",
+      "id": "IbP6Gs7wKO8"
+    },
+    {
+      "cuentaId": "102",
+      "tipo": "deposito",
+      "monto": 20000,
+      "moneda": "COP",
+      "fecha": "2026-12-11T08:31:00.938Z",
+      "estado": "completada",
+      "descripcion": "prueba",
+      "id": "nqPSpJHiLMo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

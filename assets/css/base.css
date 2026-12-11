@@ -55,7 +55,7 @@ h2,
 h3 {
     font-family: var(--paypal-font-display);
     color: var(--paypal-blue-dark);
-    font-weight: 700;
+    font-weight: 900;
 }
 
 /* Botón estilo PayPal Checkout */
@@ -77,10 +77,10 @@ h3 {
 
 /* Botón primario corporativo */
 .btn-paypal-primary {
-    background-color: var(--paypal-blue-primary);
+    background-color: var(--paypal-blue-dark);
     color: var(--paypal-white);
     font-family: var(--paypal-font-body);
-    font-weight: 600;
+    font-weight: 400;
     border: none;
     border-radius: 24px;
     padding: 12px 24px;
@@ -89,5 +89,5 @@ h3 {
 }
 
 .btn-paypal-primary:hover {
-    background-color: var(--paypal-blue-dark);
+    border: 1px solid var(--paypal-blue-primary);
 }

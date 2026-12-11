@@ -9,7 +9,63 @@ import {
 import { registrarUsuario, crearCuenta } from "./api.js";
 
 const regisForm = document.getElementById("regisForm");
-const formContainer = document.getElementById("formContainer");
+const passwordField = document.getElementById("password")
+const toggler = document.getElementById("toggle-password")
+const togglerIcon = document.getElementById("toggle-password-icon")
+toggler.addEventListener('click', (event)=>{
+    if(passwordField.type === "password"){
+        passwordField.type = "text"
+        toggler.setAttribute("aria-pressed", "true")
+        toggler.setAttribute("aria-label", "Ocultar contraseña")
+        togglerIcon.src = "./assets/img/eye_show.svg"
+    }
+    else{
+        passwordField.type = "password"
+        toggler.setAttribute("aria-pressed", "false")
+        toggler.setAttribute("aria-label", "Mostrar contraseña")
+        togglerIcon.src = "./assets/img/eye.svg"
+    }
+})
+const fields = [
+    document.getElementById("email"),
+    document.getElementById("name"),
+    document.getElementById("date"),
+    document.getElementById("document"),
+    document.getElementById("number"),
+    document.getElementById("password"),
+];
+
+// ==========================================
+// SELECCIÓN DE CUENTA
+// ==========================================
+
+const accountButtons = document.querySelectorAll("[data-account]");
+const accountCards = document.querySelectorAll("[data-account-card]");
+const accountInput = document.getElementById("accountType");
+const accountNumberInput = document.getElementById("accountNumber");
+
+let selectedAccount = null;
+
+// ==========================================
+// GENERAR NÚMERO DE CUENTA
+// ==========================================
+
+function getNextAccountNumber(accountType) {
+
+    const key = `accountNumber_${accountType}`;
+    const lastNumber = Number(localStorage.getItem(key) || "0");
+    const nextNumber = lastNumber + 1;
+
+    localStorage.setItem(key, String(nextNumber));
+
+    return nextNumber;
+
+}
+
+// ==========================================
+// AMPLIAR EL FORMULARIO EN EL ÚLTIMO PASO
+// ==========================================
+
 const sections = document.querySelectorAll("[data-step]");
 
 // Ruta de destino de la página de inicio de la cuenta

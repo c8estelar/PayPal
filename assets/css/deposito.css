@@ -1,0 +1,142 @@
+/* =========================================================
+   FORMULARIO DE DEPÓSITO (SweetAlert de pedirDatosDeposito)
+   ---------------------------------------------------------
+   Todas las reglas empiezan con `.swal2-popup:has(#monto)`:
+   solo aplican a la alerta que contiene el input #monto.
+   Así no afectan al resto de la página ni a otras alertas,
+   y los estilos que se agreguen en base.css no las pisan.
+   Usa las variables de color de base.css.
+   ========================================================= */
+
+/* Ventana */
+.swal2-popup:has(#monto) {
+    width: min(420px, 92vw);
+    padding: 28px 24px 24px;
+    border-radius: 20px;
+}
+
+.swal2-popup:has(#monto) .swal2-title {
+    padding: 0;
+    font-family: var(--paypal-font-display);
+    font-size: 1.5rem;
+    color: var(--paypal-blue-dark);
+}
+
+/* Contenedor de los campos: en columna y con espacio entre ellos */
+.swal2-popup:has(#monto) .swal2-html-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 20px 0 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* Etiquetas */
+.swal2-popup:has(#monto) label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--paypal-blue-dark);
+}
+
+/* "monto" → "Monto" */
+.swal2-popup:has(#monto) label::first-letter {
+    text-transform: uppercase;
+}
+
+/* ---------- Monto: primero, grande y centrado ---------- */
+.swal2-popup:has(#monto) .swal2-html-container > div:has(#monto) {
+    order: -1; /* lo sube al primer lugar sin tocar el HTML */
+    padding: 20px 16px;
+    border-radius: 16px;
+    background-color: var(--paypal-gray-bg);
+    text-align: center;
+    transition: box-shadow 0.2s ease;
+}
+
+/* Anillo azul cuando el usuario está escribiendo el monto */
+.swal2-popup:has(#monto) .swal2-html-container > div:has(#monto):focus-within {
+    box-shadow: 0 0 0 2px var(--paypal-blue-primary);
+}
+
+.swal2-popup:has(#monto) #monto {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    text-align: center;
+    font-family: var(--paypal-font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--paypal-blue-dark);
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Quita las flechitas del input type="number" */
+.swal2-popup:has(#monto) #monto::-webkit-outer-spin-button,
+.swal2-popup:has(#monto) #monto::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ---------- Cuenta destino y descripción ---------- */
+.swal2-popup:has(#monto) #tipo,
+.swal2-popup:has(#monto) #descripcion {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--paypal-gray-border);
+    border-radius: 12px;
+    background-color: var(--paypal-white);
+    font: inherit;
+    font-size: 1rem;
+    color: var(--paypal-text-dark);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.swal2-popup:has(#monto) #tipo {
+    cursor: pointer;
+    text-transform: capitalize; /* "ahorros" → "Ahorros" */
+}
+
+.swal2-popup:has(#monto) #descripcion {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.swal2-popup:has(#monto) #tipo:focus,
+.swal2-popup:has(#monto) #descripcion:focus {
+    outline: none;
+    border-color: var(--paypal-blue-primary);
+    box-shadow: 0 0 0 3px rgba(0, 112, 224, 0.2);
+}
+
+/* ---------- Botón ---------- */
+.swal2-popup:has(#monto) .swal2-actions {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.swal2-popup:has(#monto) .swal2-confirm {
+    width: 100%;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background-color: var(--paypal-blue-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--paypal-white);
+    transition: background-color 0.2s ease;
+}
+
+.swal2-popup:has(#monto) .swal2-confirm:hover {
+    background-color: var(--paypal-blue-dark);
+}
+
+.swal2-popup:has(#monto) .swal2-confirm:focus-visible {
+    box-shadow: 0 0 0 3px rgba(0, 112, 224, 0.35);
+}
