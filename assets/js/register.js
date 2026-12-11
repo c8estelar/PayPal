@@ -2,8 +2,23 @@ import { formSteps, showSteps } from "./steps.js";
 import { showValidationError } from "./Alerts.js";
 
 const regisForm = document.getElementById("regisForm");
-const formContainer = document.getElementById("formContainer");
-
+const passwordField = document.getElementById("password")
+const toggler = document.getElementById("toggle-password")
+const togglerIcon = document.getElementById("toggle-password-icon")
+toggler.addEventListener('click', (event)=>{
+    if(passwordField.type === "password"){
+        passwordField.type = "text"
+        toggler.setAttribute("aria-pressed", "true")
+        toggler.setAttribute("aria-label", "Ocultar contraseña")
+        togglerIcon.src = "assets/img/eye_show.svg"
+    }
+    else{
+        passwordField.type = "password"
+        toggler.setAttribute("aria-pressed", "false")
+        toggler.setAttribute("aria-label", "Mostrar contraseña")
+        togglerIcon.src = "assets/img/eye.svg"
+    }
+})
 const fields = [
     document.getElementById("email"),
     document.getElementById("name"),

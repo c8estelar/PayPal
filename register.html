@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrarse en PayPal | Cuentas Personales | PayPal CO</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
 </head>
 
 <body class="bg-gray-50">
@@ -15,14 +16,12 @@
         <div id="formContainer"
             class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center transition-all duration-300">
 
-            <img src="assets/img/PayPal.svg" alt="PayPal Logo" class="mx-auto mb-6">
+            <img src="assets/img/loginLogo.svg" alt="PayPal Logo" class="mx-auto mb-6">
 
             <form action="" id="regisForm" novalidate>
 
                 <!-- PASO 1: CORREO ELECTRÓNICO -->
                 <section data-step>
-
-                    <label for="email">Correo electrónico</label>
 
                     <input type="email" id="email" placeholder="Correo electrónico"
                         name="email" required
@@ -38,8 +37,6 @@
                 <!-- PASO 2: NOMBRE -->
                 <section data-step class="hidden">
 
-                    <label for="name">Nombre Completo</label>
-
                     <input type="text" id="name" placeholder="Nombre completo"
                         name="name" required
                         class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -54,8 +51,6 @@
                 <!-- PASO 3: FECHA DE NACIMIENTO -->
                 <section data-step class="hidden">
 
-                    <label for="date">fecha de nacimiento</label>
-
                     <input type="date" id="date" name="date" required
                         class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
 
@@ -68,8 +63,6 @@
 
                 <!-- PASO 4: DOCUMENTO -->
                 <section data-step class="hidden">
-
-                    <label for="document">Numero de documento</label>
 
                     <input type="text" id="document" placeholder="Numero de Cedula"
                         name="document" required
@@ -85,8 +78,6 @@
                 <!-- PASO 5: TELÉFONO -->
                 <section data-step class="hidden">
 
-                    <label for="number">Numero de telefono</label>
-
                     <input type="tel" id="number" placeholder="Numero de telefono"
                         name="number" required
                         class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -101,10 +92,15 @@
                 <!-- PASO 6: CONTRASEÑA -->
                 <section data-step class="hidden">
 
-                    <label for="password">Contrasena</label>
-
-                    <input type="password" id="password" name="password" required
-                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div class="relative">
+                        <input type="password" id="password" name="password" placeholder="Escriba su contraseña" required
+                            class="w-full border border-gray-300 rounded-md py-2.5 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="button" id="toggle-password"
+                            class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-md text-gray-500 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+                            aria-label="Mostrar contraseña" aria-pressed="false">
+                            <img src="assets/img/eye.svg" alt="" class="h-5 w-5" id="toggle-password-icon">
+                        </button>
+                    </div>
 
                     <button type="button"
                         class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
