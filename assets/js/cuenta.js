@@ -51,6 +51,7 @@ if (!session) {
     window.location.replace("./index.html");
 }else{
     mostrarCuenta()
+    
     depositar.addEventListener("click", async (event)=>{
         if(!cuentaActual) return
         const resultadoDeposito = await depositarSaldo(cuentaActual)
@@ -62,5 +63,6 @@ if (!session) {
 document.getElementById("logout").addEventListener("click", async () => {
     logoutAlert()
 });
+mostrarCuenta()
 
 
