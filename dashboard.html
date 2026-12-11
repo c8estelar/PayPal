@@ -29,7 +29,15 @@
                 <ul class="dashboard-navbar-links">
                     <li><a href="./dashboard.html" aria-current="page">Inicio</a></li>
                     <li><a href="#dashboard-quick-access">Enviar y solicitar</a></li>
-                    <li><a href="#dashboard-accounts">Mis cuentas</a></li>
+                    <li>
+                        <details id="account-dropdown" class="account-dropdown">
+                            <summary>Mis cuentas <span aria-hidden="true">▾</span></summary>
+                            <div class="account-options" aria-label="Tipo de cuenta">
+                                <button type="button" data-account-choice="ahorros" aria-pressed="false">Ahorros</button>
+                                <button type="button" data-account-choice="corriente" aria-pressed="false">Corriente</button>
+                            </div>
+                        </details>
+                    </li>
                     <li><a href="#dashboard-movements">Actividad</a></li>
                 </ul>
                 <button class="dashboard-navbar-logout" type="button" id="logout">Cerrar sesión</button>

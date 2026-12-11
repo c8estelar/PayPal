@@ -138,6 +138,7 @@
 }
 
 .dashboard-navbar-links a,
+.account-dropdown summary,
 .dashboard-navbar-logout,
 .dashboard-navbar-toggle {
     display: inline-flex;
@@ -160,11 +161,13 @@
 
 .dashboard-navbar-links a[aria-current="page"],
 .dashboard-navbar-links a:hover,
+.account-dropdown summary:hover,
 .dashboard-navbar button:hover {
     background: rgb(255 255 255 / 10%);
 }
 
 .dashboard-navbar a:focus-visible,
+.account-dropdown summary:focus-visible,
 .dashboard-navbar button:focus-visible {
     outline: 2px solid white;
     outline-offset: 4px;
@@ -189,6 +192,53 @@
 
 .dashboard-skip-link:focus {
     transform: translateY(0);
+}
+
+.account-dropdown {
+    position: relative;
+}
+
+.account-dropdown summary {
+    gap: 0.5rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.account-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 5;
+    min-width: 10rem;
+    padding: 0.5rem;
+    border: 1px solid var(--paypal-gray-border);
+    border-radius: 0.75rem;
+    background: var(--paypal-white);
+    color: var(--paypal-blue-dark);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+.account-options button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    text-align: left;
+}
+
+.account-options button:hover,
+.account-options button[aria-pressed="true"] {
+    background: var(--paypal-gray-bg);
+}
+
+.account-options button:focus-visible {
+    outline-color: var(--paypal-blue-primary);
+    outline-offset: 0;
 }
 
 @media (max-width: 767px) {
@@ -217,6 +267,11 @@
     .dashboard-navbar-links a {
         display: flex;
         justify-content: flex-start;
+    }
+
+    .account-options {
+        position: static;
+        margin: 0.25rem 1rem;
     }
 
     .dashboard-navbar-logout {
