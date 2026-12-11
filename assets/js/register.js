@@ -11,6 +11,9 @@ const regisForm = document.getElementById("regisForm");
 const formContainer = document.getElementById("formContainer");
 const sections = document.querySelectorAll("[data-step]");
 
+// Ruta de destino de la página de inicio de la cuenta
+const ACCOUNT_HOME_URL = "./account-home.html";
+
 const observer = new MutationObserver(() => {
     const lastSection = sections[sections.length - 1];
     const isAccountStep = !lastSection.classList.contains("hidden");
@@ -46,7 +49,61 @@ formSteps((step) => {
 
 initAccountSelection();
 
-regisForm.addEventListener("submit", (event) => {
+function persistRegistrationData(usuario, cuenta) {
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    const accounts = JSON.parse(localStorage.getItem("accounts") || "[]");
+
+    users.push(usuario);
+    accounts.push(cuenta);
+
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("accounts", JSON.stringify(accounts));
+    localStorage.setItem("activeAccountId", cuenta.id);
+    localStorage.setItem("activeUserId", usuario.id);
+}
+
+async function showAccountCreatedModal(usuario, cuenta) {
+    const params = new URLSearchParams({
+        accountId: cuenta.id,
+        userId: usuario.id,
+        type: cuenta.type,
+        accountNumber: String(cuenta.accountNumber),
+    });
+
+    const targetUrl = `${ACCOUNT_HOME_URL}?${params.toString()}`;
+
+    const result = await Swal.fire({
+        title: "¡Cuenta creada con éxito!",
+        icon: "success",
+        width: "min(92vw, 30rem)",
+        padding: "1.5rem",
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        showCancelButton: false,
+        confirmButtonText: "Ir al inicio de mi cuenta",
+        confirmButtonColor: "#1e40af",
+        customClass: {
+            popup: "rounded-2xl shadow-xl",
+            title: "text-xl sm:text-2xl font-bold text-gray-800",
+            htmlContainer: "text-left text-sm sm:text-base text-gray-600 m-0 mt-3",
+            confirmButton: "w-full sm:w-auto rounded-full px-6 py-3 font-semibold mt-4",
+        },
+        html: `
+            <div class="space-y-2 rounded-xl bg-gray-50 p-4 border border-gray-200">
+                <p><strong class="text-gray-800">Titular:</strong> ${usuario.name}</p>
+                <p><strong class="text-gray-800">Tipo de cuenta:</strong> ${cuenta.accountName}</p>
+                <p><strong class="text-gray-800">N.° de cuenta:</strong> ${cuenta.accountNumber}</p>
+                <p><strong class="text-gray-800">Saldo inicial:</strong> $${cuenta.balance.toLocaleString("es-CO")}</p>
+            </div>
+        `,
+    });
+
+    if (result.isConfirmed) {
+        window.location.href = targetUrl;
+    }
+}
+
+regisForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     for (let step = 0; step < userFields.length; step += 1) {
@@ -68,6 +125,10 @@ regisForm.addEventListener("submit", (event) => {
     const usuario = createUserObject();
     const cuenta = createAccountObject(usuario.id);
 
+    persistRegistrationData(usuario, cuenta);
+
     console.log("Usuario creado:", usuario);
     console.log("Cuenta creada:", cuenta);
+
+    await showAccountCreatedModal(usuario, cuenta);
 });
