@@ -1,7 +1,7 @@
 {
   "usuarios": [
     {
-      "id": "u1",
+      "id": "1",
       "email": "camila.ruiz@example.com",
       "nombre": "Camila Ruiz",
       "fechaNacimiento": "1995-04-18",
@@ -10,46 +10,35 @@
       "contrasena": "Camila123!"
     },
     {
-      "id": "u2",
+      "id": "2",
       "email": "juan.perez@example.com",
       "nombre": "Juan Perez",
       "fechaNacimiento": "1988-09-12",
       "documento": "1023456789",
       "telefono": "3012345678",
       "contrasena": "Juan123!"
-    },
-    {
-      "id": "u3",
-      "email": "sofia.gomez@example.com",
-      "nombre": "Sofia Gomez",
-      "fechaNacimiento": "2012-02-24",
-      "documento": "1034567890",
-      "telefono": "3023456789",
-      "contrasena": "Sofia123!",
-      "tutorId": "u2",
-      "menor": true
     }
   ],
   "cuentas": [
     {
       "id": "101",
-      "usuarioId": "u1",
+      "usuarioId": 1,
       "tipo": "ahorros",
       "moneda": "COP",
-      "saldo": 2198000,
+      "saldo": 2150000,
       "estado": "activa"
     },
     {
       "id": "102",
-      "usuarioId": "u1",
+      "usuarioId": 1,
       "tipo": "corriente",
-      "moneda": "USD",
-      "saldo": 520,
+      "moneda": "COP",
+      "saldo": 540000,
       "estado": "activa"
     },
     {
       "id": "201",
-      "usuarioId": "u2",
+      "usuarioId": 2,
       "tipo": "ahorros",
       "moneda": "COP",
       "saldo": 2350000,
@@ -57,19 +46,11 @@
     },
     {
       "id": "202",
-      "usuarioId": "u2",
+      "usuarioId": 2,
       "tipo": "corriente",
       "moneda": "COP",
       "saldo": 980000,
       "estado": "activa"
-    },
-    {
-      "id": "301",
-      "usuarioId": "u3",
-      "tipo": "ahorros-menor",
-      "moneda": "COP",
-      "saldo": 150000,
-      "estado": "restringida"
     }
   ],
   "transacciones": [
@@ -127,28 +108,6 @@
       "descripcion": "Retiro de efectivo"
     },
     {
-      "id": "5006",
-      "cuentaId": "301",
-      "cuentaDestinoId": "201",
-      "tipo": "pago",
-      "monto": 25000,
-      "moneda": "COP",
-      "fecha": "2026-11-06T18:10:00",
-      "estado": "completada",
-      "descripcion": "Compra escolar"
-    },
-    {
-      "id": "5007",
-      "cuentaId": "201",
-      "cuentaDestinoId": "301",
-      "tipo": "transferencia",
-      "monto": 50000,
-      "moneda": "COP",
-      "fecha": "2026-11-07T08:35:00",
-      "estado": "completada",
-      "descripcion": "Mesada"
-    },
-    {
       "id": "5008",
       "cuentaId": "102",
       "tipo": "compra",
@@ -191,17 +150,6 @@
       "descripcion": "Consignacion"
     },
     {
-      "id": "5012",
-      "cuentaId": "301",
-      "cuentaDestinoId": "101",
-      "tipo": "pago",
-      "monto": 30000,
-      "moneda": "COP",
-      "fecha": "2026-11-12T17:15:00",
-      "estado": "pendiente",
-      "descripcion": "Pago pendiente"
-    },
-    {
       "id": "5013",
       "cuentaId": "102",
       "cuentaDestinoId": "201",
@@ -223,35 +171,34 @@
       "descripcion": "Compra de inventario"
     },
     {
-      "id": "5015",
-      "cuentaId": "101",
-      "cuentaDestinoId": "301",
-      "tipo": "transferencia",
-      "monto": 60000,
-      "moneda": "COP",
-      "fecha": "2026-11-15T09:45:00",
-      "estado": "completada",
-      "descripcion": "Apoyo familiar"
-    },
-    {
-      "cuentaId": "101",
-      "tipo": "deposito",
-      "monto": 248000,
-      "moneda": "COP",
-      "fecha": "2026-12-09T00:56:59.376Z",
-      "estado": "completada",
-      "descripcion": "nuevo saldo prueba",
-      "id": "g8JboM5azUI"
-    },
-    {
       "cuentaId": "101",
       "tipo": "deposito",
       "monto": 100000,
       "moneda": "COP",
-      "fecha": "2026-12-09T00:57:15.209Z",
+      "fecha": "2026-12-11T08:20:11.632Z",
       "estado": "completada",
-      "descripcion": "segunda prueba",
-      "id": "3B8-SL0W4xY"
+      "descripcion": "asada",
+      "id": "DuFgplje6Q4"
+    },
+    {
+      "cuentaId": "101",
+      "tipo": "deposito",
+      "monto": 200000,
+      "moneda": "COP",
+      "fecha": "2026-12-11T08:30:27.418Z",
+      "estado": "completada",
+      "descripcion": "ewe",
+      "id": "IbP6Gs7wKO8"
+    },
+    {
+      "cuentaId": "102",
+      "tipo": "deposito",
+      "monto": 20000,
+      "moneda": "COP",
+      "fecha": "2026-12-11T08:31:00.938Z",
+      "estado": "completada",
+      "descripcion": "prueba",
+      "id": "nqPSpJHiLMo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -120,3 +120,23 @@ export async function crearTransaccion(transaccion) {
     }
 }
 
+export async function indexCuentas(campo, valor) {
+    try {
+        const res = await fetch(
+            `${API_URL}${endpoints.cuentas}?${campo}=${encodeURIComponent(valor)}`,
+            {
+                cache: "no-store",
+                signal: AbortSignal.timeout(4000),
+            },
+        );
+        if (!res.ok)
+            throw new Error("La API de cuentas no respondió correctamente.");
+        const data = await res.json();
+        if (!Array.isArray(data))
+            throw new Error("La respuesta de cuentas no es un arreglo.");
+        return data;
+    } catch (error) {
+        console.error("Error en GET:", error);
+        return null;
+    }
+}
