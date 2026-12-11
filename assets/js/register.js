@@ -6,6 +6,7 @@ import {
     hasSelectedAccount,
     createAccountObject,
 } from "./accountRegister.js";
+import { registrarUsuario, crearCuenta } from "./api.js";
 
 const regisForm = document.getElementById("regisForm");
 const formContainer = document.getElementById("formContainer");
@@ -123,7 +124,9 @@ regisForm.addEventListener("submit", async (event) => {
     }
 
     const usuario = createUserObject();
+    await registrarUsuario(usuario);
     const cuenta = createAccountObject(usuario.id);
+    await crearCuenta(cuenta);
 
     persistRegistrationData(usuario, cuenta);
 

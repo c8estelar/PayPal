@@ -2,6 +2,7 @@ const accountButtons = document.querySelectorAll("[data-account]");
 const accountCards = document.querySelectorAll("[data-account-card]");
 const accountInput = document.getElementById("accountType");
 const accountNumberInput = document.getElementById("accountNumber");
+import { createUserObject } from "./userRegister.js";
 
 let selectedAccount = null;
 
@@ -94,10 +95,12 @@ export function createAccountObject(userId) {
         : "Cuenta de Ahorros";
 
     accountNumberInput.value = String(accountNumber);
+    const userIdAccount = createUserObject(id)
+    console.log(userIdAccount)
 
     return {
         id: generateUniqueId(),
-        userId,
+        userId: userIdAccount,
         type: selectedAccount,
         accountName: accountLabel,
         accountNumber,
