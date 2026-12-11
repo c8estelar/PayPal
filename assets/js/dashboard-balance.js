@@ -1,8 +1,8 @@
-import { refresh } from "./api.js";
+import { indexCuentas } from "./api.js";
 let accounts = null;
 const REFRESH_DELAY = 5000;
 export async function startDashboardBalance(userId, output, onAccounts) {
-    const data = await refresh();
+    const data = await indexCuentas();
     accounts = data;
     const totalsByCurrency = new Map();
     for (const account of accounts) {
@@ -30,7 +30,7 @@ export async function startDashboardBalance(userId, output, onAccounts) {
         ? amounts.join(" · ")
         : "Aún no tienes cuentas.";
     if (output.textContent !== message) output.textContent = message;
-    setTimeout(refresh, REFRESH_DELAY);
+    setTimeout(indexCuentas, REFRESH_DELAY);
     onAccounts?.(accounts);
     if (userId == null || userId === "") {
         output.textContent = "No se pudo identificar al usuario.";
