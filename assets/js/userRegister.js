@@ -55,6 +55,10 @@ export function validateUserStep(step) {
                 return "Ingresa una fecha de nacimiento válida.";
             }
 
+            if (year < 1900) {
+                return "El año de nacimiento no puede ser menor a 1900.";
+            }
+
             const today = new Date();
             today.setHours(0, 0, 0, 0);
 
