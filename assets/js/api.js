@@ -76,7 +76,7 @@ export async function indexCuentas(campo , valor) {
         if (!Array.isArray(data))
             throw new Error("La respuesta de cuentas no es un arreglo.");
         return data;
-    } catch {
+    } catch(error) {
         console.error("Error en GET:", error);
         return null;
     }
