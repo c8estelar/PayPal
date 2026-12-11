@@ -1,134 +1,219 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Registrarse en PayPal | Cuentas Personales | PayPal CO</title>
-        <script src="https://cdn.tailwindcss.com"></script> 
-    </head>
-    <body>
-        <main class="grid place-items-center min-h-screen">
-            <div class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center">
-                <img src="assets/img/loginLogo.svg" alt="PayPal Logo" class="mx-auto mb-6">
 
-                <form action="" id="regisForm" novalidate>
-                    <section data-step class="">
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="Correo electrónico"
-                            name="email"
-                            required
-                            class=" w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                        
-                        <button
-                            type="button"
-                            class=" btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            Siguiente
-                        </button>
-                    </section>
-                    <section data-step class="hidden">
-                        <input
-                            type="text"
-                            id="name"
-                            placeholder="Nombre completo"
-                            name="name"
-                            required
-                            class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                        
-                        <button
-                            type="button"
-                            class=" btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            Siguiente
-                        </button>
-                    </section>
-                    <section data-step class="hidden">
-                        <input
-                            type="date"
-                            id="date"
-                            name="date"
-                            required
-                            class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                        
-                        <button
-                            type="button"
-                            class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            Siguiente
-                        </button>
-                    </section>
-                    <section data-step class="hidden">
-                        <input
-                            type="text"
-                            id="document"
-                            placeholder="Numero de Cedula"
-                            name="document"
-                            required
-                            class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                        
-                        <button
-                            type="button"
-                            class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            Siguiente
-                        </button>
-                    </section>
-                    <section data-step class="hidden">
-                        <input
-                            type="tel"
-                            id="number"
-                            placeholder="Numero de telefono"
-                            name="number"
-                            required
-                            class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                        
-                        <button
-                            type="button"
-                            class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            Siguiente
-                        </button>
-                    </section>
-                    <section data-step class="hidden">
-                        <div class="relative">
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Escriba su contraseña"
-                                required
-                                class="w-full border border-gray-300 rounded-md py-2.5 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            >
-                            <button
-                                type="button"
-                                id="toggle-password"
-                                class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-md text-gray-500 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
-                                aria-label="Mostrar contraseña"
-                                aria-pressed="false"
-                            >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse en PayPal | Cuentas Personales | PayPal CO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+</head>
+
+<body class="bg-gray-50">
+
+    <main class="grid place-items-center min-h-screen px-4 py-8">
+
+        <div id="formContainer"
+            class="bg-white rounded-lg shadow-md p-8 max-w-md w-full items-center transition-all duration-300">
+
+            <img src="assets/img/loginLogo.svg" alt="PayPal Logo" class="mx-auto mb-6">
+
+            <form action="" id="regisForm" novalidate>
+
+                <!-- PASO 1: CORREO ELECTRÓNICO -->
+                <section data-step>
+
+                    <input type="email" id="email" placeholder="Correo electrónico"
+                        name="email" required
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                    <button type="button"
+                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Siguiente
+                    </button>
+
+                </section>
+
+                <!-- PASO 2: NOMBRE -->
+                <section data-step class="hidden">
+
+                    <input type="text" id="name" placeholder="Nombre completo"
+                        name="name" required
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                    <button type="button"
+                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Siguiente
+                    </button>
+
+                </section>
+
+                <!-- PASO 3: FECHA DE NACIMIENTO -->
+                <section data-step class="hidden">
+
+                    <input type="date" id="date" name="date" required
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                    <button type="button"
+                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Siguiente
+                    </button>
+
+                </section>
+
+                <!-- PASO 4: DOCUMENTO -->
+                <section data-step class="hidden">
+
+                    <input type="text" id="document" placeholder="Numero de Cedula"
+                        name="document" required
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                    <button type="button"
+                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Siguiente
+                    </button>
+
+                </section>
+
+                <!-- PASO 5: TELÉFONO -->
+                <section data-step class="hidden">
+
+                    <input type="tel" id="number" placeholder="Numero de telefono"
+                        name="number" required
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                    <button type="button"
+                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Siguiente
+                    </button>
+
+                </section>
+
+                <!-- PASO 6: CONTRASEÑA -->
+                <section data-step class="hidden">
+
+                    <div class="relative">
+                        <input type="password" id="password" name="password" placeholder="Escriba su contraseña" required
+                            class="w-full border border-gray-300 rounded-md py-2.5 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="button" id="toggle-password"
+                            class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-md text-gray-500 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+                            aria-label="Mostrar contraseña" aria-pressed="false">
                             <img src="assets/img/eye.svg" alt="" class="h-5 w-5" id="toggle-password-icon">
-                            </button>
-                                
-                        </div>
-                        <button
-                            type="submit"
-                            class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            Siguiente
                         </button>
+                    </div>
 
-                    </section>
-                </form>
-            </div>
-        </main>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-        <script src="assets/js/register.js" type="module"></script>
-    </body>
+                    <button type="button"
+                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Siguiente
+                    </button>
+
+                </section>
+
+                <!-- PASO 7: TIPO DE CUENTA -->
+                <section data-step class="hidden">
+
+                    <div class="text-center mb-8">
+
+                        <h2 class="text-2xl font-semibold text-gray-800">
+                            Selecciona tu tipo de cuenta
+                        </h2>
+
+                        <p class="text-sm text-gray-500 mt-2">
+                            Elige la opción que mejor se adapte a tus necesidades.
+                        </p>
+
+                    </div>
+
+                    <!-- INPUTS OCULTOS -->
+                    <input type="hidden" name="account" id="accountType">
+                    <input type="hidden" name="accountNumber" id="accountNumber">
+
+                    <!-- TARJETAS -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                        <!-- CUENTA CORRIENTE -->
+                        <div data-account-card="corriente"
+                            class="rounded-xl border-2 border-gray-200 bg-white shadow-md overflow-hidden transition-all duration-200">
+
+                            <img
+                                class="w-full h-56 object-cover"
+                                src="./assets/img/cuenta corriente imagen.jpg"
+                                alt="Cuenta corriente">
+
+                            <div class="p-6 text-gray-800">
+
+                                <h5 class="mb-3 text-xl font-semibold">
+                                    Cuenta Corriente
+                                </h5>
+
+                                <p class="mb-5 text-sm leading-relaxed text-gray-600">
+                                    Realiza operaciones financieras de manera frecuente,
+                                    administra tus fondos y efectúa depósitos, retiros
+                                    y transferencias según tus necesidades.
+                                </p>
+
+                                <button type="button"
+                                    data-account="corriente"
+                                    aria-pressed="false"
+                                    class="w-full rounded-full bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                    Seleccionar
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- CUENTA DE AHORROS -->
+                        <div data-account-card="ahorros"
+                            class="rounded-xl border-2 border-gray-200 bg-white shadow-md overflow-hidden transition-all duration-200">
+
+                            <img
+                                class="w-full h-56 object-cover"
+                                src="./assets/img/cuenta ahorros imagen.jpg"
+                                alt="Cuenta de ahorros">
+
+                            <div class="p-6 text-gray-800">
+
+                                <h5 class="mb-3 text-xl font-semibold">
+                                    Cuenta de Ahorros
+                                </h5>
+
+                                <p class="mb-5 text-sm leading-relaxed text-gray-600">
+                                    Guarda y administra tu dinero de forma segura,
+                                    realiza depósitos y retiros, y mantén tus fondos
+                                    disponibles mientras fomentas el hábito del ahorro.
+                                </p>
+
+                                <button type="button"
+                                    data-account="ahorros"
+                                    aria-pressed="false"
+                                    class="w-full rounded-full bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                    Seleccionar
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTÓN SIGUIENTE -->
+                    <button type="submit"
+                        class="btn-send block mx-auto mt-8 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Siguiente
+                    </button>
+
+                </section>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/register.js" type="module"></script>
+
+</body>
+
 </html>
