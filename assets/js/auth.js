@@ -10,7 +10,7 @@ const togglerIcon = document.getElementById("toggle-password-icon")
 const countrySelect = document.getElementById("country")
 const countryFlag = document.getElementById("country-flag")
 countrySelect.addEventListener("change", (event)=>{
-    countryFlag.src = `assets/img/banderas/${countrySelect.value}.svg`
+    countryFlag.src = `./assets/img/banderas/${countrySelect.value}.svg`
 })
 formSteps((step)=>{
     if(step != 0) return false
@@ -22,13 +22,13 @@ toggler.addEventListener('click', (event)=>{
         passwordField.type = "text"
         toggler.setAttribute("aria-pressed", "true")
         toggler.setAttribute("aria-label", "Ocultar contraseña")
-        togglerIcon.src = "assets/img/eye_show.svg"
+        togglerIcon.src = "./assets/img/eye_show.svg"
     }
     else{
         passwordField.type = "password"
         toggler.setAttribute("aria-pressed", "false")
         toggler.setAttribute("aria-label", "Mostrar contraseña")
-        togglerIcon.src = "assets/img/eye.svg"
+        togglerIcon.src = "./assets/img/eye.svg"
     }
 })
 logForm.addEventListener("submit", async (event) => {

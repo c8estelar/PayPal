@@ -4,7 +4,7 @@ import { actualizarSaldo, crearTransaccion } from "./api.js";
 export async function pedirDatosDeposito() {
     const { value: formValues } = await Swal.fire({
         title: "Depositar a tu cuenta",
-        imageUrl: "assets/img/depositar.svg",
+        imageUrl: "./assets/img/depositar.svg",
         imageWidth: 64,
         imageHeight: 64,
         imageAlt: "",
