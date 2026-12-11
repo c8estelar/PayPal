@@ -3,7 +3,34 @@ import { SESSION_KEY } from "./config.js";
 import { formSteps } from "./steps.js";
 import { userAlert } from "./Alerts.js";
 const logForm = document.getElementById("logForm");
-formSteps()
+const emailUser = document.getElementById("emailUser")
+const passwordField = document.getElementById("password")
+const toggler = document.getElementById("toggle-password")
+const togglerIcon = document.getElementById("toggle-password-icon")
+const countrySelect = document.getElementById("country")
+const countryFlag = document.getElementById("country-flag")
+countrySelect.addEventListener("change", (event)=>{
+    countryFlag.src = `./assets/img/banderas/${countrySelect.value}.svg`
+})
+formSteps((step)=>{
+    if(step != 0) return false
+    emailUser.textContent = logForm.elements.user.value
+    return true
+})
+toggler.addEventListener('click', (event)=>{
+    if(passwordField.type === "password"){
+        passwordField.type = "text"
+        toggler.setAttribute("aria-pressed", "true")
+        toggler.setAttribute("aria-label", "Ocultar contraseña")
+        togglerIcon.src = "./assets/img/eye_show.svg"
+    }
+    else{
+        passwordField.type = "password"
+        toggler.setAttribute("aria-pressed", "false")
+        toggler.setAttribute("aria-label", "Mostrar contraseña")
+        togglerIcon.src = "./assets/img/eye.svg"
+    }
+})
 logForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const formData = new FormData(logForm);
@@ -21,6 +48,7 @@ logForm.addEventListener("submit", async (event) => {
     if (!validUser) {
         userAlert()
         return;
+        
     }
     if (logInData.password !== validUser.contrasena) {
         userAlert()

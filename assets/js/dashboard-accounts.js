@@ -1,7 +1,6 @@
-const accountTypes = new Map([
+export const accountTypes = new Map([
     ["ahorros", "Cuenta de ahorros"],
-    ["corriente", "Cuenta corriente"],
-    ["ahorros-menor", "Cuenta de ahorros para menores"],
+    ["corriente", "Cuenta corriente"]
 ]);
 
 function maskAccountNumber(accountNumber) {
@@ -10,7 +9,7 @@ function maskAccountNumber(accountNumber) {
     return "•••• " + digits.slice(-4);
 }
 
-function formatBalance(balance, currency) {
+export function formatBalance(balance, currency) {
     if (!Number.isFinite(balance) || typeof currency !== "string" || !/^[A-Z]{3}$/.test(currency)) {
         return "Saldo no disponible";
     }

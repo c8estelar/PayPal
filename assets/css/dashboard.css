@@ -359,7 +359,7 @@
     box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
 }
 
-.account-options button {
+.account-options a {
     display: block;
     width: 100%;
     min-height: 44px;
@@ -368,12 +368,11 @@
     text-align: left;
 }
 
-.account-options button:hover,
-.account-options button[aria-pressed="true"] {
-    background: var(--paypal-gray-bg);
+.account-options a:hover { 
+background: var(--paypal-gray-bg);
 }
 
-.account-options button:focus-visible {
+.account-options a:focus-visible {
     outline-color: var(--paypal-blue-primary);
     outline-offset: 0;
 }

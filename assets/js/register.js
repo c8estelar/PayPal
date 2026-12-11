@@ -1,9 +1,31 @@
 import { formSteps, showSteps } from "./steps.js";
 import { showValidationError } from "./Alerts.js";
+import { userFields, validateUserStep, createUserObject } from "./userRegister.js";
+import {
+    initAccountSelection,
+    hasSelectedAccount,
+    createAccountObject,
+} from "./accountRegister.js";
+import { registrarUsuario, crearCuenta } from "./api.js";
 
 const regisForm = document.getElementById("regisForm");
-const formContainer = document.getElementById("formContainer");
-
+const passwordField = document.getElementById("password")
+const toggler = document.getElementById("toggle-password")
+const togglerIcon = document.getElementById("toggle-password-icon")
+toggler.addEventListener('click', (event)=>{
+    if(passwordField.type === "password"){
+        passwordField.type = "text"
+        toggler.setAttribute("aria-pressed", "true")
+        toggler.setAttribute("aria-label", "Ocultar contraseña")
+        togglerIcon.src = "./assets/img/eye_show.svg"
+    }
+    else{
+        passwordField.type = "password"
+        toggler.setAttribute("aria-pressed", "false")
+        toggler.setAttribute("aria-label", "Mostrar contraseña")
+        togglerIcon.src = "./assets/img/eye.svg"
+    }
+})
 const fields = [
     document.getElementById("email"),
     document.getElementById("name"),
@@ -46,262 +68,126 @@ function getNextAccountNumber(accountType) {
 
 const sections = document.querySelectorAll("[data-step]");
 
-const observer = new MutationObserver(() => {
+// Ruta de destino de la página de inicio de la cuenta
+const ACCOUNT_HOME_URL = "./account-home.html";
 
+const observer = new MutationObserver(() => {
     const lastSection = sections[sections.length - 1];
     const isAccountStep = !lastSection.classList.contains("hidden");
 
     formContainer.classList.toggle("max-w-5xl", isAccountStep);
     formContainer.classList.toggle("max-w-md", !isAccountStep);
-
 });
 
-sections.forEach(section => {
+sections.forEach((section) => {
     observer.observe(section, {
         attributes: true,
-        attributeFilter: ["class"]
+        attributeFilter: ["class"],
     });
 });
 
-// ==========================================
-// VALIDACIONES
-// ==========================================
-
-function getValidationError(step) {
-
-    // Validación de selección de cuenta
-    if (step >= fields.length) {
-        return selectedAccount
-            ? ""
-            : "Debes seleccionar y confirmar un tipo de cuenta.";
+formSteps((step) => {
+    if (step < userFields.length) {
+        const error = validateUserStep(step);
+        if (error) {
+            showValidationError(error);
+            return false;
+        }
+        return true;
     }
 
-    const value = fields[step].value.trim();
+    if (!hasSelectedAccount()) {
+        showValidationError("Debes seleccionar y confirmar un tipo de cuenta.");
+        return false;
+    }
 
-    if (!value) return "Este campo es obligatorio.";
+    return true;
+});
 
-    switch (step) {
+initAccountSelection();
 
-        case 0:
-            return fields[step].validity.valid
-                ? ""
-                : "Ingresa un correo electrónico válido.";
+function persistRegistrationData(usuario, cuenta) {
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    const accounts = JSON.parse(localStorage.getItem("accounts") || "[]");
 
-        case 1:
-            return /^[\p{L}][\p{L}\s'-]*$/u.test(value) && value.length >= 3
-                ? ""
-                : "Ingresa un nombre válido, sin números ni símbolos.";
+    users.push(usuario);
+    accounts.push(cuenta);
 
-        case 2: {
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("accounts", JSON.stringify(accounts));
+    localStorage.setItem("activeAccountId", cuenta.id);
+    localStorage.setItem("activeUserId", usuario.id);
+}
 
-            const now = new Date();
+async function showAccountCreatedModal(usuario, cuenta) {
+    const params = new URLSearchParams({
+        accountId: cuenta.id,
+        userId: usuario.id,
+        type: cuenta.type,
+        accountNumber: String(cuenta.accountNumber),
+    });
 
-            const minAdultDate = [
-                now.getFullYear() - 18,
-                String(now.getMonth() + 1).padStart(2, "0"),
-                String(now.getDate()).padStart(2, "0"),
-            ].join("-");
+    const targetUrl = `${ACCOUNT_HOME_URL}?${params.toString()}`;
 
-            const [year, month, day] = value.split("-").map(Number);
+    const result = await Swal.fire({
+        title: "¡Cuenta creada con éxito!",
+        icon: "success",
+        width: "min(92vw, 30rem)",
+        padding: "1.5rem",
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        showCancelButton: false,
+        confirmButtonText: "Ir al inicio de mi cuenta",
+        confirmButtonColor: "#1e40af",
+        customClass: {
+            popup: "rounded-2xl shadow-xl",
+            title: "text-xl sm:text-2xl font-bold text-gray-800",
+            htmlContainer: "text-left text-sm sm:text-base text-gray-600 m-0 mt-3",
+            confirmButton: "w-full sm:w-auto rounded-full px-6 py-3 font-semibold mt-4",
+        },
+        html: `
+            <div class="space-y-2 rounded-xl bg-gray-50 p-4 border border-gray-200">
+                <p><strong class="text-gray-800">Titular:</strong> ${usuario.name}</p>
+                <p><strong class="text-gray-800">Tipo de cuenta:</strong> ${cuenta.accountName}</p>
+                <p><strong class="text-gray-800">N.° de cuenta:</strong> ${cuenta.accountNumber}</p>
+                <p><strong class="text-gray-800">Saldo inicial:</strong> $${cuenta.balance.toLocaleString("es-CO")}</p>
+            </div>
+        `,
+    });
 
-            const birthDate = new Date(year, month - 1, day);
-
-            const isValidDate =
-                /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-                !Number.isNaN(birthDate.getTime()) &&
-                birthDate.getFullYear() === year &&
-                birthDate.getMonth() === month - 1 &&
-                birthDate.getDate() === day;
-
-            if (!isValidDate) {
-                return "Ingresa una fecha de nacimiento válida.";
-            }
-
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-
-            if (birthDate > today) {
-                return "La fecha de nacimiento no puede ser futura.";
-            }
-
-            if (value > minAdultDate) {
-                return "Debes tener al menos 18 años.";
-            }
-
-            return "";
-        }
-
-        case 3:
-            return /^\d{6,10}$/.test(value)
-                ? ""
-                : "El documento debe tener entre 6 y 10 dígitos.";
-
-        case 4:
-            return /^3\d{9}$/.test(value)
-                ? ""
-                : "Ingresa un celular colombiano de 10 dígitos que empiece por 3.";
-
-        case 5:
-            return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(value)
-                ? ""
-                : "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula, número y símbolo.";
-
-        default:
-            return "";
+    if (result.isConfirmed) {
+        window.location.href = targetUrl;
     }
 }
 
-// ==========================================
-// NAVEGACIÓN ENTRE PASOS
-// ==========================================
-
-formSteps((step) => {
-
-    const error = getValidationError(step);
-
-    if (error) {
-        showValidationError(error);
-    }
-
-    return !error;
-
-});
-
-// ==========================================
-// CONFIRMAR SELECCIÓN DE CUENTA
-// ==========================================
-
-accountButtons.forEach(button => {
-
-    button.addEventListener("click", async () => {
-
-        const account = button.dataset.account;
-
-        const accountName = account === "corriente"
-            ? "Cuenta Corriente"
-            : "Cuenta de Ahorros";
-
-        const result = await Swal.fire({
-
-            title: "¿Confirmas tu elección?",
-
-            text: `Has seleccionado ${accountName}. ¿Deseas continuar?`,
-
-            icon: "question",
-
-            showCancelButton: true,
-
-            confirmButtonText: "Sí, confirmar",
-
-            cancelButtonText: "Cancelar",
-
-            confirmButtonColor: "#1e40af",
-
-            cancelButtonColor: "#6b7280",
-
-            reverseButtons: true,
-
-            focusCancel: true
-
-        });
-
-        // Si cancela, no modificamos la selección
-        if (!result.isConfirmed) return;
-
-        // Guardar la selección confirmada
-        selectedAccount = account;
-
-        accountInput.value = account;
-
-        // Actualizar apariencia de las tarjetas
-        accountCards.forEach(card => {
-
-            const isSelected = card.dataset.accountCard === account;
-
-            card.classList.toggle("border-blue-700", isSelected);
-            card.classList.toggle("ring-2", isSelected);
-            card.classList.toggle("ring-blue-100", isSelected);
-
-            card.classList.toggle("border-gray-200", !isSelected);
-
-        });
-
-        // Actualizar botones
-        accountButtons.forEach(accountButton => {
-
-            const isSelected = accountButton.dataset.account === account;
-
-            accountButton.setAttribute("aria-pressed", String(isSelected));
-
-            accountButton.textContent = isSelected
-                ? "Cuenta seleccionada"
-                : "Seleccionar";
-
-        });
-
-        await Swal.fire({
-
-            title: "¡Elección confirmada!",
-
-            text: `Has seleccionado ${accountName}.`,
-
-            icon: "success",
-
-            confirmButtonText: "Continuar",
-
-            confirmButtonColor: "#1e40af"
-
-        });
-
-    });
-
-});
-
-// ==========================================
-// ENVÍO DEL FORMULARIO
-// ==========================================
-
-regisForm.addEventListener("submit", (event) => {
-
+regisForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    // Validar los seis campos
-    for (let step = 0; step < fields.length; step += 1) {
-
-        const error = getValidationError(step);
+    for (let step = 0; step < userFields.length; step += 1) {
+        const error = validateUserStep(step);
 
         if (error) {
-
             showSteps(step);
-
             showValidationError(error);
-
-            fields[step].focus();
-
+            userFields[step].focus();
             return;
         }
-
     }
 
-    // Validar selección de cuenta
-    if (!selectedAccount) {
-
-        showValidationError(
-            "Debes seleccionar y confirmar un tipo de cuenta."
-        );
-
+    if (!hasSelectedAccount()) {
+        showValidationError("Debes seleccionar y confirmar un tipo de cuenta.");
         return;
     }
 
-    // Asignar número de cuenta correlativo según el tipo seleccionado
-    accountNumberInput.value = String(getNextAccountNumber(selectedAccount));
+    const usuario = createUserObject();
+    await registrarUsuario(usuario);
+    const cuenta = createAccountObject(usuario.id);
+    await crearCuenta(cuenta);
 
-    // Obtener datos del formulario
-    const formData = new FormData(regisForm);
+    persistRegistrationData(usuario, cuenta);
 
-    const usuarios = Object.fromEntries(formData.entries());
+    console.log("Usuario creado:", usuario);
+    console.log("Cuenta creada:", cuenta);
 
-    // Registro de demostración
-    console.log(usuarios);
-
+    await showAccountCreatedModal(usuario, cuenta);
 });

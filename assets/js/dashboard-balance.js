@@ -1,9 +1,10 @@
-import { API_URL, endpoints } from "./config.js";
+import { indexCuentas } from "./api.js";
 import { renderAccounts } from "./dashboard-accounts.js";
 
 const REFRESH_DELAY = 5000;
 
 export function startDashboardBalance(userId) {
+    // El <p> del saldo se busca aquí: quien llama solo necesita pasar el id del usuario.
     const output = document.getElementById("dashboard-balance");
 
     function showMessage(message) {
@@ -11,44 +12,44 @@ export function startDashboardBalance(userId) {
     }
 
     if (userId == null || userId === "") {
-        output.textContent = "No se pudo identificar al usuario.";
+        showMessage("No se pudo identificar al usuario.");
         renderAccounts(null, userId);
         return;
     }
 
-    const url = new URL(endpoints.cuentas, API_URL);
-    url.searchParams.set("usuarioId", userId);
-
     async function refresh() {
-        let accounts = null;
-        try {
-            const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(4000) });
-            if (!response.ok) throw new Error("La API de cuentas no respondió correctamente.");
-            const data = await response.json();
-            if (!Array.isArray(data)) throw new Error("La respuesta de cuentas no es un arreglo.");
-            accounts = data;
-            const totalsByCurrency = {};
+        // El servidor ya devuelve solo las cuentas de este usuario. null = la API falló.
+        const accounts = await indexCuentas("usuarioId", userId);
 
-            for (const account of accounts) {
-                if (String(account.usuarioId) !== String(userId)) continue;
-                const { moneda, saldo } = account;
-                if (!/^[A-Z]{3}$/.test(moneda) || !Number.isFinite(saldo)) throw new Error("Saldo o moneda inválidos.");
-                // Sumamos centavos para evitar errores al acumular decimales.
-                const cents = Math.round(saldo * 100);
-                totalsByCurrency[moneda] = (totalsByCurrency[moneda] || 0) + cents;
-            }
-
-            const amounts = Object.keys(totalsByCurrency).sort().map(currency => (
-                new Intl.NumberFormat("es-CO", { style: "currency", currency, currencyDisplay: "code" }).format(totalsByCurrency[currency] / 100)
-            ));
-            showMessage(amounts.length ? amounts.join(" · ") : "Aún no tienes cuentas.");
-        } catch {
+        if (accounts === null) {
             showMessage("No se pudo actualizar el saldo. Reintentando…");
-        } finally {
-            setTimeout(refresh, REFRESH_DELAY);
-            renderAccounts(accounts, userId);
+        } else {
+            showMessage(formatTotals(accounts));
         }
+
+        renderAccounts(accounts, userId);
+        // Se vuelve a consultar cada 5 s para que el saldo se mantenga al día.
+        setTimeout(refresh, REFRESH_DELAY);
     }
 
     refresh();
+}
+
+// Suma los saldos por moneda (en centavos para evitar errores de decimales) y los deja en texto.
+function formatTotals(accounts) {
+    const totalsByCurrency = new Map();
+
+    for (const { moneda, saldo } of accounts) {
+        if (!/^[A-Z]{3}$/.test(moneda) || !Number.isFinite(saldo)) continue;
+        const cents = Math.round(saldo * 100);
+        totalsByCurrency.set(moneda, (totalsByCurrency.get(moneda) ?? 0) + cents);
+    }
+
+    const amounts = [...totalsByCurrency]
+        .sort(([first], [second]) => first.localeCompare(second))
+        .map(([currency, cents]) =>
+            new Intl.NumberFormat("es-CO", { style: "currency", currency, currencyDisplay: "code" }).format(cents / 100),
+        );
+
+    return amounts.length ? amounts.join(" · ") : "Aún no tienes cuentas.";
 }
