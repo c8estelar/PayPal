@@ -39,13 +39,15 @@
                         <ul
                             class="m-0 w-56 list-none overflow-hidden rounded-2xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
                             <li>
-                                <a href="#"
-                                    class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta
+                                <a href="./cuenta.html?tipo=ahorros"
+                                    data-nav-cuenta="ahorros"
+                                    class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary aria-disabled:pointer-events-none aria-disabled:opacity-50">Cuenta
                                     ahorro</a>
                             </li>
                             <li>
-                                <a href="#"
-                                    class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta
+                                <a href="./cuenta.html?tipo=corriente"
+                                    data-nav-cuenta="corriente"
+                                    class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary aria-disabled:pointer-events-none aria-disabled:opacity-50">Cuenta
                                     corriente</a>
                             </li>
                         </ul>
@@ -94,7 +96,7 @@
                         class="operaciones flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img
                             src="./assets/img/depositar.svg" alt=""
                             class="h-5 w-5 shrink-0 brightness-0 invert">Depositar</button>
-                    <button type="button"
+                    <button type="button" id="retirar"
                         class="operaciones flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img
                             src="./assets/img/retirar.svg" alt=""
                             class="h-5 w-5 shrink-0 brightness-0 invert">Retirar</button>
@@ -158,7 +160,7 @@
                     <li class="group relative">
                         <button type="button" aria-current="page" aria-haspopup="true"
                             class="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-paypal-text transition-colors hover:bg-paypal-background group-focus-within:bg-paypal-background">
-                            <img src="./assets/img/marcador.svg" alt="" class="h-4 w-4">
+                            <img src="./assets/img/billetera.svg" alt="" class="h-4 w-4">
                             <span id="cuenta-breadcrumb"></span>
                             <img id="cuenta-flecha" src="./assets/img/flecha-abajo.svg" alt=""
                                 class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
@@ -170,7 +172,7 @@
                             <div class="w-64 rounded-xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
                                 <a id="cuenta-alterna-link" href="#"
                                     class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-paypal-background">
-                                    <img src="./assets/img/marcador.svg" alt="" class="h-4 w-4 shrink-0">
+                                    <img src="./assets/img/billetera.svg" alt="" class="h-4 w-4 shrink-0">
                                     <span id="cuenta-alterna-nombre"
                                         class="min-w-0 flex-1 truncate text-sm text-paypal-text"></span>
                                 </a>
@@ -182,7 +184,7 @@
 
             <h2 id="info-title" class="m-0 mb-3 text-sm font-normal text-paypal-text">Operaciones</h2>
             <div class="flex flex-col gap-4">
-                <button id="depositar" type="button"
+                <button type="button"
                     class="operaciones depositar flex min-h-[7rem] items-end justify-between gap-4 rounded-xl text-left text-white transition-opacity">
                     <p class="m-0 text-base font-bold mx-4 my-4">Depositar</p>
                     <img src="./assets/img/iconos-Operaciones/depositarDinerito.svg" alt="" class="h-20 w-20">

@@ -1,6 +1,16 @@
 import { showValidationError, confirmAlert,confirmAlertRetiro,  successMovement } from "./Alerts.js";
 import { actualizarSaldo, crearTransaccion } from "./api.js";
 
+function formatearMonto(inputMonto){
+    let montoNormalizado = inputMonto.value.replace(/\D/g, "")
+    if(montoNormalizado === ""){
+        inputMonto.value= ""
+        return 
+    } 
+        montoNormalizado = Number(montoNormalizado)
+        const montoFormateado = new Intl.NumberFormat("es-CO").format(montoNormalizado)
+        inputMonto.value = montoFormateado;
+}
 export async function pedirDatosDeposito() {
     const { value: formValues } = await Swal.fire({
         title: "Depositar a tu cuenta",
@@ -12,7 +22,7 @@ export async function pedirDatosDeposito() {
             <div class="mt-2 flex flex-col gap-5 text-left">
                 <div class="flex flex-col gap-2">
                     <label for="monto" class="text-sm font-semibold text-paypal-text">Monto</label>
-                    <input type="number" name="monto" id="monto" min="0" step="0.01" inputmode="decimal" placeholder="0,00"
+                    <input type="text" name="monto" id="monto" inputmode="numeric" placeholder="0"
                         class="w-full rounded-xl border border-paypal-border bg-paypal-surface px-4 py-3 text-2xl text-paypal-text outline-none transition-colors placeholder:text-paypal-muted focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
                 </div>
                 <div class="flex flex-col gap-2">
@@ -40,7 +50,14 @@ export async function pedirDatosDeposito() {
                 "rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
         },
         focusConfirm: false,
-        didOpen: () => document.getElementById("monto").focus(),
+        didOpen: () =>{
+            const inputMonto = document.getElementById("monto")
+            inputMonto.focus()
+            inputMonto.addEventListener("input", ()=>{
+                formatearMonto(inputMonto)
+            })
+            
+        },
         preConfirm: () => {
             return {
                 monto: document.getElementById("monto").value,
@@ -63,7 +80,7 @@ export async function pedirDatosRetiro() {
             <div class="mt-2 flex flex-col gap-5 text-left">
                 <div class="flex flex-col gap-2">
                     <label for="monto" class="text-sm font-semibold text-paypal-text">Monto</label>
-                    <input type="number" name="monto" id="monto" min="0" step="0.01" inputmode="decimal" placeholder="0,00"
+                    <input type="text" name="monto" id="monto" inputmode="numeric" placeholder="0"
                         class="w-full rounded-xl border border-paypal-border bg-paypal-surface px-4 py-3 text-2xl text-paypal-text outline-none transition-colors placeholder:text-paypal-muted focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
                 </div>
             </div>`,
@@ -84,7 +101,13 @@ export async function pedirDatosRetiro() {
                 "rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
         },
         focusConfirm: false,
-        didOpen: () => document.getElementById("monto").focus(),
+        didOpen: () =>{
+            const inputMonto = document.getElementById("monto")
+            inputMonto.focus()
+            inputMonto.addEventListener("input", ()=>{
+                formatearMonto(inputMonto)
+            })
+        },
         preConfirm: () => {
             return {
                 monto: document.getElementById("monto").value,
@@ -108,6 +131,7 @@ function armarRetiro(cuentaId, monto, moneda,  fecha){
 export async function retirarSaldo(cuentaActual) {
     const datos = await pedirDatosRetiro();
     if (!datos) return
+    datos.monto = datos.monto.replace(/\D/g,"")
     if(datos.monto === "") return showValidationError("Ingresa un monto")
     datos.monto = Number(datos.monto);
     if(!Number.isFinite(datos.monto)) return showValidationError("El monto debe ser un numero")
@@ -117,8 +141,8 @@ export async function retirarSaldo(cuentaActual) {
     const nuevoSaldo = cuentaActual.saldo - datos.monto
     const cuentaActualizada = await actualizarSaldo(cuentaActual.id, nuevoSaldo)
     if (cuentaActualizada === null) return showValidationError("no se pudo realizar la actualizacion");
-    const fechaDeposito = new Date().toISOString()
-    const transaccion = armarDeposito(cuentaActual.id,datos.monto, cuentaActual.moneda ,fechaDeposito)
+    const fechaRetiro = new Date().toISOString()
+    const transaccion = armarRetiro(cuentaActual.id,datos.monto, cuentaActual.moneda ,fechaRetiro)
     const Enviartransaccion = await crearTransaccion(transaccion)
     if (Enviartransaccion === null) return showValidationError("no se pudo realizar la transaccion")
     successMovement()
@@ -128,7 +152,7 @@ function armarDeposito(cuentaId, monto, moneda,  fecha, descripcion){
     return {
         cuentaId : cuentaId,
         tipo : "deposito",
-        monto: monto,
+        monto : monto,
         moneda : moneda,
         fecha : fecha,
         estado : "completada",
@@ -139,6 +163,7 @@ function armarDeposito(cuentaId, monto, moneda,  fecha, descripcion){
 export async function depositarSaldo(cuentaActual) {
     const datos = await pedirDatosDeposito();
     if (!datos) return
+    datos.monto = datos.monto.replace(/\D/g, "")
     if(datos.monto === "") return showValidationError("Ingresa un monto")
     datos.monto = Number(datos.monto);
     if(!Number.isFinite(datos.monto)) return showValidationError("El monto debe ser un numero")

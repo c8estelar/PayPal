@@ -52,7 +52,7 @@
       "usuarioId": 1,
       "tipo": "ahorros",
       "moneda": "COP",
-      "saldo": 1800000,
+      "saldo": 1500000,
       "estado": "activa"
     },
     {
@@ -60,7 +60,7 @@
       "usuarioId": 1,
       "tipo": "corriente",
       "moneda": "COP",
-      "saldo": 1040000,
+      "saldo": 1140000,
       "estado": "activa"
     },
     {
@@ -97,7 +97,7 @@
       "nombreCuenta": "Cuenta de Ahorros",
       "numeroCuenta": 7,
       "moneda": "COP",
-      "saldo": 300000,
+      "saldo": 700000,
       "estado": "activa",
       "fechaCreacion": "2026-12-11T22:31:24.824Z"
     },
@@ -299,6 +299,91 @@
       "estado": "completada",
       "descripcion": "prueba deposito 1",
       "id": "9teTtiICuGo"
+    },
+    {
+      "cuentaId": "101",
+      "tipo": "deposito",
+      "monto": 100000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T04:27:36.146Z",
+      "estado": "completada",
+      "id": "Lbw4fL5Fkz0"
+    },
+    {
+      "cuentaId": "JZTzRh2Xvkg",
+      "tipo": "retiro",
+      "monto": 100000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T04:30:35.627Z",
+      "estado": "completada",
+      "id": "dtx9_t_o1_8"
+    },
+    {
+      "cuentaId": "JZTzRh2Xvkg",
+      "tipo": "deposito",
+      "monto": 500000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T04:30:47.337Z",
+      "estado": "completada",
+      "descripcion": "prueba",
+      "id": "JxWN7NVBfkc"
+    },
+    {
+      "cuentaId": "JZTzRh2Xvkg",
+      "tipo": "deposito",
+      "monto": 1000000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T04:33:24.466Z",
+      "estado": "completada",
+      "descripcion": "",
+      "id": "6mQTWrzyrew"
+    },
+    {
+      "cuentaId": "JZTzRh2Xvkg",
+      "tipo": "retiro",
+      "monto": 1000000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T04:33:36.674Z",
+      "estado": "completada",
+      "id": "kPToCCFgzh4"
+    },
+    {
+      "cuentaId": "101",
+      "tipo": "retiro",
+      "monto": 100000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T05:10:05.439Z",
+      "estado": "completada",
+      "id": "XKxw6tihphw"
+    },
+    {
+      "cuentaId": "101",
+      "tipo": "deposito",
+      "monto": 100000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T05:11:21.498Z",
+      "estado": "completada",
+      "descripcion": "aaa",
+      "id": "S8iqe_IqOyg"
+    },
+    {
+      "cuentaId": "101",
+      "tipo": "retiro",
+      "monto": 200000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T05:11:28.673Z",
+      "estado": "completada",
+      "id": "aoinY_257y4"
+    },
+    {
+      "cuentaId": "102",
+      "tipo": "deposito",
+      "monto": 100000,
+      "moneda": "COP",
+      "fecha": "2026-12-12T05:11:38.157Z",
+      "estado": "completada",
+      "descripcion": "",
+      "id": "OLn70Z6YkWc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
