@@ -299,45 +299,6 @@
       "estado": "completada",
       "descripcion": "prueba deposito 1",
       "id": "9teTtiICuGo"
-    },
-    {
-      "cuentaId": "101",
-      "tipo": "deposito",
-      "monto": 150000,
-      "moneda": "COP",
-      "fecha": "2026-12-12T00:14:12.300Z",
-      "estado": "completada",
-      "descripcion": "pago",
-      "id": "AvVxvIp4-fg"
-    },
-    {
-      "cuentaId": "101",
-      "tipo": "deposito",
-      "monto": 300000,
-      "moneda": "COP",
-      "fecha": "2026-12-12T00:16:02.670Z",
-      "estado": "completada",
-      "descripcion": "a",
-      "id": "4tvXtLi8XMw"
-    },
-    {
-      "cuentaId": "101",
-      "tipo": "deposito",
-      "monto": 100000,
-      "moneda": "COP",
-      "fecha": "2026-12-12T00:18:08.739Z",
-      "estado": "completada",
-      "descripcion": "a",
-      "id": "qBhDEt_hjKI"
-    },
-    {
-      "cuentaId": "101",
-      "tipo": "deposito",
-      "monto": 100000,
-      "moneda": "COP",
-      "fecha": "2026-12-12T00:27:26.082Z",
-      "estado": "completada",
-      "id": "1Olpp2zdNmU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

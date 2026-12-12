@@ -2,7 +2,7 @@
     /* =========================================
      COLORES PRINCIPALES (Identidad Clásica y Moderna)
      ========================================= */
-    --paypal-blue-dark: #003087; /* Azul marino profundo (Títulos, logotipo) */
+    --paypal-blue-dark: #142c8e; /* Azul marino profundo (Títulos, logotipo) */
     --paypal-blue-primary: #0070e0; /* Azul vibrante (Botones principales y enlaces) */
     --paypal-blue-light: #009cde; /* Azul claro / Cian (Acentos y degradados) */
     --paypal-blue-navy: #001c64; /* Azul oscuro (Estados hover y fondos oscuros) */
@@ -91,3 +91,26 @@ h3 {
 .btn-paypal-primary:hover {
     border: 1px solid var(--paypal-blue-primary);
 }
+.operaciones{
+    background-color: var(--paypal-blue-dark)!important;
+}
+.operaciones:hover{
+    background-color: var(--paypal-blue-primary)!important;
+}
+.operaciones.enviar:hover img{
+    content: url("../img/iconos-Operaciones/EnviarBilletesAnimated.svg");
+}
+.operaciones.sobre:hover img{
+    content: url("../img/iconos-Operaciones/enviarSobrecitoAnimated.svg");
+}
+.operaciones.transferir:hover img{
+    content: url("../img/iconos-Operaciones/transferirTarjetitasAnimated.svg");
+}
+.operaciones.retirar:hover img{
+    content: url("../img/iconos-Operaciones/retirarManotaAnimated.svg");
+}
+.operaciones.depositar:hover img{
+    content: url("../img/iconos-Operaciones/depositarDineritoAnimated.svg");
+}
+
+

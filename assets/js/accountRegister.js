@@ -95,15 +95,16 @@ export function createAccountObject(userId) {
         : "Cuenta de Ahorros";
 
     accountNumberInput.value = String(accountNumber);
-    const userIdAccount = createUserObject(id)
 
     return {
         id: generateUniqueId(),
-        userId: userIdAccount,
-        type: selectedAccount,
-        accountName: accountLabel,
-        accountNumber,
-        balance: 0,
-        createdAt: new Date().toISOString(),
+        usuarioId: userId,
+        tipo: selectedAccount,
+        nombreCuenta: accountLabel,
+        numeroCuenta: accountNumber,
+        moneda: "COP",
+        saldo: 0,
+        estado: "activa",
+        fechaCreacion: new Date().toISOString(),
     };
 }
