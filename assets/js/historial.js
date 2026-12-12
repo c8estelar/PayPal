@@ -22,6 +22,8 @@ const molde = document.getElementById("historial-fila");
 const buscador = document.getElementById("historial-buscar");
 const filtroTipo = document.getElementById("historial-tipo");
 const filtroCuenta = document.getElementById("historial-cuenta");
+const botonFiltros = document.getElementById("historial-toggle-filtros");
+const panelFiltros = document.getElementById("historial-panel-filtros");
 async function cargarHistorial() {
     const user = JSON.parse(session);
     const cuentas = await indexCuentas("usuarioId", user.id);
@@ -144,4 +146,8 @@ if (!session) {
         .addEventListener("submit", (event) => {
             event.preventDefault();
         });
+    botonFiltros.addEventListener("click", () => {
+        panelFiltros.hidden = !panelFiltros.hidden;
+        botonFiltros.setAttribute("aria-expanded", String(!panelFiltros.hidden));
+    });
 }

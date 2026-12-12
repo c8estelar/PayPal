@@ -108,57 +108,73 @@
         <!-- ================= CONTENIDO ================= -->
         <main class="mx-auto w-full max-w-[56rem] px-4 py-8 lg:py-10">
             <form id="historial-filtros" role="search" class="mb-8 flex flex-col gap-4">
-                <div class="relative">
-                    <img
-                        src="./assets/img/buscar.svg"
-                        alt=""
-                        class="pointer-events-none absolute left-6 top-1/2 h-5 w-5 -translate-y-1/2"
-                    >
-                    <label for="historial-buscar" class="sr-only">Buscar movimientos</label>
-                    <input
-                        type="search"
-                        id="historial-buscar"
-                        name="buscar"
-                        placeholder="Buscar por descripción"
-                        class="h-16 w-full rounded-full border border-paypal-muted bg-paypal-surface pl-14 pr-6 text-lg text-paypal-text outline-none transition-colors placeholder:text-paypal-muted hover:border-paypal-text focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary"
-                    >
-                </div>
-                <p class="m-0 text-base text-paypal-text">Filtrar por</p>
-                <div class="flex flex-wrap gap-2">
-                    <div class="relative">
-                        <label for="historial-tipo" class="sr-only">Tipo de movimiento</label>
-                        <select
-                            id="historial-tipo"
-                            name="tipo"
-                            class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary"
-                        >
-                            <option value="">Todos los tipos</option>
-                            <option value="deposito">Depósitos</option>
-                            <option value="retiro">Retiros</option>
-                            <option value="transferencia">Transferencias</option>
-                        </select>
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1">
                         <img
-                            src="./assets/img/flecha-abajo.svg"
+                            src="./assets/img/buscar.svg"
                             alt=""
-                            class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                            class="pointer-events-none absolute left-6 top-1/2 h-5 w-5 -translate-y-1/2"
+                        >
+                        <label for="historial-buscar" class="sr-only">Buscar movimientos</label>
+                        <input
+                            type="search"
+                            id="historial-buscar"
+                            name="buscar"
+                            placeholder="Buscar por descripción"
+                            class="h-16 w-full rounded-full border border-paypal-muted bg-paypal-surface pl-14 pr-6 text-lg text-paypal-text outline-none transition-colors placeholder:text-paypal-muted hover:border-paypal-text focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary"
                         >
                     </div>
-                    <div class="relative">
-                        <label for="historial-cuenta" class="sr-only">Cuenta</label>
-                        <select
-                            id="historial-cuenta"
-                            name="cuenta"
-                            class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary"
-                        >
-                            <option value="">Todas las cuentas</option>
-                            <option value="ahorros">Cuenta de ahorros</option>
-                            <option value="corriente">Cuenta corriente</option>
-                        </select>
-                        <img
-                            src="./assets/img/flecha-abajo.svg"
-                            alt=""
-                            class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2"
-                        >
+                    <button
+                        type="button"
+                        id="historial-toggle-filtros"
+                        aria-label="Mostrar filtros"
+                        aria-expanded="false"
+                        aria-controls="historial-panel-filtros"
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paypal-background transition-colors hover:bg-[#e6ecf2] aria-expanded:bg-[#d1f1ff]"
+                    >
+                        <img src="./assets/img/filtros.svg" alt="" class="h-5 w-5">
+                    </button>
+                </div>
+                <div id="historial-panel-filtros" hidden>
+                    <div class="flex flex-col gap-4">
+                        <p class="m-0 text-base text-paypal-text">Filtrar por</p>
+                        <div class="flex flex-wrap gap-2">
+                            <div class="relative">
+                                <label for="historial-tipo" class="sr-only">Tipo de movimiento</label>
+                                <select
+                                    id="historial-tipo"
+                                    name="tipo"
+                                    class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary"
+                                >
+                                    <option value="">Todos los tipos</option>
+                                    <option value="deposito">Depósitos</option>
+                                    <option value="retiro">Retiros</option>
+                                    <option value="transferencia">Transferencias</option>
+                                </select>
+                                <img
+                                    src="./assets/img/flecha-abajo.svg"
+                                    alt=""
+                                    class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                                >
+                            </div>
+                            <div class="relative">
+                                <label for="historial-cuenta" class="sr-only">Cuenta</label>
+                                <select
+                                    id="historial-cuenta"
+                                    name="cuenta"
+                                    class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary"
+                                >
+                                    <option value="">Todas las cuentas</option>
+                                    <option value="ahorros">Cuenta de ahorros</option>
+                                    <option value="corriente">Cuenta corriente</option>
+                                </select>
+                                <img
+                                    src="./assets/img/flecha-abajo.svg"
+                                    alt=""
+                                    class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                                >
+                            </div>
+                        </div>
                     </div>
                 </div>
             </form>
