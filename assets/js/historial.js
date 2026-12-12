@@ -2,6 +2,7 @@ import { logoutAlert } from "./Alerts.js";
 import { SESSION_KEY } from "./config.js";
 import { indexCuentas, indexTransacciones } from "./api.js";
 let cuentasUsuario = [];
+let transacciones = [];
 const iconos = {
     deposito: "./assets/img/depositar.svg",
     retiro: "./assets/img/retirar.svg",
@@ -18,6 +19,9 @@ const cuentaDetalleArreglada = {
 };
 const session = sessionStorage.getItem(SESSION_KEY);
 const molde = document.getElementById("historial-fila");
+const buscador = document.getElementById("historial-buscar");
+const filtroTipo = document.getElementById("historial-tipo");
+const filtroCuenta = document.getElementById("historial-cuenta");
 async function cargarHistorial() {
     const user = JSON.parse(session);
     const cuentas = await indexCuentas("usuarioId", user.id);
@@ -50,19 +54,22 @@ async function cargarHistorial() {
     );
     return organizarTransacciones;
 }
+function validacionCuenta(transaccion) {
+    const validarDestino = cuentasUsuario.some(
+        (cuenta) => cuenta.id === transaccion.cuentaDestinoId,
+    );
+    const idCuentaPropia = validarDestino
+        ? transaccion.cuentaDestinoId
+        : transaccion.cuentaId;
+    return cuentasUsuario.find((cuenta) => cuenta.id === idCuentaPropia);
+}
 function pintarLista(transacciones) {
     const lista = document.getElementById("historial-lista");
     lista.innerHTML = "";
-
     transacciones.forEach((transaccion) => {
+        const cuentaDetalle = validacionCuenta(transaccion);
         const validarDestino = cuentasUsuario.some(
             (cuenta) => cuenta.id === transaccion.cuentaDestinoId,
-        );
-        const idCuentaPropia = validarDestino
-            ? transaccion.cuentaDestinoId
-            : transaccion.cuentaId;
-        const cuentaDetalle = cuentasUsuario.find(
-            (cuenta) => cuenta.id === idCuentaPropia,
         );
         const copia = molde.content.cloneNode(true);
         const fecha = new Date(transaccion.fecha);
@@ -100,12 +107,41 @@ function pintarLista(transacciones) {
         lista.appendChild(copia);
     });
 }
+function filtrado() {
+    const textoBuscador = buscador.value.trim().toLowerCase();
+    const filtroTipoMovimiento = filtroTipo.value;
+    const filtroTipoCuenta = filtroCuenta.value;
+
+    const ResultadosBusqueda = transacciones.filter((transaccion) => {
+        const cuentaVerificada = validacionCuenta(transaccion).tipo;
+        const coincideTexto =
+            textoBuscador === "" ||
+            ((transaccion.descripcion ?? "") || (transaccion.tipo ?? ""))
+                .toLowerCase()
+                .includes(textoBuscador);
+        const coincideTipoMovimiento =
+            filtroTipoMovimiento === "" ||
+            transaccion.tipo === filtroTipoMovimiento;
+        const coincideTipoCuenta =
+            filtroTipoCuenta === "" || cuentaVerificada === filtroTipoCuenta;
+        return coincideTexto && coincideTipoCuenta && coincideTipoMovimiento;
+    });
+    pintarLista(ResultadosBusqueda);
+}
 if (!session) {
     window.location.replace("./index.html");
 } else {
     document.getElementById("logout").addEventListener("click", async () => {
         logoutAlert();
     });
-    const transacciones = await cargarHistorial();
+    transacciones = await cargarHistorial();
     pintarLista(transacciones);
+    buscador.addEventListener("input", filtrado);
+    filtroTipo.addEventListener("change", filtrado);
+    filtroCuenta.addEventListener("change", filtrado);
+    document
+        .getElementById("historial-filtros")
+        .addEventListener("submit", (event) => {
+            event.preventDefault();
+        });
 }
