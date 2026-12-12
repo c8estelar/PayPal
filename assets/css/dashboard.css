@@ -1,147 +1,542 @@
-/* Contenido y tarjetas */
-.dashboard-content {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 80rem;
-    margin: 0 auto;
+/* Colores y tipografías compartidos en base.css. */
+.dashboard-page {
+    background: var(--paypal-surface-warm);
+    color: var(--paypal-text-emphasis);
+    font-family: var(--paypal-font-body);
+    line-height: 1.5;
 }
 
+/* Navbar */
+/* Las máscaras cargan los SVG de img y conservan los colores del tema. */
+.dashboard-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: currentColor;
+    -webkit-mask: var(--dashboard-icon-image) center / contain no-repeat;
+    mask: var(--dashboard-icon-image) center / contain no-repeat;
+}
+
+.dashboard-icon--arrow { --dashboard-icon-image: url("../img/flecha-abajo-blanca.svg"); }
+.dashboard-icon--bell { --dashboard-icon-image: url("../img/campana.svg"); }
+.dashboard-icon--settings { --dashboard-icon-image: url("../img/configuracion.svg"); }
+.dashboard-icon--transfer { --dashboard-icon-image: url("../img/transferir.svg"); }
+.dashboard-icon--deposit { --dashboard-icon-image: url("../img/depositar.svg"); }
+.dashboard-icon--withdraw { --dashboard-icon-image: url("../img/retirar.svg"); }
+.dashboard-icon--bank { --dashboard-icon-image: url("../img/banco.svg"); }
+.dashboard-icon--history { --dashboard-icon-image: url("../img/historial.svg"); }
+.dashboard-icon--search { --dashboard-icon-image: url("../img/buscar.svg"); }
+
+.dashboard-navbar {
+    background: var(--paypal-blue-header);
+    color: var(--paypal-nav-text);
+}
+
+.dashboard-navbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+}
+
+.dashboard-navbar-brand { height: 1.75rem; flex-shrink: 0; }
+
+.dashboard-navbar-links {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+}
+
+.dashboard-nav-link,
+.dashboard-nav-icon,
+.dashboard-nav-logout {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+}
+
+.dashboard-nav-link,
+.dashboard-nav-icon,
+.dashboard-nav-logout,
+.dashboard-nav-dropdown-link {
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dashboard-nav-link,
+.dashboard-nav-icon { transition: border-color 0.4s ease; }
+
+.dashboard-nav-link,
+.dashboard-nav-logout { min-height: 3rem; }
+
+.dashboard-nav-link,
+.dashboard-nav-logout,
+.dashboard-balance-action { border-radius: 999px; }
+
+.dashboard-nav-logout,
+.quick-action { font-weight: 500; }
+
+.dashboard-nav-link { font-weight: 400; }
+
+.dashboard-nav-link,
+.dashboard-nav-logout,
+.dashboard-nav-dropdown-link,
+.dashboard-balance-action,
+.quick-action,
+.dashboard-search-link,
+.dashboard-balance-status,
+.dashboard-status,
+.bank-card-status,
+.movement-date,
+.bank-card-details,
+.account-card-title,
+.account-card-number { font-size: 0.875rem; }
+
+.dashboard-nav-link { font-size: 1rem; }
+
+.dashboard-nav-dropdown-link,
+.dashboard-balance-action,
+.quick-action,
+.dashboard-search-link,
+.bank-card-shortcut { text-decoration: none; }
+
+.dashboard-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border: 1px solid var(--paypal-blue-header);
+    padding: 0 0.75rem;
+    white-space: nowrap;
+}
+
+.dashboard-nav-link[aria-current="page"] {
+    border-color: var(--paypal-nav-emphasis);
+    background-color: var(--paypal-nav-emphasis);
+}
+
+.dashboard-nav-link:focus-visible,
+.dashboard-nav-icon:focus-visible,
+.dashboard-nav-logout:focus-visible { outline: 2px solid var(--paypal-nav-text); outline-offset: 3px; }
+
+.dashboard-nav-dropdown-link:focus-visible { outline: 2px solid var(--paypal-blue-primary); outline-offset: -2px; }
+
+.dashboard-nav-dropdown { position: relative; }
+
+.dashboard-nav-arrow { width: 1rem; height: 1rem; transition: transform 150ms; }
+
+.dashboard-nav-dropdown:hover .dashboard-nav-arrow,
+.dashboard-nav-dropdown:focus-within .dashboard-nav-arrow { transform: rotate(180deg); }
+
+.dashboard-nav-dropdown-menu {
+    position: absolute;
+    z-index: 20;
+    top: 100%;
+    left: 0;
+    visibility: hidden;
+    padding-top: 0.5rem;
+    opacity: 0;
+    transition: opacity 150ms, visibility 150ms;
+}
+
+.dashboard-nav-dropdown:hover .dashboard-nav-dropdown-menu,
+.dashboard-nav-dropdown:focus-within .dashboard-nav-dropdown-menu {
+    visibility: visible;
+    opacity: 1;
+}
+
+.dashboard-nav-dropdown-list {
+    width: 14rem;
+    overflow: hidden;
+    border: 1px solid var(--paypal-gray-border);
+    border-radius: 1rem;
+    padding: 0.5rem;
+    background: var(--paypal-white);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--paypal-text-dark) 12%, transparent);
+}
+
+.dashboard-nav-dropdown-link {
+    display: block;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: var(--paypal-text-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dashboard-nav-actions { order: 2; display: flex; align-items: center; gap: 0.25rem; margin-left: auto; }
+
+.dashboard-nav-icon { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid var(--paypal-blue-header); border-radius: 50%; }
+
+.dashboard-nav-icon .dashboard-icon { width: 1.25rem; height: 1.25rem; }
+
+.dashboard-nav-logout {
+    padding: 0 0.5rem;
+    text-transform: uppercase;
+    font-weight: 400;
+    text-underline-offset: 0.2rem;
+}
+
+@media (min-width: 1024px) {
+    .dashboard-navbar-inner {
+        min-height: 6rem;
+        flex-wrap: nowrap;
+        padding: 0 0.5rem;
+    }
+
+    .dashboard-navbar-links {
+        order: 1;
+        width: auto;
+        flex: 1;
+        margin-left: 1rem;
+    }
+
+    .dashboard-nav-link { padding-inline: 0.75rem; }
+    .dashboard-nav-actions { margin-left: 1rem; }
+    .dashboard-nav-logout { padding: 0 0.75rem; }
+}
+
+@media (min-width: 1280px) {
+    .dashboard-navbar-links { gap: 0.5rem; margin-left: 0.5rem; }
+    .dashboard-nav-link { padding-inline: 1rem; }
+    .dashboard-nav-actions { gap: 0.5rem; }
+}
+
+/* Content and cards */
 .dashboard-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
 }
 
 .dashboard-primary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
     min-width: 0;
-    padding: clamp(0.75rem, 4vw, 3rem);
+    padding: 1.5rem 1rem;
 }
 
-.dashboard-primary > * + * {
-    margin-top: 1.5rem;
+.dashboard-primary > * {
+    width: 100%;
+    max-width: 37rem;
 }
 
 .dashboard-card {
-    border: 1px solid var(--paypal-gray-border);
-    border-radius: 1rem;
+    border: 1px solid var(--paypal-gray-border-soft);
     background: var(--paypal-white);
     padding: 1rem;
 }
 
-.dashboard-welcome {
-    padding: clamp(0.875rem, 5vw, 2.5rem);
+.dashboard-card { border-radius: 0.75rem; }
+
+.dashboard-balance-card {
+    min-height: 14.375rem;
+    padding: 1.75rem 1.5rem 1.25rem;
+}
+
+.dashboard-balance-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
 .dashboard-greeting {
     margin: 0;
     overflow-wrap: break-word;
-    font-size: clamp(1.5rem, 1.25rem + 2vw, 2.75rem);
+    color: var(--paypal-gray-muted);
+    font-size: 0.75rem;
+}
+
+.dashboard-section-title {
+    margin: 0;
+    color: var(--paypal-text-emphasis);
+    font-size: 1.125rem;
     font-weight: 700;
-    line-height: 1.15;
-    color: var(--paypal-text-dark);
+    line-height: 1.35;
+}
+
+.dashboard-balance-amount {
+    margin: 1.25rem 0 0;
+    color: var(--paypal-text-emphasis);
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-balance-status,
+.dashboard-status,
+.bank-card-status,
+.movement-date,
+.bank-card-details {
+    color: var(--paypal-text-emphasis);
+}
+
+.dashboard-status { color: var(--paypal-gray-muted); }
+.dashboard-status:empty { display: none; }
+
+.dashboard-balance-status { margin: 0.25rem 0 0; }
+.dashboard-status,
+.bank-card-status { margin: 0.75rem 0 0; }
+
+.dashboard-balance-action {
+    display: inline-flex;
+    min-height: 2rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    border-radius: 999px;
+    padding: 0.375rem 1rem;
+    background: var(--paypal-blue-dark);
+    color: var(--paypal-white);
+    font-weight: 700;
+    line-height: 1.25rem;
+    transition: background-color 160ms ease;
 }
 
 .account-grid,
 .quick-actions {
     display: grid;
-    gap: 1rem;
+    gap: 0.75rem;
 }
 
 .account-grid {
     grid-template-columns: minmax(0, 1fr);
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    gap: 0;
 }
 
 .quick-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 4rem);
+    justify-content: start;
 }
 
 .quick-action {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
-    min-height: 7rem;
-    border: 1px solid var(--paypal-gray-border);
-    border-radius: 0.75rem;
-    padding: 1.25rem 0.75rem;
-    background: var(--paypal-white);
-    color: var(--paypal-blue-dark);
-    font-weight: 600;
+    gap: 0.5rem;
+    min-width: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    padding: 0;
+    background: transparent;
+    color: var(--paypal-text-emphasis);
+    line-height: 1.2;
     text-align: center;
     cursor: pointer;
-    transition: background-color 150ms, border-color 150ms;
+    transition: color 160ms ease;
 }
 
-.quick-action:hover {
-    border-color: var(--paypal-blue-primary);
-    background: var(--paypal-gray-bg);
+.quick-action > span {
+    width: 4rem;
+    text-underline-offset: 0.2rem;
+    text-decoration-thickness: 1px;
 }
 
-.quick-action:focus-visible {
-    outline: 2px solid var(--paypal-blue-primary);
-    outline-offset: 4px;
+.quick-action-icon {
+    display: grid;
+    place-items: center;
+    padding: 1.125rem;
+    background: var(--paypal-surface-warm);
+    color: var(--paypal-blue-dark);
+    transition: background-color 160ms ease;
 }
+
+.quick-action-icon .dashboard-icon { width: 100%; height: 100%; }
+
+.quick-action-icon,
+.dashboard-search-icon { width: 4rem; height: 4rem; border-radius: 50%; }
 
 .movement {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
-    padding: 0.75rem 0;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--paypal-gray-border-soft);
+    border-radius: 0.75rem;
 }
 
-.dashboard-bank-cards {
+.movement-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.movement-icon {
+    grid-row: 1 / 3;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--paypal-gray-bg);
+    color: var(--paypal-blue-dark);
+}
+
+.movement-icon .dashboard-icon { width: 1.5rem; height: 1.5rem; }
+
+.movement-copy { min-width: 0; }
+
+.movement-name,
+.movement-amount { overflow-wrap: anywhere; }
+
+.movement-amount {
+    grid-column: 2;
+}
+
+.movement-name,
+.movement-date,
+.movement-amount {
+    margin: 0;
+}
+
+.movement-name {
+    color: var(--paypal-text-emphasis);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.movement-date { display: block; }
+
+.movement-amount {
+    color: var(--paypal-text-emphasis);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.account-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-width: 0;
-    padding: clamp(1.5rem, 4vw, 3rem);
+    padding: 0.875rem 0;
+}
+
+.account-card + .account-card { border-top: 1px solid var(--paypal-gray-border-soft); }
+
+.account-card-title,
+.account-card-number,
+.account-card-balance {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.account-card-title {
+    color: var(--paypal-text-emphasis);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.account-card-number {
+    margin-top: 0.125rem;
+    color: var(--paypal-gray-muted);
+}
+
+.account-card-balance {
+    margin-top: 0.5rem;
+    color: var(--paypal-text-emphasis);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.dashboard-sidebar {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2rem);
     background: var(--paypal-white);
+}
+
+.dashboard-activity-search {
+    margin-top: 4.25rem;
+}
+
+.dashboard-search-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-top: 1.75rem;
+    color: var(--paypal-text-emphasis);
+}
+
+.dashboard-search-link > span { text-underline-offset: 0.2rem; text-decoration-thickness: 1px; }
+
+.dashboard-search-icon {
+    display: grid;
+    place-items: center;
+    padding: 0.75rem;
+    background: var(--paypal-blue-dark);
+    color: var(--paypal-white);
+    transition: background-color 160ms ease;
+}
+
+.dashboard-search-icon .dashboard-icon { width: 100%; height: 100%; }
+
+.quick-action:focus-visible,
+.dashboard-search-link:focus-visible,
+.dashboard-balance-action:focus-visible,
+.bank-card-shortcut:focus-visible {
+    outline: 2px solid var(--paypal-blue-primary);
+    outline-offset: 3px;
+}
+
+.quick-action:focus-visible { outline-offset: 4px; }
+
+.dashboard-bank-cards {
+    margin-top: 2rem;
 }
 
 .bank-card-shortcuts {
     display: grid;
     gap: 0.5rem;
-    margin: 1.5rem 0 0;
-    padding: 0;
-    list-style: none;
+    margin: 2rem 0 0;
 }
 
-.bank-card-status {
-    margin: 0.75rem 0 0;
-    color: var(--paypal-gray-muted);
-    font-size: 0.875rem;
+.bank-card-status:empty {
+    display: none;
 }
 
 .bank-card-shortcut {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
     width: 100%;
-    min-height: 3.5rem;
+    min-height: 3.75rem;
     border: 0;
     border-radius: 0.75rem;
-    padding: 0.5rem;
+    padding: 0;
     background: transparent;
-    color: var(--paypal-text-dark);
+    color: var(--paypal-text-emphasis);
     text-align: left;
-    text-decoration: none;
     transition: background-color 150ms;
-}
-
-.bank-card-shortcut[href] {
-    cursor: pointer;
 }
 
 .bank-card-shortcut[href]:hover {
     background: var(--paypal-gray-bg);
 }
 
-.bank-card-shortcut:focus-visible {
-    outline: 2px solid var(--paypal-blue-primary);
-    outline-offset: 3px;
-}
-
 .bank-card-icon {
     display: grid;
-    flex: 0 0 3rem;
-    width: 3rem;
-    height: 2rem;
+    flex: 0 0 2.875rem;
+    height: 1.875rem;
     place-items: center;
     overflow: hidden;
     border-radius: 0.375rem;
@@ -152,19 +547,19 @@
     color: var(--paypal-gray-muted);
 }
 
-.bank-card-icon-bank svg {
+.bank-card-icon-bank .dashboard-icon {
     width: 1.5rem;
     height: 1.5rem;
 }
 
-.bank-card-icon-card svg {
-    display: block;
+.bank-card-icon-card .dashboard-icon {
     width: 100%;
     height: 100%;
 }
 
+.bank-card-icon-card { color: var(--paypal-gray-muted); }
+
 .bank-card-copy {
-    display: block;
     min-width: 0;
 }
 
@@ -176,143 +571,93 @@
 }
 
 .bank-card-name {
-    font-weight: 600;
+    font-size: 1.125rem;
+    font-weight: 500;
 }
 
-.bank-card-details {
-    margin-top: 0.125rem;
-    font-size: 0.875rem;
-}
+.bank-card-details { margin-top: 0.125rem; }
 
 .bank-card-balance {
     margin-top: 0.25rem;
+    font-size: 1rem;
     font-weight: 600;
 }
 
 @media (min-width: 640px) {
+    .dashboard-navbar-inner { padding-right: 1.5rem; padding-left: 1.5rem; }
     .dashboard-card { padding: 1.5rem; }
-    .dashboard-welcome { padding: clamp(0.875rem, 5vw, 2.5rem); }
-    .account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .quick-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .movement {
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        column-gap: 1rem;
+    .dashboard-primary { padding: 2rem 1.5rem; }
+    .dashboard-balance-card { padding: 1.75rem 1.5rem 1.25rem; }
+    .dashboard-accounts-card { min-height: 15.125rem; }
+    .account-card { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
+    .account-card-number { grid-column: 1; }
+    .account-card-balance { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; }
+    .quick-actions {
+        grid-template-columns: repeat(5, 4rem);
+        justify-content: start;
+        gap: 1rem;
     }
+    .movement {
+        grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    }
+    .movement-icon { grid-row: auto; }
+    .movement-amount { grid-column: 3; text-align: right; }
 }
 
 @media (min-width: 1024px) {
-    .dashboard-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .dashboard-bank-cards {
-        min-height: calc(100vh - 7.5rem);
-        border-left: 1px solid var(--paypal-gray-bg);
+    .dashboard-layout { grid-template-columns: minmax(0, 56.25fr) minmax(0, 43.75fr); }
+    .dashboard-primary { padding: 3rem 1.5rem 2rem; }
+    .dashboard-sidebar {
+        padding: 3.5rem 1.5rem 2rem;
     }
-    .account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quick-actions { margin-left: 0.5rem; }
+    .dashboard-bank-cards {
+        margin-top: 6.5rem;
+    }
 }
 
-/* Navegación */
-.dashboard-navbar {
-    background: #172c85;
-    color: var(--paypal-white);
+/* Pie de página */
+.dashboard-footer {
+    background: var(--paypal-white);
+    color: var(--paypal-gray-muted);
+    font-size: 0.875rem;
+    border-radius: 0.75rem 0.75rem 0 0;
+    box-shadow: 0 -2px 8px color-mix(in srgb, var(--paypal-text-dark) 6%, transparent);
 }
 
-.dashboard-navbar-inner {
+.dashboard-footer-inner { width: min(65rem, calc(100% - 3rem)); margin: 0 auto; }
+.dashboard-footer-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.5rem;
-    max-width: 80rem;
-    min-height: 7.5rem;
-    margin: 0 auto;
-    padding: 1rem clamp(0.75rem, 4vw, 3rem);
+    gap: 0.75rem 2rem;
+    padding-block: 1.875rem;
 }
-
-.dashboard-navbar-brand {
-    flex-shrink: 0;
-}
-
-.dashboard-navbar-menu,
-.dashboard-navbar-links {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.dashboard-navbar-menu {
-    flex: 1;
-    justify-content: space-between;
-}
-
-.dashboard-navbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-}
-
-.dashboard-navbar-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.dashboard-navbar-links a,
-.dashboard-navbar-link-button,
-.account-dropdown summary,
-.dashboard-navbar-logout,
-.dashboard-navbar-toggle {
+.dashboard-footer-brand { flex-shrink: 0; }
+.dashboard-footer-brand img { display: block; width: 5.75rem; height: auto; }
+.dashboard-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; }
+.dashboard-footer-top .dashboard-footer-links { font-size: 1.125rem; }
+.dashboard-footer a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    border-radius: 999px;
-    padding: 0.875rem 1rem;
-    color: inherit;
-    font-weight: 600;
+    min-height: 2.75rem;
+    color: var(--paypal-black);
+    font-weight: 400;
     text-decoration: none;
+    text-underline-offset: 0.2rem;
+    transition: color 160ms ease;
 }
+.dashboard-footer a:hover { color: var(--paypal-blue-primary); text-decoration: underline; }
+.dashboard-footer a:focus-visible { outline: 2px solid var(--paypal-blue-primary); outline-offset: 4px; }
+.dashboard-footer-bottom { border-top: 3px solid var(--paypal-surface-warm); padding-block: 1rem 1.75rem; }
+.dashboard-footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+.dashboard-footer-copyright { margin: 0; }
+.dashboard-footer-legal { margin: 1.5rem 0 0; line-height: 1.6; }
 
-.dashboard-navbar-link-button {
-    transition: background-color 150ms;
-}
-
-.dashboard-navbar-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 999px;
-    padding: 0.625rem;
-    color: inherit;
-    transition: background-color 150ms;
-}
-
-.dashboard-navbar-icon svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.dashboard-navbar button {
-    border: 0;
-    background: transparent;
-    font: inherit;
-    cursor: pointer;
-}
-
-.dashboard-navbar-links a[aria-current="page"],
-.dashboard-navbar-links a:hover,
-.account-dropdown summary:hover,
-.dashboard-navbar button:hover {
-    background: rgb(255 255 255 / 10%);
-}
-
-.dashboard-navbar a:focus-visible,
-.account-dropdown summary:focus-visible,
-.dashboard-navbar button:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 4px;
-}
-
-.dashboard-navbar-toggle,
-.dashboard-navbar [hidden] {
-    display: none;
+@media (max-width: 479px) {
+    .dashboard-footer-top { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-block: 1.5rem; }
+    .dashboard-footer-meta { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .dashboard-footer-legal { margin-top: 1rem; }
 }
 
 .dashboard-skip-link {
@@ -322,7 +667,7 @@
     z-index: 10;
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
-    background: white;
+    background: var(--paypal-white);
     color: var(--paypal-blue-dark);
     transform: translateY(-200%);
 }
@@ -331,96 +676,34 @@
     transform: translateY(0);
 }
 
-.account-dropdown {
-    position: relative;
+/* Estados de interacción del panel, siguiendo los controles de la referencia. */
+@media (hover: hover) {
+    .dashboard-balance-action:hover,
+    .dashboard-search-link:hover .dashboard-search-icon { background: var(--paypal-blue-primary); }
+
+    .quick-action:hover .quick-action-icon { background: var(--paypal-surface-hover); }
+    .quick-action:hover > span,
+    .dashboard-search-link:hover > span { text-decoration: underline; }
+
+    .dashboard-nav-link:hover,
+    .dashboard-nav-icon:hover { border-color: var(--paypal-nav-emphasis); }
+    .dashboard-nav-logout:hover { color: var(--paypal-nav-text); text-decoration: underline; }
+    .dashboard-nav-dropdown-link:hover { background: var(--paypal-gray-bg); color: var(--paypal-blue-primary); }
 }
 
-.account-dropdown summary {
-    gap: 0.5rem;
-    list-style: none;
-    cursor: pointer;
-}
+.quick-action:focus-visible .quick-action-icon { background: var(--paypal-surface-hover); }
+.quick-action:focus-visible > span,
+.dashboard-search-link:focus-visible > span { text-decoration: underline; }
+.dashboard-nav-dropdown-link:focus-visible { background: var(--paypal-gray-bg); }
 
-.account-dropdown summary::-webkit-details-marker {
-    display: none;
-}
-
-.account-options {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 5;
-    min-width: 10rem;
-    padding: 0.5rem;
-    border: 1px solid var(--paypal-gray-border);
-    border-radius: 0.75rem;
-    background: var(--paypal-white);
-    color: var(--paypal-blue-dark);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
-}
-
-.account-options a {
-    display: block;
-    width: 100%;
-    min-height: 44px;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.5rem;
-    text-align: left;
-}
-
-.account-options a:hover { 
-background: var(--paypal-gray-bg);
-}
-
-.account-options a:focus-visible {
-    outline-color: var(--paypal-blue-primary);
-    outline-offset: 0;
-}
-
-@media (max-width: 767px) {
-    .dashboard-navbar-inner {
-        min-height: 5rem;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.75rem;
-    }
-
-    .dashboard-navbar-toggle:not([hidden]) {
-        display: inline-flex;
-        gap: 0.5rem;
-    }
-
-    .dashboard-navbar-menu,
-    .dashboard-navbar-links {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .dashboard-navbar-menu {
-        flex-basis: 100%;
-    }
-
-    .dashboard-navbar-links a {
-        display: flex;
-        justify-content: flex-start;
-    }
-
-    .account-options {
-        position: static;
-        margin: 0.25rem 1rem;
-    }
-
-    .dashboard-navbar-logout {
-        align-self: flex-start;
-    }
-
-    .dashboard-navbar-menu.is-collapsed {
-        display: none;
-    }
-}
+.dashboard-balance-action:active,
+.dashboard-search-link:active .dashboard-search-icon { background: var(--paypal-blue-navy); }
+.quick-action:active .quick-action-icon { background: var(--paypal-gray-border); }
+.dashboard-nav-link:active,
+.dashboard-nav-icon:active { border-color: var(--paypal-nav-text); }
 
 @media (prefers-reduced-motion: reduce) {
-    .bank-card-shortcut {
-        transition: none;
-    }
+    .dashboard-page *,
+    .dashboard-page *::before,
+    .dashboard-page *::after { transition: none; }
 }

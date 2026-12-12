@@ -11,7 +11,8 @@ const cuentaAlternaLink = document.getElementById("cuenta-alterna-link")
 const cuentaAlternaNombre = document.getElementById("cuenta-alterna-nombre")
 const cuentaAlternaMenu = document.getElementById("cuenta-alterna-menu")
 const cuentaFlecha = document.getElementById("cuenta-flecha")
-const depositar = document.getElementById("depositar")
+const botonesDepositar = document.querySelectorAll("[data-depositar]")
+let depositoEnCurso = false
 let cuentaActual
 async function mostrarCuenta() {
     const cuentaMostrar = new URLSearchParams(location.search)
@@ -51,13 +52,20 @@ if (!session) {
     window.location.replace("./index.html");
 }else{
     mostrarCuenta()
-    depositar.addEventListener("click", async (event)=>{
-        if(!cuentaActual) return
-        const resultadoDeposito = await depositarSaldo(cuentaActual)
-        if(!resultadoDeposito) return
-        cuentaActual = resultadoDeposito
-        cuentaSaldo.textContent = formatBalance(cuentaActual.saldo, cuentaActual.moneda)
-    })
+    botonesDepositar.forEach((boton) => boton.addEventListener("click", async ()=>{
+        if(!cuentaActual || depositoEnCurso) return
+        depositoEnCurso = true
+        botonesDepositar.forEach((elemento) => elemento.disabled = true)
+        try {
+            const resultadoDeposito = await depositarSaldo(cuentaActual)
+            if(!resultadoDeposito) return
+            cuentaActual = resultadoDeposito
+            cuentaSaldo.textContent = formatBalance(cuentaActual.saldo, cuentaActual.moneda)
+        } finally {
+            depositoEnCurso = false
+            botonesDepositar.forEach((elemento) => elemento.disabled = false)
+        }
+    }))
 }
 document.getElementById("logout").addEventListener("click", async () => {
     logoutAlert()

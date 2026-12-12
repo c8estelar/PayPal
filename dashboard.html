@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Saludo de bienvenida</title>
+    <link rel="preload" href="./assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="./assets/js/tailwind.config.js"></script>
     <link rel="stylesheet" href="./assets/css/base.css">
@@ -11,191 +12,223 @@
     <script type="module" src="./assets/js/dashboard.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
-<body class="m-0 bg-paypal-background font-body text-paypal-text">
+<body class="dashboard-page m-0 font-body">
     <a class="dashboard-skip-link" href="#dashboard-main">Saltar al contenido</a>
-    <header class="bg-paypal-dark">
-        <div class="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 lg:flex-nowrap lg:py-5">
-            <img src="./assets/img/Panel.svg" alt="PayPal" class="h-7 w-auto shrink-0 lg:h-8">
+    <header class="dashboard-navbar">
+        <div class="dashboard-navbar-inner">
+            <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
 
-            <nav class="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto lg:flex-1 lg:pl-6" aria-label="Navegación principal">
-                <a href="./dashboard.html" aria-current="page" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 aria-[current=page]:bg-white/10 lg:px-4 lg:text-base">Inicio</a>
+            <nav class="dashboard-navbar-links" aria-label="Navegación principal">
+                <a href="./dashboard.html" aria-current="page" class="dashboard-nav-link">Inicio</a>
 
-                <div id="account-dropdown" class="group relative">
-                    <button type="button" aria-haspopup="true" class="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">
+                <div class="dashboard-nav-dropdown">
+                    <button type="button" aria-haspopup="true" class="dashboard-nav-link dashboard-nav-dropdown-button">
                         Cuenta
-                        <img src="./assets/img/flecha-abajo-blanca.svg" alt="" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
+                        <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
                     </button>
-                    <div class="invisible absolute left-0 top-full z-20 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                        <ul class="m-0 w-56 list-none overflow-hidden rounded-2xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
+                    <div class="dashboard-nav-dropdown-menu">
+                        <ul class="dashboard-nav-dropdown-list">
                             <li>
-                                <a href="./cuenta.html?tipo=ahorros" class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta ahorro</a>
+                                <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link">Cuenta ahorro</a>
                             </li>
                             <li>
-                                <a href="./cuenta.html?tipo=corriente" class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta corriente</a>
+                                <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link">Cuenta corriente</a>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <a href="#dashboard-quick-access" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Enviar y solicitar</a>
-                <a href="#dashboard-accounts" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Cartera</a>
-                <a href="#dashboard-movements" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Movimientos</a>
-                <a href="#" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Ayuda</a>
+                <a href="#dashboard-quick-access" class="dashboard-nav-link">Enviar y solicitar</a>
+                <a href="#dashboard-accounts" class="dashboard-nav-link">Cartera</a>
+                <a href="#dashboard-movements" class="dashboard-nav-link">Movimientos</a>
+                <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
             </nav>
 
-            <div class="flex shrink-0 items-center gap-4">
-                <button type="button" aria-label="Notificaciones" class="hover:opacity-80">
-                    <img src="./assets/img/campana.svg" alt="" class="h-5 w-5">
+            <div class="dashboard-nav-actions">
+                <button type="button" aria-label="Notificaciones" class="dashboard-nav-icon">
+                    <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
                 </button>
-                <button type="button" aria-label="Configuración" class="hover:opacity-80">
-                    <img src="./assets/img/configuracion.svg" alt="" class="h-5 w-5">
+                <button type="button" aria-label="Configuración" class="dashboard-nav-icon">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
                 </button>
-                <button type="button" id="logout" class="text-sm font-semibold uppercase text-white hover:underline">Cerrar sesión</button>
+                <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
             </div>
         </div>
     </header>
     <main id="dashboard-main" tabindex="-1" class="dashboard-content">
         <div class="dashboard-layout">
             <div class="dashboard-primary">
-                <header class="dashboard-card dashboard-welcome">
-                    <h1 class="dashboard-greeting">
-                        Hola,
-                        <span id="dashboard-user-name" class="text-paypal-dark"></span>
-                    </h1>
-                </header>
-                <section class="dashboard-card" aria-labelledby="dashboard-balance-title">
-                    <h2 id="dashboard-balance-title" class="mb-3 font-display text-2xl font-bold text-paypal-dark">Saldo total</h2>
-                    <p id="dashboard-balance" class="m-0 break-words text-lg font-semibold text-paypal-text sm:text-xl" role="status">Consultando tus saldos…</p>
+                <section class="dashboard-card dashboard-balance-card" aria-labelledby="dashboard-balance-title">
+                    <div class="dashboard-balance-heading">
+                        <h1 id="dashboard-balance-title" class="dashboard-section-title">Saldo total</h1>
+                        <p class="dashboard-greeting">Hola, <span id="dashboard-user-name"></span></p>
+                    </div>
+                    <p id="dashboard-balance" class="dashboard-balance-amount" role="status">Consultando tus saldos…</p>
+                    <p class="dashboard-balance-status">Saldo disponible</p>
+                    <a class="dashboard-balance-action" href="#dashboard-quick-access">Transferir</a>
                 </section>
-                <section id="dashboard-accounts" class="dashboard-card" aria-labelledby="dashboard-accounts-title">
-                    <h2 id="dashboard-accounts-title" class="mb-4 font-display text-2xl font-bold text-paypal-dark">Mis cuentas</h2>
-                    <p id="dashboard-account-status" class="text-sm text-paypal-text" role="status">Consultando tus cuentas.</p>
+                <section id="dashboard-accounts" class="dashboard-card dashboard-accounts-card" aria-labelledby="dashboard-accounts-title">
+                    <h2 id="dashboard-accounts-title" class="dashboard-section-title">Mis cuentas</h2>
+                    <p id="dashboard-account-status" class="dashboard-status" role="status">Consultando tus cuentas.</p>
                     <ul id="dashboard-account-list" class="account-grid" role="list"></ul>
                     <template id="dashboard-account-template">
-                        <li class="min-w-0 rounded-xl border border-paypal-border bg-paypal-background p-4">
-                            <h3 class="break-words font-display text-base font-semibold text-paypal-dark" data-account-type></h3>
-                            <p class="mt-2 break-words text-sm text-paypal-text" data-account-number></p>
-                            <p class="mt-3 break-words text-lg font-bold text-paypal-text" data-account-balance></p>
+                        <li class="account-card">
+                            <h3 class="account-card-title" data-account-type></h3>
+                            <p class="account-card-number" data-account-number></p>
+                            <p class="account-card-balance" data-account-balance></p>
                         </li>
                     </template>
                 </section>
-                <section id="dashboard-quick-access" class="dashboard-card" aria-labelledby="quick-access-title">
-                    <h2 id="quick-access-title" class="mb-6 font-display text-2xl font-bold text-paypal-dark">Accesos rápidos</h2>
-                    <div class="quick-actions">
-                        <button class="quick-action" type="button">
-                            <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 7h16m-5-5 5 5-5 5M20 17H4m5-5-5 5 5 5" />
-                            </svg>
-                            <span>Transferir</span>
-                        </button>
-                        <button class="quick-action" type="button">
-                            <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6" />
-                            </svg>
-                            <span>Depositar</span>
-                        </button>
-                        <button class="quick-action" type="button">
-                            <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 15V3m-5 5 5-5 5 5M4 15v6h16v-6" />
-                            </svg>
-                            <span>Retirar</span>
-                        </button>
-                        <button class="quick-action" type="button">
-                            <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v5l3 2" />
-                            </svg>
-                            <span>Historial</span>
-                        </button>
-                    </div>
-                </section>
                 <section id="dashboard-movements" class="dashboard-card" aria-labelledby="dashboard-movements-title">
-                    <h2 id="dashboard-movements-title" class="font-display text-2xl font-bold text-paypal-dark">Últimos movimientos</h2>
-                    <p class="mt-1 text-sm text-paypal-text">Datos de ejemplo. No corresponden a tu cuenta.</p>
-
-                    <ol class="mt-4 divide-y divide-paypal-border" role="list">
+                    <h2 id="dashboard-movements-title" class="dashboard-section-title">Últimos movimientos</h2>
+                    <ol class="movement-list" role="list">
                         <li class="movement">
-                            <div class="min-w-0">
-                                <p class="break-words font-semibold text-paypal-dark">Depósito</p>
-                                <time class="block text-sm text-paypal-text" datetime="2026-12-08">8 dic 2026</time>
+                            <span class="movement-icon" aria-hidden="true">
+                                <span class="dashboard-icon dashboard-icon--deposit"></span>
+                            </span>
+                            <div class="movement-copy">
+                                <p class="movement-name">Depósito</p>
+                                <time class="movement-date" datetime="2026-12-08">8 dic 2026</time>
                             </div>
-                            <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">+ $150.000 COP</p>
+                            <p class="movement-amount">+ $150.000 COP</p>
                         </li>
 
                         <li class="movement">
-                            <div class="min-w-0">
-                                <p class="break-words font-semibold text-paypal-dark">Transferencia enviada</p>
-                                <time class="block text-sm text-paypal-text" datetime="2026-12-07">7 dic 2026</time>
+                            <span class="movement-icon" aria-hidden="true">
+                                <span class="dashboard-icon dashboard-icon--transfer"></span>
+                            </span>
+                            <div class="movement-copy">
+                                <p class="movement-name">Transferencia enviada</p>
+                                <time class="movement-date" datetime="2026-12-07">7 dic 2026</time>
                             </div>
-                            <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">− $45.000 COP</p>
+                            <p class="movement-amount">− $45.000 COP</p>
                         </li>
 
                         <li class="movement">
-                            <div class="min-w-0">
-                                <p class="break-words font-semibold text-paypal-dark">Retiro</p>
-                                <time class="block text-sm text-paypal-text" datetime="2026-12-06">6 dic 2026</time>
+                            <span class="movement-icon" aria-hidden="true">
+                                <span class="dashboard-icon dashboard-icon--withdraw"></span>
+                            </span>
+                            <div class="movement-copy">
+                                <p class="movement-name">Retiro</p>
+                                <time class="movement-date" datetime="2026-12-06">6 dic 2026</time>
                             </div>
-                            <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">− $70.000 COP</p>
+                            <p class="movement-amount">− $70.000 COP</p>
                         </li>
 
                         <li class="movement">
-                            <div class="min-w-0">
-                                <p class="break-words font-semibold text-paypal-dark">Transferencia recibida</p>
-                                <time class="block text-sm text-paypal-text" datetime="2026-12-05">5 dic 2026</time>
+                            <span class="movement-icon" aria-hidden="true">
+                                <span class="dashboard-icon dashboard-icon--transfer"></span>
+                            </span>
+                            <div class="movement-copy">
+                                <p class="movement-name">Transferencia recibida</p>
+                                <time class="movement-date" datetime="2026-12-05">5 dic 2026</time>
                             </div>
-                            <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">+ $120.000 COP</p>
+                            <p class="movement-amount">+ $120.000 COP</p>
                         </li>
 
                         <li class="movement">
-                            <div class="min-w-0">
-                                <p class="break-words font-semibold text-paypal-dark">Compra</p>
-                                <time class="block text-sm text-paypal-text" datetime="2026-12-04">4 dic 2026</time>
+                            <span class="movement-icon" aria-hidden="true">
+                                <span class="dashboard-icon dashboard-icon--withdraw"></span>
+                            </span>
+                            <div class="movement-copy">
+                                <p class="movement-name">Compra</p>
+                                <time class="movement-date" datetime="2026-12-04">4 dic 2026</time>
                             </div>
-                            <p class="break-words font-semibold tabular-nums text-paypal-text sm:text-right">− $32.500 COP</p>
+                            <p class="movement-amount">− $32.500 COP</p>
                         </li>
                     </ol>
                 </section>
             </div>
 
-            <aside class="dashboard-bank-cards" aria-labelledby="dashboard-bank-cards-title">
-                <h2 id="dashboard-bank-cards-title" class="font-display text-2xl font-bold text-paypal-dark">Bancos y tarjetas</h2>
-                <p id="bank-card-status" class="bank-card-status" role="status" aria-live="polite">Consultando tus cuentas…</p>
-                <ul class="bank-card-shortcuts" role="list">
-                    <li>
-                        <a class="bank-card-shortcut" data-account-shortcut="ahorros" aria-disabled="true">
-                            <span class="bank-card-icon bank-card-icon-bank" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="m3 9 9-5 9 5M5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M4 19h16" />
-                                </svg>
-                            </span>
-                            <span class="bank-card-copy">
-                                <span class="bank-card-name">Cuenta de ahorros</span>
-                                <span class="bank-card-details" data-account-status>Consultando cuenta…</span>
-                                <span class="bank-card-balance" data-account-balance></span>
-                            </span>
+            <aside class="dashboard-sidebar" aria-label="Accesos y cuentas">
+                <section id="dashboard-quick-access" aria-label="Accesos rápidos">
+                    <div class="quick-actions">
+                        <button class="quick-action" type="button">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--transfer"></span></span>
+                            <span>Transferir</span>
+                        </button>
+                        <button class="quick-action" type="button">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--deposit"></span></span>
+                            <span>Depositar</span>
+                        </button>
+                        <button class="quick-action" type="button">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--withdraw"></span></span>
+                            <span>Retirar</span>
+                        </button>
+                        <button class="quick-action" type="button">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--history"></span></span>
+                            <span>Historial</span>
+                        </button>
+                        <a class="quick-action" href="#dashboard-accounts">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--bank"></span></span>
+                            <span>Mis cuentas</span>
                         </a>
-                    </li>
-                    <li>
-                        <a class="bank-card-shortcut" data-account-shortcut="corriente" aria-disabled="true">
-                            <span class="bank-card-icon bank-card-icon-card" aria-hidden="true">
-                                <svg viewBox="0 0 48 32">
-                                    <rect x="1" y="1" width="46" height="30" rx="4" fill="#f3d16b" />
-                                    <path d="M1 9h46" stroke="#173b8e" stroke-width="4" />
-                                    <rect x="7" y="15" width="9" height="7" rx="1.5" fill="#fff2b8" />
-                                    <circle cx="34" cy="23" r="4" fill="#ed5b4c" fill-opacity=".9" />
-                                    <circle cx="39" cy="23" r="4" fill="#e69a35" fill-opacity=".9" />
-                                </svg>
-                            </span>
-                            <span class="bank-card-copy">
-                                <span class="bank-card-name">Cuenta corriente</span>
-                                <span class="bank-card-details" data-account-status>Consultando cuenta…</span>
-                                <span class="bank-card-balance" data-account-balance></span>
-                            </span>
-                        </a>
-                    </li>
-                </ul>
+                    </div>
+                </section>
+                <section class="dashboard-activity-search" aria-labelledby="dashboard-activity-search-title">
+                    <h2 id="dashboard-activity-search-title" class="dashboard-section-title">Actividad</h2>
+                    <a class="dashboard-search-link" href="#dashboard-movements">
+                        <span class="dashboard-search-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--search"></span></span>
+                        <span>Ver movimientos</span>
+                    </a>
+                </section>
+                <section class="dashboard-bank-cards" aria-labelledby="dashboard-bank-cards-title">
+                    <h2 id="dashboard-bank-cards-title" class="dashboard-section-title">Cuentas bancarias y tarjetas</h2>
+                    <p id="bank-card-status" class="bank-card-status" role="status">Consultando tus cuentas…</p>
+                    <ul class="bank-card-shortcuts" role="list">
+                        <li>
+                            <a class="bank-card-shortcut" data-account-shortcut="ahorros" aria-disabled="true">
+                                <span class="bank-card-icon bank-card-icon-bank" aria-hidden="true">
+                                    <span class="dashboard-icon dashboard-icon--bank"></span>
+                                </span>
+                                <span class="bank-card-copy">
+                                    <span class="bank-card-name">Cuenta de ahorros</span>
+                                    <span class="bank-card-details" data-account-status>Consultando cuenta…</span>
+                                    <span class="bank-card-balance sr-only" data-account-balance></span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bank-card-shortcut" data-account-shortcut="corriente" aria-disabled="true">
+                                <span class="bank-card-icon bank-card-icon-card" aria-hidden="true">
+                                    <span class="dashboard-icon dashboard-icon--withdraw"></span>
+                                </span>
+                                <span class="bank-card-copy">
+                                    <span class="bank-card-name">Cuenta corriente</span>
+                                    <span class="bank-card-details" data-account-status>Consultando cuenta…</span>
+                                    <span class="bank-card-balance sr-only" data-account-balance></span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
             </aside>
         </div>
     </main>
-
+    <footer class="dashboard-footer">
+        <div class="dashboard-footer-inner dashboard-footer-top">
+            <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
+                <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+            </a>
+            <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
+                <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                <a href="https://www.paypal.com/smarthelp/contact-us" target="_blank" rel="noopener noreferrer">Contactar</a>
+                <a href="https://www.paypal.com/webapps/mpp/paypal-safety-and-security" target="_blank" rel="noopener noreferrer">Seguridad</a>
+            </nav>
+        </div>
+        <div class="dashboard-footer-bottom">
+            <div class="dashboard-footer-inner">
+                <div class="dashboard-footer-meta">
+                    <p class="dashboard-footer-copyright">©1999–2026 PayPal, Inc. Todos los derechos reservados.</p>
+                    <nav class="dashboard-footer-links dashboard-footer-legal-links" aria-label="Privacidad y condiciones legales">
+                        <a href="https://www.paypal.com/privacy-center" target="_blank" rel="noopener noreferrer">Privacidad</a>
+                        <a href="https://www.paypal.com/myaccount/privacy/cookiePrefs" target="_blank" rel="noopener noreferrer">Cookies</a>
+                        <a href="https://www.paypal.com/webapps/mpp/ua/legalhub-full" target="_blank" rel="noopener noreferrer">Legal</a>
+                    </nav>
+                </div>
+                <p class="dashboard-footer-legal">PayPal Pte. Ltd. cuenta con licencia de la Autoridad Monetaria de Singapur como institución de pagos principal en virtud de la Ley de Servicios de Pago de 2019.</p>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

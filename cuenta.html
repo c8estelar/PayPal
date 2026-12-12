@@ -1,163 +1,191 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Cuenta | PayPal</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script src="./assets/js/tailwind.config.js"></script>
-        <link rel="stylesheet" href="./assets/css/base.css">
-        <script type="module" src="./assets/js/cuenta.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    </head>
-    <body class="m-0 bg-paypal-surface font-body text-paypal-text">
-        <!-- ================= NAVBAR ================= -->
-        <header class="bg-paypal-dark">
-            <div class="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 lg:flex-nowrap lg:py-5">
-                <img src="./assets/img/Panel.svg" alt="PayPal" class="h-7 w-auto shrink-0 lg:h-8">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta | PayPal</title>
+    <link rel="preload" href="./assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/dashboard.css">
+    <link rel="stylesheet" href="./assets/css/cuenta.css">
+    <link rel="stylesheet" href="./assets/css/deposito.css">
+    <script type="module" src="./assets/js/cuenta.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="dashboard-page cuenta-page m-0 font-body">
+    <a class="dashboard-skip-link" href="#cuenta-main">Saltar al contenido</a>
+    <header class="dashboard-navbar">
+        <div class="dashboard-navbar-inner">
+            <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
 
-                <!-- Móvil: fila completa debajo. Desde lg: en medio, en la misma fila -->
-                <nav class="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto lg:flex-1 lg:pl-6">
-                    <a href="./dashboard.html" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Inicio</a>
+            <nav class="dashboard-navbar-links" aria-label="Navegación principal">
+                <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
 
-                    <!-- Dropdown "Cuenta" sin JS: se abre con hover o al enfocar con teclado (group-focus-within) -->
-                    <div class="group relative">
-                        <button type="button" aria-current="page" aria-haspopup="true" class="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 aria-[current=page]:bg-white/10 lg:px-4 lg:text-base">
-                            Cuenta
-                            <img src="./assets/img/flecha-abajo-blanca.svg" alt="" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
-                        </button>
-                        <!-- pt-2 deja un "puente" invisible para que el hover no se pierda al bajar el mouse -->
-                        <div class="invisible absolute left-0 top-full z-20 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                            <ul class="m-0 w-56 list-none overflow-hidden rounded-2xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
-                                <li>
-                                    <a href="#" class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta ahorro</a>
-                                </li>
-                                <li>
-                                    <a href="#" class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta corriente</a>
-                                </li>
-                            </ul>
-                        </div>
+                <div class="dashboard-nav-dropdown">
+                    <button type="button" aria-current="page" aria-haspopup="true" class="dashboard-nav-link dashboard-nav-dropdown-button">
+                        Cuenta
+                        <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
+                    </button>
+                    <div class="dashboard-nav-dropdown-menu">
+                        <ul class="dashboard-nav-dropdown-list">
+                            <li>
+                                <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link">Cuenta ahorro</a>
+                            </li>
+                            <li>
+                                <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link">Cuenta corriente</a>
+                            </li>
+                        </ul>
                     </div>
-
-                    <a href="#" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Enviar y solicitar</a>
-                    <a href="#" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Cartera</a>
-                    <a href="#" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Movimientos</a>
-                    <a href="#" class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Ayuda</a>
-                </nav>
-
-                <div class="flex shrink-0 items-center gap-4">
-                    <button type="button" aria-label="Notificaciones" class="hover:opacity-80">
-                        <img src="./assets/img/campana.svg" alt="" class="h-5 w-5">
-                    </button>
-                    <button type="button" aria-label="Configuración" class="hover:opacity-80">
-                        <img src="./assets/img/configuracion.svg" alt="" class="h-5 w-5">
-                    </button>
-                    <button type="button" id="logout" class="text-sm font-semibold uppercase text-white hover:underline">Cerrar sesión</button>
                 </div>
+
+                <a href="./dashboard.html#dashboard-quick-access" class="dashboard-nav-link">Enviar y solicitar</a>
+                <a href="./dashboard.html#dashboard-accounts" class="dashboard-nav-link">Cartera</a>
+                <a href="./dashboard.html#dashboard-movements" class="dashboard-nav-link">Movimientos</a>
+                <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
+            </nav>
+
+            <div class="dashboard-nav-actions">
+                <button type="button" aria-label="Notificaciones" class="dashboard-nav-icon">
+                    <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
+                </button>
+                <button type="button" aria-label="Configuración" class="dashboard-nav-icon">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                </button>
+                <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
             </div>
-        </header>
-
-        <!-- ================= CONTENIDO ================= -->
-        <main class="mx-auto grid w-full max-w-[68rem] grid-cols-1 gap-10 px-4 py-8 lg:grid-cols-[minmax(0,30rem)_minmax(0,22rem)] lg:justify-between">
-
-            <!-- Columna izquierda -->
-            <div class="flex flex-col gap-8">
-                <!-- Saldo -->
-                <section aria-labelledby="balance-title">
-                    <p class="m-0 text-sm text-paypal-muted">Hola, <span id="dashboard-user-name"></span></p>
-                    <h1 id="balance-title" class="m-0 mt-1 text-2xl font-normal text-paypal-text">Saldo <span id="cuenta-titulo"></span></h1>
-                    <p id="cuenta-saldo" class="m-0 mt-2 break-words text-3xl text-paypal-text md:text-4xl"></p>
-
-                    <div class="mt-6 grid grid-cols-2 gap-4">
-                        <button type="button" id="depositar" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="./assets/img/depositar.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Depositar</button>
-                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="./assets/img/retirar.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Retirar</button>
-                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="./assets/img/transferir.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Transferir a cuenta</button>
-                        <button type="button" class="flex items-center justify-center gap-2 rounded-full bg-paypal-primary px-3 py-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img src="./assets/img/envioPaypal.svg" alt="" class="h-5 w-5 shrink-0 brightness-0 invert">Enviar</button>
+        </div>
+    </header>
+    <main id="cuenta-main" tabindex="-1" class="dashboard-content">
+        <div class="dashboard-layout">
+            <div class="dashboard-primary">
+                <section class="dashboard-card dashboard-balance-card cuenta-balance-card" aria-labelledby="balance-title">
+                    <div class="dashboard-balance-heading">
+                        <h1 id="balance-title" class="dashboard-section-title"><span id="cuenta-titulo">Tu cuenta</span></h1>
+                        <p class="dashboard-greeting">Hola, <span id="dashboard-user-name"></span></p>
+                    </div>
+                    <p id="cuenta-saldo" class="dashboard-balance-amount" role="status">Consultando tu saldo…</p>
+                    <p class="dashboard-balance-status">Saldo disponible</p>
+                    <div class="cuenta-actions" aria-label="Operaciones de la cuenta">
+                        <button type="button" id="depositar" data-depositar class="dashboard-balance-action cuenta-action">
+                            <span class="dashboard-icon dashboard-icon--deposit" aria-hidden="true"></span>Depositar
+                        </button>
+                        <button type="button" class="dashboard-balance-action cuenta-action">
+                            <span class="dashboard-icon dashboard-icon--withdraw" aria-hidden="true"></span>Retirar
+                        </button>
+                        <button type="button" class="dashboard-balance-action cuenta-action">
+                            <span class="dashboard-icon dashboard-icon--transfer" aria-hidden="true"></span>Transferir a cuenta
+                        </button>
+                        <button type="button" class="dashboard-balance-action cuenta-action">
+                            <span class="dashboard-icon cuenta-icon--send" aria-hidden="true"></span>Enviar
+                        </button>
                     </div>
                 </section>
 
-                <!-- Últimos movimientos -->
-                <section aria-labelledby="transactions-title">
-                    <div class="mb-3 flex items-center justify-between gap-2">
-                        <h2 id="transactions-title" class="m-0 text-base font-normal text-paypal-text">Últimos movimientos</h2>
-                        <a href="#" class="text-sm font-bold text-paypal-primary hover:underline">Ver todo</a>
+                <section class="dashboard-card" aria-labelledby="transactions-title">
+                    <div class="cuenta-section-heading">
+                        <h2 id="transactions-title" class="dashboard-section-title">Últimos movimientos</h2>
+                        <a href="./dashboard.html#dashboard-movements" class="cuenta-text-link">Ver todo</a>
                     </div>
-                    <ul id="dashboard-transaction-list" class="m-0 list-none divide-y divide-paypal-border rounded-xl border border-paypal-border px-5 py-1">
-                        <li class="flex items-center gap-3 py-3">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
-                                <img src="./assets/img/transferir.svg" alt="" class="h-5 w-5">
-                            </span>
-                            <div class="min-w-0 flex-1">
-                                <p class="m-0 truncate text-sm font-semibold text-paypal-text">Pago de almuerzo</p>
-                                <p class="m-0 text-xs text-paypal-muted">1 nov 2026 · Transferencia</p>
+                    <p class="dashboard-status">Datos de ejemplo. No corresponden a tu cuenta.</p>
+                    <ul id="dashboard-transaction-list" class="movement-list" role="list">
+                        <li class="movement">
+                            <span class="movement-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--transfer"></span></span>
+                            <div class="movement-copy">
+                                <p class="movement-name">Pago de almuerzo</p>
+                                <p class="movement-date"><time datetime="2026-11-01">1 nov 2026</time> · Transferencia</p>
                             </div>
-                            <p class="m-0 shrink-0 text-sm font-semibold text-paypal-text">− COP 120.000,00</p>
+                            <p class="movement-amount">− COP 120.000,00</p>
                         </li>
-                        <li class="flex items-center gap-3 py-3">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
-                                <img src="./assets/img/depositar.svg" alt="" class="h-5 w-5">
-                            </span>
-                            <div class="min-w-0 flex-1">
-                                <p class="m-0 truncate text-sm font-semibold text-paypal-text">Depósito</p>
-                                <p class="m-0 text-xs text-paypal-muted">3 nov 2026 · Depósito</p>
+                        <li class="movement">
+                            <span class="movement-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--deposit"></span></span>
+                            <div class="movement-copy">
+                                <p class="movement-name">Depósito</p>
+                                <p class="movement-date"><time datetime="2026-11-03">3 nov 2026</time> · Depósito</p>
                             </div>
-                            <p class="m-0 shrink-0 text-sm font-semibold text-paypal-success">+ COP 200.000,00</p>
+                            <p class="movement-amount">+ COP 200.000,00</p>
                         </li>
                     </ul>
                 </section>
             </div>
 
-            <!-- Columna derecha: tarjetas informativas -->
-            <aside aria-labelledby="info-title" class="flex flex-col">
-                <!-- Breadcrumb desplegable "Cuentas / Cuenta actual" sin JS: se abre con hover o al enfocarlo (group-focus-within) -->
-                <nav aria-label="Cuentas" class="mb-6 flex justify-end">
-                    <ol class="m-0 flex list-none items-center gap-2 p-0 text-sm text-paypal-muted">
-                        <li class="flex items-center gap-1.5">
-                            <img src="./assets/img/banco.svg" alt="" class="h-4 w-4">
-                            Cuentas
-                        </li>
+            <aside class="dashboard-sidebar cuenta-sidebar" aria-label="Accesos y selección de cuenta">
+                <nav class="cuenta-breadcrumb" aria-label="Cuentas">
+                    <ol class="cuenta-breadcrumb-list">
+                        <li><a class="cuenta-text-link cuenta-wallet-link" href="./dashboard.html#dashboard-accounts"><span class="dashboard-icon dashboard-icon--bank" aria-hidden="true"></span>Cuentas</a></li>
                         <li aria-hidden="true">/</li>
-                        <li class="group relative">
-                            <button type="button" aria-current="page" aria-haspopup="true" class="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-paypal-text transition-colors hover:bg-paypal-background group-focus-within:bg-paypal-background">
-                                <img src="./assets/img/marcador.svg" alt="" class="h-4 w-4">
-                                <span id="cuenta-breadcrumb"></span>
-                                <img id="cuenta-flecha" src="./assets/img/flecha-abajo.svg" alt="" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
+                        <li class="dashboard-nav-dropdown cuenta-selector">
+                            <button type="button" aria-current="page" aria-haspopup="true" class="cuenta-selector-button">
+                                <span id="cuenta-breadcrumb">Tu cuenta</span>
+                                <span id="cuenta-flecha" class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
                             </button>
-
-                            <!-- pt-2 deja un "puente" invisible para que el hover no se pierda al bajar el mouse -->
-                            <div id="cuenta-alterna-menu" class="invisible absolute right-0 top-full z-20 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                                <div class="w-64 rounded-xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
-                                    <a id="cuenta-alterna-link" href="#" class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-paypal-background">
-                                        <img src="./assets/img/marcador.svg" alt="" class="h-4 w-4 shrink-0">
-                                        <span id="cuenta-alterna-nombre" class="min-w-0 flex-1 truncate text-sm text-paypal-text"></span>
+                            <div id="cuenta-alterna-menu" class="dashboard-nav-dropdown-menu cuenta-selector-menu">
+                                <div class="dashboard-nav-dropdown-list">
+                                    <a id="cuenta-alterna-link" href="./dashboard.html#dashboard-accounts" class="dashboard-nav-dropdown-link cuenta-alternate-link">
+                                        <span class="dashboard-icon dashboard-icon--bank" aria-hidden="true"></span>
+                                        <span id="cuenta-alterna-nombre">Consultar otra cuenta</span>
                                     </a>
                                 </div>
                             </div>
                         </li>
                     </ol>
                 </nav>
-
-                <h2 id="info-title" class="m-0 mb-3 text-sm font-normal text-paypal-text">Operaciones</h2>
-                <div class="flex flex-col gap-4">
-                    <button id="depositar"
-                    type="button" class="flex min-h-[8.5rem] items-center justify-between gap-4 rounded-xl bg-paypal-dark p-4 text-left text-white transition-opacity hover:opacity-90">
-                        <p class="m-0 text-base font-bold">Depositar</p>
-                        <img src="./assets/img/depositar.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
-                    </button>
-                    <button type="button" class="flex min-h-[8.5rem] items-center justify-between gap-4 rounded-xl bg-paypal-dark p-4 text-left text-white transition-opacity hover:opacity-90">
-                        <p class="m-0 text-base font-bold">Retirar</p>
-                        <img src="./assets/img/retirar.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
-                    </button>
-                    <button type="button" class="flex min-h-[8.5rem] items-center justify-between gap-4 rounded-xl bg-paypal-dark p-4 text-left text-white transition-opacity hover:opacity-90">
-                        <p class="m-0 text-base font-bold">Transferir a cuenta</p>
-                        <img src="./assets/img/transferir.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
-                    </button>
-                    <button type="button" class="flex min-h-[8.5rem] items-center justify-between gap-4 rounded-xl bg-paypal-dark p-4 text-left text-white transition-opacity hover:opacity-90">
-                        <p class="m-0 text-base font-bold">Enviar</p>
-                        <img src="./assets/img/envioPaypal.svg" alt="" class="h-14 w-14 shrink-0 brightness-0 invert">
-                    </button>
-                </div>
+                <section aria-labelledby="info-title">
+                    <h2 id="info-title" class="dashboard-section-title">Operaciones</h2>
+                    <div class="quick-actions cuenta-quick-actions">
+                        <button type="button" data-depositar class="quick-action">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--deposit"></span></span>
+                            <span>Depositar</span>
+                        </button>
+                        <button type="button" class="quick-action">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--withdraw"></span></span>
+                            <span>Retirar</span>
+                        </button>
+                        <button type="button" class="quick-action">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--transfer"></span></span>
+                            <span>Transferir</span>
+                        </button>
+                        <button type="button" class="quick-action">
+                            <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon cuenta-icon--send"></span></span>
+                            <span>Enviar</span>
+                        </button>
+                    </div>
+                </section>
+                <section class="dashboard-activity-search" aria-labelledby="cuenta-activity-title">
+                    <h2 id="cuenta-activity-title" class="dashboard-section-title">Actividad</h2>
+                    <a class="dashboard-search-link" href="#transactions-title">
+                        <span class="dashboard-search-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--search"></span></span>
+                        <span>Ver movimientos</span>
+                    </a>
+                </section>
             </aside>
-        </main>
-    </body>
+        </div>
+    </main>
+    <footer class="dashboard-footer">
+        <div class="dashboard-footer-inner dashboard-footer-top">
+            <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
+                <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+            </a>
+            <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
+                <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                <a href="https://www.paypal.com/smarthelp/contact-us" target="_blank" rel="noopener noreferrer">Contactar</a>
+                <a href="https://www.paypal.com/webapps/mpp/paypal-safety-and-security" target="_blank" rel="noopener noreferrer">Seguridad</a>
+            </nav>
+        </div>
+        <div class="dashboard-footer-bottom">
+            <div class="dashboard-footer-inner">
+                <div class="dashboard-footer-meta">
+                    <p class="dashboard-footer-copyright">©1999–2026 PayPal, Inc. Todos los derechos reservados.</p>
+                    <nav class="dashboard-footer-links dashboard-footer-legal-links" aria-label="Privacidad y condiciones legales">
+                        <a href="https://www.paypal.com/privacy-center" target="_blank" rel="noopener noreferrer">Privacidad</a>
+                        <a href="https://www.paypal.com/myaccount/privacy/cookiePrefs" target="_blank" rel="noopener noreferrer">Cookies</a>
+                        <a href="https://www.paypal.com/webapps/mpp/ua/legalhub-full" target="_blank" rel="noopener noreferrer">Legal</a>
+                    </nav>
+                </div>
+                <p class="dashboard-footer-legal">PayPal Pte. Ltd. cuenta con licencia de la Autoridad Monetaria de Singapur como institución de pagos principal en virtud de la Ley de Servicios de Pago de 2019.</p>
+            </div>
+        </div>
+    </footer>
+</body>
 </html>
