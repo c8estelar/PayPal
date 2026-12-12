@@ -3,8 +3,9 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Dashboard | Saludo de bienvenida</title>
+        <title>Dashboard | PayPal</title>
         <link rel="preload" href="./assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
         <script src="https://cdn.tailwindcss.com"></script>
         <script src="./assets/js/tailwind.config.js"></script>
         <link rel="stylesheet" href="./assets/css/base.css">
@@ -18,7 +19,7 @@
             <div class="dashboard-navbar-inner">
                 <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
 
-                <nav class="dashboard-navbar-links" aria-label="Navegación principal">
+                <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
                     <a href="./dashboard.html" aria-current="page" class="dashboard-nav-link">Inicio</a>
 
                     <div class="dashboard-nav-dropdown">
@@ -45,13 +46,16 @@
                 </nav>
 
                 <div class="dashboard-nav-actions">
-                    <button type="button" aria-label="Notificaciones" class="dashboard-nav-icon">
+                    <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
                         <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
                     </button>
-                    <button type="button" aria-label="Configuración" class="dashboard-nav-icon">
+                    <button type="button" aria-label="Configuración (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
                         <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
                     </button>
                     <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                    <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dashboard-nav-links">
+                        <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                    </button>
                 </div>
             </div>
         </header>
@@ -180,7 +184,7 @@
                     </section>
                     <section class="dashboard-activity-search" aria-labelledby="dashboard-activity-search-title">
                         <h2 id="dashboard-activity-search-title" class="dashboard-section-title">Actividad</h2>
-                        <a class="dashboard-search-link" href="#dashboard-movements">
+                        <a class="dashboard-search-link" href="./historial.html">
                             <span class="dashboard-search-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--search"></span></span>
                             <span>Ver movimientos</span>
                         </a>
@@ -192,7 +196,7 @@
                             <li>
                                 <a class="bank-card-shortcut" data-account-shortcut="ahorros" aria-disabled="true">
                                     <span class="bank-card-icon bank-card-icon-bank" aria-hidden="true">
-                                        <span class="dashboard-icon dashboard-icon--bank"></span>
+                                        <span class="dashboard-icon dashboard-icon--piggy"></span>
                                     </span>
                                     <span class="bank-card-copy">
                                         <span class="bank-card-name">Cuenta de ahorros</span>

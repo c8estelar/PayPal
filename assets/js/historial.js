@@ -1,9 +1,10 @@
 import { logoutAlert } from "./Alerts.js";
 import { SESSION_KEY } from "./config.js";
 import { indexCuentas, indexTransacciones } from "./api.js";
+import { accountTypes, iniciarMenuNavbar } from "./dashboard-accounts.js";
 let cuentasUsuario = [];
 let transacciones = [];
-let porPagina = 5
+let porPagina = 10
 let paginaActual = 1
 let listaFiltrada = []
 const iconos = {
@@ -16,9 +17,11 @@ const etiquetas = {
     retiro: "Retiro",
     transferencia: "Transferencia",
 };
-const cuentaDetalleArreglada = {
-    ahorros: "Cuenta de ahorros",
-    corriente: "Cuenta Corriente",
+// Texto que se muestra cuando un movimiento no trae descripción
+const descripcionPorDefecto = {
+    deposito: "Depósito en efectivo",
+    retiro: "Retiro en efectivo",
+    transferencia: "Transferencia entre cuentas",
 };
 const session = sessionStorage.getItem(SESSION_KEY);
 const molde = document.getElementById("historial-fila");
@@ -31,6 +34,28 @@ const anterior = document.getElementById("historial-anterior")
 const siguiente = document.getElementById("historial-siguiente")
 const infoPagina = document.getElementById("historial-pagina-info")
 const vacio = document.getElementById("historial-vacio")
+const navbarCuentas = document.querySelectorAll("[data-nav-cuenta]")
+// Desactiva en el menú "Cuenta" de la navbar las cuentas que el usuario no tiene
+// (mismo comportamiento que en cuenta.js y en el dashboard)
+function bloquearCuentasNavbar(cuentas) {
+    navbarCuentas.forEach((enlace) => {
+        const tieneCuenta = cuentas.some((cuenta) => cuenta.tipo === enlace.dataset.navCuenta)
+        if (!tieneCuenta) {
+            enlace.removeAttribute("href")
+            enlace.setAttribute("aria-disabled", "true")
+        }
+    })
+}
+// Quita del filtro "Cuenta" las opciones de cuentas que el usuario no tiene.
+// La opción "Todas las cuentas" (value "") se queda siempre.
+function quitarCuentasFiltro(cuentas) {
+    const opciones = [...filtroCuenta.options]
+    opciones.forEach((opcion) => {
+        if (opcion.value === "") return
+        const tieneCuenta = cuentas.some((cuenta) => cuenta.tipo === opcion.value)
+        if (!tieneCuenta) opcion.remove()
+    })
+}
 async function cargarHistorial() {
     const user = JSON.parse(session);
     const cuentas = await indexCuentas("usuarioId", user.id);
@@ -88,13 +113,11 @@ function pintarLista(transacciones) {
             { month: "short" },
         );
         copia.querySelector("[data-icono]").src = iconos[transaccion.tipo];
+        // Si el movimiento no trae descripción (o viene vacía), se usa el texto por defecto de su tipo
         copia.querySelector("[data-descripcion]").textContent =
-            transaccion.descripcion;
+            transaccion.descripcion?.trim() || descripcionPorDefecto[transaccion.tipo];
         copia.querySelector("[data-detalle]").textContent =
-            `${etiquetas[transaccion.tipo]} · ${cuentaDetalleArreglada[cuentaDetalle.tipo]} `;
-        if (transaccion.tipo === "retiro")
-            copia.querySelector("[data-descripcion]").textContent =
-                "Retiro en efectivo";
+            `${etiquetas[transaccion.tipo]} · ${accountTypes.get(cuentaDetalle.tipo)}`;
         const monto = copia.querySelector("[data-monto]");
         let signo = "";
         let colorMovimiento = "";
@@ -125,7 +148,8 @@ function filtrado() {
         const cuentaVerificada = validacionCuenta(transaccion).tipo;
         const coincideTexto =
             textoBuscador === "" ||
-            ((transaccion.descripcion ?? "") || (transaccion.tipo ?? ""))
+            // Se busca en el mismo texto que se ve en pantalla (descripción o su texto por defecto)
+            (transaccion.descripcion?.trim() || descripcionPorDefecto[transaccion.tipo] || "")
                 .toLowerCase()
                 .includes(textoBuscador);
         const coincideTipoMovimiento =
@@ -155,10 +179,13 @@ function mostrarPagina(){
 if (!session) {
     window.location.replace("./login.html");
 } else {
+    iniciarMenuNavbar();
     document.getElementById("logout").addEventListener("click", async () => {
         logoutAlert();
     });
     transacciones = await cargarHistorial();
+    bloquearCuentasNavbar(cuentasUsuario)
+    quitarCuentasFiltro(cuentasUsuario)
     listaFiltrada = transacciones
     mostrarPagina()
     anterior.addEventListener("click", ()=>{

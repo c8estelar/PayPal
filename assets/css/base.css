@@ -107,26 +107,75 @@ h3 {
 .operaciones{
     background-color: var(--paypal-blue-dark)!important;
 }
-.operaciones:hover{
+/* [open] = la tarjeta desplegable está abierta: se ve "seleccionada" igual que en hover */
+.operaciones:hover,
+.operaciones[open]{
     background-color: var(--paypal-blue-primary)!important;
 }
-.operaciones.enviar:hover img{
+.operaciones.enviar:hover img,
+.operaciones.enviar[open] img{
     content: url("../img/iconos-Operaciones/EnviarBilletesAnimated.svg");
 }
-.operaciones.sobre:hover img{
+.operaciones.sobre:hover img,
+.operaciones.sobre[open] img{
     content: url("../img/iconos-Operaciones/enviarSobrecitoAnimated.svg");
 }
-.operaciones.transferir:hover img{
+.operaciones.transferir:hover img,
+.operaciones.transferir[open] img{
     content: url("../img/iconos-Operaciones/transferirTarjetitasAnimated.svg");
 }
-.operaciones.retirar:hover img{
+.operaciones.retirar:hover img,
+.operaciones.retirar[open] img{
     content: url("../img/iconos-Operaciones/retirarManotaAnimated.svg");
 }
-.operaciones.depositar:hover img{
+.operaciones.depositar:hover img,
+.operaciones.depositar[open] img{
     content: url("../img/iconos-Operaciones/depositarDineritoAnimated.svg");
 }
 .operaciones.ahorro:hover img{
     content: url("../img/iconos-Operaciones/cerditoAhorroAnimated.svg");
 }
 
-
+/* =========================================
+   TARJETAS DEL ASIDE: patrón de puntos (semitono) que sube desde abajo
+   Como un vinilo/estampado de carro: puntos grandes abajo que se hacen
+   pequeños hacia arriba hasta desaparecer.
+   ========================================= */
+.tarjeta-brillo {
+    position: relative;
+    isolation: isolate;   /* el ::before queda detrás del texto pero encima del fondo azul */
+    overflow: hidden;     /* el patrón no se sale de las esquinas redondeadas */
+}
+.tarjeta-brillo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* Capa 1: una cuadrícula de puntos difuminados (gris en el centro, blanco en el borde).
+       Capa 2: el desvanecido, el doble de alto que la tarjeta: la mitad de arriba es blanca
+       (sin puntos) y la de abajo va de gris a blanco (con puntos). */
+    background:
+        radial-gradient(closest-side, #888, #fff) 0 0 / 9px 9px,
+        linear-gradient(to top, #a6a6a6, #fff 75%, #fff) 0 0 / 100% 200% no-repeat;
+    background-blend-mode: multiply;
+    /* contrast() convierte los puntos difuminados en puntos nítidos: donde el desvanecido
+       es más oscuro quedan más grandes (semitono). invert() los vuelve blancos sobre negro,
+       y screen hace que el negro desaparezca sobre el azul de la tarjeta. */
+    filter: contrast(16) invert(1);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.3s ease, background-position 0.6s ease;
+}
+/* Encendida: con el mouse encima, al abrirla, o al llegar con el teclado */
+.tarjeta-brillo:hover::before,
+.tarjeta-brillo[open]::before,
+.tarjeta-brillo:focus-visible::before,
+.tarjeta-brillo:has(:focus-visible)::before {
+    opacity: 0.25;
+    /* se muestra la mitad de abajo del desvanecido: los puntos "suben" desde el borde inferior */
+    background-position: 0 0, 0 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-brillo::before { transition: none; }
+}

@@ -21,17 +21,6 @@
       "saldo": 1980000,
       "estado": "activa",
       "fechaCreacion": "2026-12-12T06:32:56.340Z"
-    },
-    {
-      "id": "hGWqWDuLy6o",
-      "usuarioId": "VhIC3NZwowI",
-      "tipo": "corriente",
-      "nombreCuenta": "Cuenta corriente",
-      "numeroCuenta": 2,
-      "moneda": "COP",
-      "saldo": 2500000,
-      "estado": "activa",
-      "fechaCreacion": "2026-12-12T21:42:46.162Z"
     }
   ],
   "transacciones": [

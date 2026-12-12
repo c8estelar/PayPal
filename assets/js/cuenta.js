@@ -1,6 +1,6 @@
 import { SESSION_KEY } from "./config.js";
 import { indexCuentas } from "./api.js";
-import { formatBalance, accountTypes } from "./dashboard-accounts.js";
+import { formatBalance, accountTypes, iniciarMenuNavbar } from "./dashboard-accounts.js";
 import { logoutAlert, showValidationError } from "./Alerts.js";
 import { depositarSaldo, retirarSaldo } from "./operaciones.js";
 import { tipoFaltante, abrirCuenta } from "./abrirCuenta.js";
@@ -18,6 +18,12 @@ const navbarCuentas = document.querySelectorAll("[data-nav-cuenta]")
 const abrirCuentaTarjeta = document.getElementById("abrir-cuenta")
 const abrirCuentaBoton = document.getElementById("abrir-cuenta-boton")
 const abrirCuentaTitulo = document.getElementById("abrir-cuenta-titulo")
+const cuentaIcono = document.getElementById("cuenta-icono")
+const cuentaAlternaIcono = document.getElementById("cuenta-alterna-icono")
+const iconosCuenta = {
+    ahorros: "./assets/img/cerdito.svg",
+    corriente: "./assets/img/billetera.svg",
+}
 let cuentaActual
 let tipoPendiente
 async function mostrarCuenta() {
@@ -52,6 +58,7 @@ async function mostrarCuenta() {
     });
     cuentaTitulo.textContent = accountTypes.get(cuentaActual.tipo)
     cuentaBreadcrumb.textContent = accountTypes.get(cuentaActual.tipo)
+    cuentaIcono.src = iconosCuenta[cuentaActual.tipo]
     cuentaSaldo.textContent = formatBalance(cuentaActual.saldo, cuentaActual.moneda)
     tipoPendiente = tipoFaltante(cuentas)
     abrirCuentaTarjeta.hidden = !tipoPendiente
@@ -64,6 +71,7 @@ async function mostrarCuenta() {
     }
     cuentaAlternaLink.href = `./cuenta.html?tipo=${cuentaAlterna.tipo}`
     cuentaAlternaNombre.textContent = accountTypes.get(cuentaAlterna.tipo)
+    cuentaAlternaIcono.src = iconosCuenta[cuentaAlterna.tipo]
 }
 function cuentaSaldoActualizado(resultadoMovimiento){
     cuentaActual = resultadoMovimiento
@@ -73,6 +81,7 @@ function cuentaSaldoActualizado(resultadoMovimiento){
 if (!session) {
     window.location.replace("./login.html");
 }else{
+        iniciarMenuNavbar();
         mostrarCuenta();
         depositar.addEventListener("click", async (event)=>{
         if(!cuentaActual) return

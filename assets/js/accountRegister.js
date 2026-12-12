@@ -4,6 +4,7 @@ const accountInput = document.getElementById("accountType");
 const accountNumberInput = document.getElementById("accountNumber");
 import { createUserObject } from "./userRegister.js";
 import { estiloPaypal } from "./Alerts.js";
+import { accountTypes } from "./dashboard-accounts.js";
 
 let selectedAccount = null;
 
@@ -27,9 +28,9 @@ function updateAccountSelectionUI(account) {
     accountCards.forEach((card) => {
         const isSelected = card.dataset.accountCard === account;
 
-        card.classList.toggle("border-blue-700", isSelected);
+        card.classList.toggle("border-paypal-primary", isSelected);
         card.classList.toggle("ring-2", isSelected);
-        card.classList.toggle("ring-blue-100", isSelected);
+        card.classList.toggle("ring-[#d1f1ff]", isSelected);
         card.classList.toggle("border-gray-200", !isSelected);
     });
 
@@ -47,9 +48,7 @@ export function initAccountSelection() {
     accountButtons.forEach((button) => {
         button.addEventListener("click", async () => {
             const account = button.dataset.account;
-            const accountName = account === "corriente"
-                ? "Cuenta Corriente"
-                : "Cuenta de Ahorros";
+            const accountName = accountTypes.get(account);
 
             const result = await Swal.fire({
                 ...estiloPaypal,
@@ -90,9 +89,7 @@ export function createAccountObject(userId) {
     }
 
     const accountNumber = getNextAccountNumber(selectedAccount);
-    const accountLabel = selectedAccount === "corriente"
-        ? "Cuenta Corriente"
-        : "Cuenta de Ahorros";
+    const accountLabel = accountTypes.get(selectedAccount);
 
     accountNumberInput.value = String(accountNumber);
 

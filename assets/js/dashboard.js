@@ -2,7 +2,7 @@ import { logoutAlert } from "./Alerts.js";
 import { SESSION_KEY } from "./config.js";
 import { startDashboardBalance } from "./dashboard-balance.js";
 import { indexCuentas } from "./api.js";
-import { accountTypes } from "./dashboard-accounts.js";
+import { accountTypes, iniciarMenuNavbar } from "./dashboard-accounts.js";
 import { tipoFaltante, abrirCuenta } from "./abrirCuenta.js";
 const session = sessionStorage.getItem(SESSION_KEY);
 const abrirCuentaTarjeta = document.getElementById("abrir-cuenta")
@@ -19,6 +19,7 @@ async function tarjetaAbrirCuenta(userId) {
 if (!session) {
     window.location.replace("./login.html");
 } else {
+    iniciarMenuNavbar();
     const user = JSON.parse(session);
     document.getElementById("dashboard-user-name").textContent = user.name;
     startDashboardBalance(user.id);
