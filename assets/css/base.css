@@ -1,11 +1,22 @@
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     /* =========================================
      COLORES PRINCIPALES (Identidad Clásica y Moderna)
      ========================================= */
-    --paypal-blue-dark: #003087; /* Azul marino profundo (Títulos, logotipo) */
+    --paypal-blue-dark: #142c8e; /* Azul marino profundo (Títulos, logotipo) */
     --paypal-blue-primary: #0070e0; /* Azul vibrante (Botones principales y enlaces) */
     --paypal-blue-light: #009cde; /* Azul claro / Cian (Acentos y degradados) */
     --paypal-blue-navy: #001c64; /* Azul oscuro (Estados hover y fondos oscuros) */
+    --paypal-blue-header: #142c8e; /* Barra de navegación del panel */
+    --paypal-nav-text: #d1f1ff;
+    --paypal-nav-emphasis: #27469b; /* Selección y borde hover del navbar */
 
     /* =========================================
      COLORES SECUNDARIOS Y DE BOTONES (Checkout)
@@ -22,6 +33,10 @@
     --paypal-gray-border: #cbd2d6; /* Bordes e inputs */
     --paypal-gray-muted: #687173; /* Texto secundario o deshabilitado */
     --paypal-text-dark: #2c2e2f; /* Texto principal de lectura */
+    --paypal-surface-warm: color-mix(in srgb, color-mix(in srgb, var(--paypal-white) 92%, var(--paypal-gold) 8%) 50%, var(--paypal-gray-bg) 50%);
+    --paypal-text-emphasis: color-mix(in srgb, var(--paypal-blue-navy) 65%, var(--paypal-black) 35%);
+    --paypal-gray-border-soft: color-mix(in srgb, var(--paypal-gray-border) 45%, var(--paypal-white) 55%);
+    --paypal-surface-hover: color-mix(in srgb, var(--paypal-gray-border) 32%, var(--paypal-white));
 
     /* =========================================
      COLORES DE ESTADO (Alertas y Validación)
@@ -33,12 +48,9 @@
     /* =========================================
      TIPOGRAFÍAS
      ========================================= */
-    /* PayPal utiliza fuentes propietarias ("PayPal Sans Big" y "PayPal Sans Small").
-     En web se emplea esta pila de respaldo geométrica/humanista: */
-    --paypal-font-display:
-        "PayPal Sans Big", "Helvetica Neue", Arial, sans-serif;
-    --paypal-font-body:
-        "PayPal Sans Small", "Helvetica Neue", Arial, sans-serif;
+    /* Inter se carga desde assets/fonts; Arial queda como respaldo. */
+    --paypal-font-display: "Inter", Arial, sans-serif;
+    --paypal-font-body: "Inter", Arial, sans-serif;
 }
 
 /* =========================================
@@ -46,6 +58,7 @@
    ========================================= */
 body {
     font-family: var(--paypal-font-body);
+    font-optical-sizing: auto;
     color: var(--paypal-text-dark);
     background-color: var(--paypal-gray-bg);
 }
@@ -91,3 +104,26 @@ h3 {
 .btn-paypal-primary:hover {
     border: 1px solid var(--paypal-blue-primary);
 }
+.operaciones{
+    background-color: var(--paypal-blue-dark)!important;
+}
+.operaciones:hover{
+    background-color: var(--paypal-blue-primary)!important;
+}
+.operaciones.enviar:hover img{
+    content: url("../img/iconos-Operaciones/EnviarBilletesAnimated.svg");
+}
+.operaciones.sobre:hover img{
+    content: url("../img/iconos-Operaciones/enviarSobrecitoAnimated.svg");
+}
+.operaciones.transferir:hover img{
+    content: url("../img/iconos-Operaciones/transferirTarjetitasAnimated.svg");
+}
+.operaciones.retirar:hover img{
+    content: url("../img/iconos-Operaciones/retirarManotaAnimated.svg");
+}
+.operaciones.depositar:hover img{
+    content: url("../img/iconos-Operaciones/depositarDineritoAnimated.svg");
+}
+
+

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta | PayPal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <script type="module" src="./assets/js/cuenta.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+</head>
+
+<body class="m-0 bg-paypal-surface font-body text-paypal-text">
+    <!-- ================= NAVBAR ================= -->
+    <header class="bg-paypal-dark">
+        <div
+            class="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 lg:flex-nowrap lg:py-5">
+            <img src="./assets/img/Panel.svg" alt="PayPal" class="h-7 w-auto shrink-0 lg:h-8">
+
+            <!-- Móvil: fila completa debajo. Desde lg: en medio, en la misma fila -->
+            <nav class="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto lg:flex-1 lg:pl-6">
+                <a href="./dashboard.html"
+                    class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Inicio</a>
+
+                <!-- Dropdown "Cuenta" sin JS: se abre con hover o al enfocar con teclado (group-focus-within) -->
+                <div class="group relative">
+                    <button type="button" aria-current="page" aria-haspopup="true"
+                        class="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 aria-[current=page]:bg-white/10 lg:px-4 lg:text-base">
+                        Cuenta
+                        <img src="./assets/img/flecha-abajo-blanca.svg" alt=""
+                            class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
+                    </button>
+                    <!-- pt-2 deja un "puente" invisible para que el hover no se pierda al bajar el mouse -->
+                    <div
+                        class="invisible absolute left-0 top-full z-20 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                        <ul
+                            class="m-0 w-56 list-none overflow-hidden rounded-2xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
+                            <li>
+                                <a href="#"
+                                    class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta
+                                    ahorro</a>
+                            </li>
+                            <li>
+                                <a href="#"
+                                    class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary">Cuenta
+                                    corriente</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="#"
+                    class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Enviar
+                    y solicitar</a>
+                <a href="#"
+                    class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Cartera</a>
+                <a href="#"
+                    class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Movimientos</a>
+                <a href="#"
+                    class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base">Ayuda</a>
+            </nav>
+
+            <div class="flex shrink-0 items-center gap-4">
+                <button type="button" aria-label="Notificaciones" class="hover:opacity-80">
+                    <img src="./assets/img/campana.svg" alt="" class="h-5 w-5">
+                </button>
+                <button type="button" aria-label="Configuración" class="hover:opacity-80">
+                    <img src="./assets/img/configuracion.svg" alt="" class="h-5 w-5">
+                </button>
+                <button type="button" id="logout"
+                    class="text-sm font-semibold uppercase text-white hover:underline">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= CONTENIDO ================= -->
+    <main
+        class="mx-auto grid w-full max-w-[68rem] grid-cols-1 gap-10 px-4 py-8 lg:grid-cols-[minmax(0,30rem)_minmax(0,22rem)] lg:justify-between">
+        <!-- Columna izquierda -->
+        <div class="flex flex-col gap-8">
+            <!-- Últimos movimientos -->
+            <section aria-labelledby="transactions-title">
+                <div class="mb-3 flex items-center justify-between gap-2">
+                    <h2 id="transactions-title" class="m-0 text-base font-normal text-paypal-text">Últimos movimientos
+                    </h2>
+                    <a href="#" class="text-sm font-bold text-paypal-primary hover:underline">Ver todo</a>
+                </div>
+                <ul id="dashboard-transaction-list"
+                    class="m-0 list-none divide-y divide-paypal-border rounded-xl border border-paypal-border px-5 py-1">
+                    <li class="flex items-center gap-3 py-3">
+                        <span
+                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
+                            <img src="./assets/img/transferir.svg" alt="" class="h-5 w-5">
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="m-0 truncate text-sm font-semibold text-paypal-text">Pago de almuerzo</p>
+                            <p class="m-0 text-xs text-paypal-muted">1 nov 2026 · Transferencia</p>
+                        </div>
+                        <p class="m-0 shrink-0 text-sm font-semibold text-paypal-text">− COP 120.000,00</p>
+                    </li>
+                    <li class="flex items-center gap-3 py-3">
+                        <span
+                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
+                            <img src="./assets/img/depositar.svg" alt="" class="h-5 w-5">
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="m-0 truncate text-sm font-semibold text-paypal-text">Depósito</p>
+                            <p class="m-0 text-xs text-paypal-muted">3 nov 2026 · Depósito</p>
+                        </div>
+                        <p class="m-0 shrink-0 text-sm font-semibold text-paypal-success">+ COP 200.000,00</p>
+                    </li>
+                </ul>
+            </section>
+        </div>
+        
+
+        <!-- Columna derecha: tarjetas informativas -->
+        <aside aria-labelledby="info-title" class="flex flex-col">
+        </aside>
+    </main>
+</body>
+
+</html>

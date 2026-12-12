@@ -123,8 +123,8 @@ async function showAccountCreatedModal(usuario, cuenta) {
     const params = new URLSearchParams({
         accountId: cuenta.id,
         userId: usuario.id,
-        type: cuenta.type,
-        accountNumber: String(cuenta.accountNumber),
+        type: cuenta.tipo,
+        accountNumber: String(cuenta.numeroCuenta),
     });
 
     const targetUrl = `${ACCOUNT_HOME_URL}?${params.toString()}`;
@@ -147,10 +147,10 @@ async function showAccountCreatedModal(usuario, cuenta) {
         },
         html: `
             <div class="space-y-2 rounded-xl bg-gray-50 p-4 border border-gray-200">
-                <p><strong class="text-gray-800">Titular:</strong> ${usuario.name}</p>
-                <p><strong class="text-gray-800">Tipo de cuenta:</strong> ${cuenta.accountName}</p>
-                <p><strong class="text-gray-800">N.° de cuenta:</strong> ${cuenta.accountNumber}</p>
-                <p><strong class="text-gray-800">Saldo inicial:</strong> $${cuenta.balance.toLocaleString("es-CO")}</p>
+                <p><strong class="text-gray-800">Titular:</strong> ${usuario.nombre}</p>
+                <p><strong class="text-gray-800">Tipo de cuenta:</strong> ${cuenta.nombreCuenta}</p>
+                <p><strong class="text-gray-800">N.° de cuenta:</strong> ${cuenta.numeroCuenta}</p>
+                <p><strong class="text-gray-800">Saldo inicial:</strong> $${cuenta.saldo.toLocaleString("es-CO")}</p>
             </div>
         `,
     });
@@ -179,15 +179,17 @@ regisForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    const usuario = createUserObject();
-    await registrarUsuario(usuario);
-    const cuenta = createAccountObject(usuario.id);
-    await crearCuenta(cuenta);
+    const usuarioCreado = await registrarUsuario(createUserObject());
+    if (!usuarioCreado) {
+        showValidationError("No se pudo registrar el usuario.");
+        return;
+    }
+    const cuenta = await crearCuenta(createAccountObject(usuarioCreado.id));
+    if (!cuenta) {
+        showValidationError("No se pudo crear la cuenta.");
+        return;
+    }
 
     persistRegistrationData(usuario, cuenta);
-
-    console.log("Usuario creado:", usuario);
-    console.log("Cuenta creada:", cuenta);
-
     await showAccountCreatedModal(usuario, cuenta);
 });
