@@ -107,13 +107,12 @@
 
         <!-- ================= CONTENIDO ================= -->
         <main class="mx-auto w-full max-w-[56rem] px-4 py-8 lg:py-10">
-            <h1 class="m-0 mb-6 font-display text-3xl font-normal text-paypal-text">Actividad</h1>
-            <form id="historial-filtros" role="search" class="mb-6 flex flex-col gap-3">
+            <form id="historial-filtros" role="search" class="mb-8 flex flex-col gap-4">
                 <div class="relative">
                     <img
                         src="./assets/img/buscar.svg"
                         alt=""
-                        class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 opacity-60"
+                        class="pointer-events-none absolute left-6 top-1/2 h-5 w-5 -translate-y-1/2"
                     >
                     <label for="historial-buscar" class="sr-only">Buscar movimientos</label>
                     <input
@@ -121,16 +120,17 @@
                         id="historial-buscar"
                         name="buscar"
                         placeholder="Buscar por descripción"
-                        class="h-12 w-full rounded-full border border-paypal-border bg-paypal-surface pl-12 pr-4 text-base text-paypal-text outline-none transition-colors placeholder:text-paypal-muted focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary"
+                        class="h-16 w-full rounded-full border border-paypal-muted bg-paypal-surface pl-14 pr-6 text-lg text-paypal-text outline-none transition-colors placeholder:text-paypal-muted hover:border-paypal-text focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary"
                     >
                 </div>
+                <p class="m-0 text-base text-paypal-text">Filtrar por</p>
                 <div class="flex flex-wrap gap-2">
                     <div class="relative">
                         <label for="historial-tipo" class="sr-only">Tipo de movimiento</label>
                         <select
                             id="historial-tipo"
                             name="tipo"
-                            class="h-10 cursor-pointer appearance-none rounded-full border border-paypal-border bg-paypal-surface pl-4 pr-10 text-sm font-semibold text-paypal-text outline-none transition-colors hover:border-paypal-text focus-visible:border-paypal-primary focus-visible:ring-1 focus-visible:ring-paypal-primary"
+                            class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary"
                         >
                             <option value="">Todos los tipos</option>
                             <option value="deposito">Depósitos</option>
@@ -148,7 +148,7 @@
                         <select
                             id="historial-cuenta"
                             name="cuenta"
-                            class="h-10 cursor-pointer appearance-none rounded-full border border-paypal-border bg-paypal-surface pl-4 pr-10 text-sm font-semibold text-paypal-text outline-none transition-colors hover:border-paypal-text focus-visible:border-paypal-primary focus-visible:ring-1 focus-visible:ring-paypal-primary"
+                            class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary"
                         >
                             <option value="">Todas las cuentas</option>
                             <option value="ahorros">Cuenta de ahorros</option>
@@ -166,51 +166,19 @@
                 <h2 id="historial-titulo" class="m-0 mb-3 text-sm font-semibold text-paypal-muted">Completados</h2>
                 <ul
                     id="historial-lista"
-                    class="m-0 list-none divide-y divide-paypal-border overflow-hidden rounded-2xl border border-paypal-border p-0"
+                    class="m-0 list-none divide-y divide-paypal-border p-0"
                 >
                 </ul>
 
                 <div id="historial-vacio" hidden>
-                    <div class="flex flex-col items-center gap-2 rounded-2xl border border-paypal-border px-6 py-12 text-center">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-paypal-background">
-                            <img src="./assets/img/historial.svg" alt="" class="h-6 w-6 opacity-60">
-                        </span>
-                        <p class="m-0 mt-2 text-base font-semibold text-paypal-text">No hay movimientos para mostrar</p>
-                        <p class="m-0 text-sm text-paypal-muted">Prueba con otra búsqueda o cambia los filtros.</p>
+                    <div class="flex flex-col items-center gap-1 px-6 py-16 text-center">
+                        <p class="m-0 font-display text-2xl font-normal text-paypal-navy">Sin transacciones todavía.</p>
+                        <p class="m-0 text-base text-paypal-navy">¿Desea intentarlo de nuevo con otros filtros?</p>
                     </div>
                 </div>
 
                 <p id="historial-estado" class="sr-only" aria-live="polite"></p>
             </section>
-            <nav
-                aria-label="Paginación de movimientos"
-                class="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row"
-            >
-                <p id="historial-pagina-info" class="m-0 text-sm text-paypal-muted">Mostrando 1–3 de 3 movimientos</p>
-                <div class="flex items-center gap-2">
-                    <button
-                        type="button"
-                        id="historial-anterior"
-                        disabled
-                        class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted"
-                    >Anterior</button>
-                    <ol id="historial-paginas" class="m-0 flex list-none items-center gap-1 p-0">
-                        <li>
-                            <button
-                                type="button"
-                                aria-current="page"
-                                class="h-9 min-w-9 rounded-full px-3 text-sm font-semibold text-paypal-text transition-colors hover:bg-paypal-background aria-[current=page]:bg-paypal-primary aria-[current=page]:text-white"
-                            >1</button>
-                        </li>
-                    </ol>
-                    <button
-                        type="button"
-                        id="historial-siguiente"
-                        disabled
-                        class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted"
-                    >Siguiente</button>
-                </div>
-            </nav>
         </main>
         <template id="historial-fila">
             <li class="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-paypal-background sm:px-5">
