@@ -195,6 +195,13 @@
 
                 <p id="historial-estado" class="sr-only" aria-live="polite"></p>
             </section>
+            <nav aria-label="Paginación de movimientos" class="mt-6 flex items-center justify-between gap-4">
+                <p id="historial-pagina-info" class="m-0 text-sm text-paypal-muted"></p>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="historial-anterior" class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-primary transition-colors hover:bg-paypal-background disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted">Anterior</button>
+                    <button type="button" id="historial-siguiente" class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-primary transition-colors hover:bg-paypal-background disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted">Siguiente</button>
+                </div>
+            </nav>
         </main>
         <template id="historial-fila">
             <li class="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-paypal-background sm:px-5">

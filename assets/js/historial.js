@@ -3,6 +3,9 @@ import { SESSION_KEY } from "./config.js";
 import { indexCuentas, indexTransacciones } from "./api.js";
 let cuentasUsuario = [];
 let transacciones = [];
+let porPagina = 5
+let paginaActual = 1
+let listaFiltrada = []
 const iconos = {
     deposito: "./assets/img/depositar.svg",
     retiro: "./assets/img/retirar.svg",
@@ -24,6 +27,10 @@ const filtroTipo = document.getElementById("historial-tipo");
 const filtroCuenta = document.getElementById("historial-cuenta");
 const botonFiltros = document.getElementById("historial-toggle-filtros");
 const panelFiltros = document.getElementById("historial-panel-filtros");
+const anterior = document.getElementById("historial-anterior")
+const siguiente = document.getElementById("historial-siguiente")
+const infoPagina = document.getElementById("historial-pagina-info")
+const vacio = document.getElementById("historial-vacio")
 async function cargarHistorial() {
     const user = JSON.parse(session);
     const cuentas = await indexCuentas("usuarioId", user.id);
@@ -128,7 +135,22 @@ function filtrado() {
             filtroTipoCuenta === "" || cuentaVerificada === filtroTipoCuenta;
         return coincideTexto && coincideTipoCuenta && coincideTipoMovimiento;
     });
-    pintarLista(ResultadosBusqueda);
+    listaFiltrada = ResultadosBusqueda
+    paginaActual = 1
+    mostrarPagina()
+}
+function mostrarPagina(){
+    const inicio = (paginaActual - 1) * porPagina
+    const fin = inicio + porPagina
+    const movimientosPorPagina = listaFiltrada.slice(inicio, fin)
+    pintarLista(movimientosPorPagina)
+    const totalPaginas = Math.ceil(listaFiltrada.length / porPagina)
+    anterior.disabled = paginaActual === 1
+    siguiente.disabled = paginaActual >= totalPaginas
+    infoPagina.textContent = `Mostrando ${inicio + 1}–${Math.min(fin, listaFiltrada.length)} de ${listaFiltrada.length} movimientos`
+    const sinResultados = listaFiltrada.length === 0
+    vacio.hidden = !sinResultados
+    if (sinResultados) infoPagina.textContent = ""
 }
 if (!session) {
     window.location.replace("./index.html");
@@ -137,7 +159,16 @@ if (!session) {
         logoutAlert();
     });
     transacciones = await cargarHistorial();
-    pintarLista(transacciones);
+    listaFiltrada = transacciones
+    mostrarPagina()
+    anterior.addEventListener("click", ()=>{
+        paginaActual--
+        mostrarPagina()
+    })
+    siguiente.addEventListener("click", ()=>{
+        paginaActual++
+        mostrarPagina()
+    })
     buscador.addEventListener("input", filtrado);
     filtroTipo.addEventListener("change", filtrado);
     filtroCuenta.addEventListener("change", filtrado);
