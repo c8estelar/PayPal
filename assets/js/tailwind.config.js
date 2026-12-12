@@ -17,6 +17,7 @@ const config = {
                     light: "var(--paypal-blue-light)",
                     muted: "var(--paypal-gray-muted)",
                     success: "var(--paypal-success)",
+                    error: "var(--paypal-error)",
                 },
             },
             fontFamily: {
