@@ -153,7 +153,7 @@ function mostrarPagina(){
     if (sinResultados) infoPagina.textContent = ""
 }
 if (!session) {
-    window.location.replace("./index.html");
+    window.location.replace("./login.html");
 } else {
     document.getElementById("logout").addEventListener("click", async () => {
         logoutAlert();

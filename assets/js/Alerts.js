@@ -1,4 +1,22 @@
 import { SESSION_KEY } from "./config.js";
+
+// Estilo compartido para las alertas que se arman fuera de este archivo:
+// Swal.fire({ ...estiloPaypal, title: "...", ... })
+export const estiloPaypal = {
+    iconColor: "#0070e0",
+    buttonsStyling: false,
+    customClass: {
+        popup: "!rounded-2xl !p-6 font-body",
+        title: "!text-paypal-dark !text-2xl font-display",
+        htmlContainer: "!text-paypal-text !text-base",
+        actions: "gap-3",
+        confirmButton:
+            "rounded-full bg-paypal-primary px-6 py-2 font-semibold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
+        cancelButton:
+            "rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
+    },
+};
+
 export function showValidationError(message) {
     Swal.fire({
         icon: "warning",
@@ -123,7 +141,7 @@ export function logoutAlert() {
     }).then((result) => {
         if (result.isConfirmed) {
             sessionStorage.removeItem(SESSION_KEY);
-            window.location.replace("./index.html");
+            window.location.replace("./login.html");
         }
     });
 }

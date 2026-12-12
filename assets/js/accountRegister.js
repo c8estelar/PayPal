@@ -3,6 +3,7 @@ const accountCards = document.querySelectorAll("[data-account-card]");
 const accountInput = document.getElementById("accountType");
 const accountNumberInput = document.getElementById("accountNumber");
 import { createUserObject } from "./userRegister.js";
+import { estiloPaypal } from "./Alerts.js";
 
 let selectedAccount = null;
 
@@ -51,14 +52,13 @@ export function initAccountSelection() {
                 : "Cuenta de Ahorros";
 
             const result = await Swal.fire({
+                ...estiloPaypal,
                 title: "¿Confirmas tu elección?",
                 text: `Has seleccionado ${accountName}. ¿Deseas continuar?`,
                 icon: "question",
                 showCancelButton: true,
                 confirmButtonText: "Sí, confirmar",
                 cancelButtonText: "Cancelar",
-                confirmButtonColor: "#1e40af",
-                cancelButtonColor: "#6b7280",
                 reverseButtons: true,
                 focusCancel: true,
             });
@@ -70,11 +70,11 @@ export function initAccountSelection() {
             updateAccountSelectionUI(account);
 
             await Swal.fire({
+                ...estiloPaypal,
                 title: "¡Elección confirmada!",
                 text: `Has seleccionado ${accountName}.`,
                 icon: "success",
                 confirmButtonText: "Continuar",
-                confirmButtonColor: "#1e40af",
             });
         });
     });

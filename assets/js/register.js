@@ -1,6 +1,6 @@
 import { SESSION_KEY } from "./config.js";
 import { formSteps, showSteps } from "./steps.js";
-import { showValidationError } from "./Alerts.js";
+import { showValidationError, estiloPaypal } from "./Alerts.js";
 import { userFields, validateUserStep, createUserObject } from "./userRegister.js";
 import {
     initAccountSelection,
@@ -93,27 +93,24 @@ formSteps((step) => {
 initAccountSelection();
 async function showAccountCreatedModal(usuario, cuenta) {
     const result = await Swal.fire({
+        ...estiloPaypal,
         title: "¡Cuenta creada con éxito!",
         icon: "success",
         width: "min(92vw, 30rem)",
-        padding: "1.5rem",
         allowOutsideClick: false,
         allowEscapeKey: false,
         showCancelButton: false,
         confirmButtonText: "Ir al inicio de mi cuenta",
-        confirmButtonColor: "#1e40af",
         customClass: {
-            popup: "rounded-2xl shadow-xl",
-            title: "text-xl sm:text-2xl font-bold text-gray-800",
-            htmlContainer: "text-left text-sm sm:text-base text-gray-600 m-0 mt-3",
-            confirmButton: "w-full sm:w-auto rounded-full px-6 py-3 font-semibold mt-4",
+            ...estiloPaypal.customClass,
+            htmlContainer: "!mx-0 !mt-3 !text-left !text-paypal-text !text-base",
         },
         html: `
-            <div class="space-y-2 rounded-xl bg-gray-50 p-4 border border-gray-200">
-                <p><strong class="text-gray-800">Titular:</strong> ${usuario.nombre}</p>
-                <p><strong class="text-gray-800">Tipo de cuenta:</strong> ${cuenta.nombreCuenta}</p>
-                <p><strong class="text-gray-800">N.° de cuenta:</strong> ${cuenta.numeroCuenta}</p>
-                <p><strong class="text-gray-800">Saldo inicial:</strong> $${cuenta.saldo.toLocaleString("es-CO")}</p>
+            <div class="space-y-2 rounded-xl border border-paypal-border bg-paypal-background p-4">
+                <p class="m-0"><strong class="text-paypal-dark">Titular:</strong> ${usuario.nombre}</p>
+                <p class="m-0"><strong class="text-paypal-dark">Tipo de cuenta:</strong> ${cuenta.nombreCuenta}</p>
+                <p class="m-0"><strong class="text-paypal-dark">N.° de cuenta:</strong> ${cuenta.numeroCuenta}</p>
+                <p class="m-0"><strong class="text-paypal-dark">Saldo inicial:</strong> $${cuenta.saldo.toLocaleString("es-CO")}</p>
             </div>
         `,
     });

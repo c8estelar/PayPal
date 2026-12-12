@@ -125,5 +125,8 @@ h3 {
 .operaciones.depositar:hover img{
     content: url("../img/iconos-Operaciones/depositarDineritoAnimated.svg");
 }
+.operaciones.ahorro:hover img{
+    content: url("../img/iconos-Operaciones/cerditoAhorroAnimated.svg");
+}
 
 
