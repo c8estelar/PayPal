@@ -1,3 +1,4 @@
+import { SESSION_KEY } from "./config.js";
 import { formSteps, showSteps } from "./steps.js";
 import { showValidationError } from "./Alerts.js";
 import { userFields, validateUserStep, createUserObject } from "./userRegister.js";
@@ -47,29 +48,14 @@ const accountNumberInput = document.getElementById("accountNumber");
 let selectedAccount = null;
 
 // ==========================================
-// GENERAR NÚMERO DE CUENTA
-// ==========================================
-
-function getNextAccountNumber(accountType) {
-
-    const key = `accountNumber_${accountType}`;
-    const lastNumber = Number(localStorage.getItem(key) || "0");
-    const nextNumber = lastNumber + 1;
-
-    localStorage.setItem(key, String(nextNumber));
-
-    return nextNumber;
-
-}
-
-// ==========================================
 // AMPLIAR EL FORMULARIO EN EL ÚLTIMO PASO
 // ==========================================
 
 const sections = document.querySelectorAll("[data-step]");
+const formContainer = document.getElementById("formContainer");
 
 // Ruta de destino de la página de inicio de la cuenta
-const ACCOUNT_HOME_URL = "./account-home.html";
+const ACCOUNT_HOME_URL = "./dashboard.html";
 
 const observer = new MutationObserver(() => {
     const lastSection = sections[sections.length - 1];
@@ -105,30 +91,7 @@ formSteps((step) => {
 });
 
 initAccountSelection();
-
-function persistRegistrationData(usuario, cuenta) {
-    const users = JSON.parse(localStorage.getItem("users") || "[]");
-    const accounts = JSON.parse(localStorage.getItem("accounts") || "[]");
-
-    users.push(usuario);
-    accounts.push(cuenta);
-
-    localStorage.setItem("users", JSON.stringify(users));
-    localStorage.setItem("accounts", JSON.stringify(accounts));
-    localStorage.setItem("activeAccountId", cuenta.id);
-    localStorage.setItem("activeUserId", usuario.id);
-}
-
 async function showAccountCreatedModal(usuario, cuenta) {
-    const params = new URLSearchParams({
-        accountId: cuenta.id,
-        userId: usuario.id,
-        type: cuenta.tipo,
-        accountNumber: String(cuenta.numeroCuenta),
-    });
-
-    const targetUrl = `${ACCOUNT_HOME_URL}?${params.toString()}`;
-
     const result = await Swal.fire({
         title: "¡Cuenta creada con éxito!",
         icon: "success",
@@ -156,7 +119,7 @@ async function showAccountCreatedModal(usuario, cuenta) {
     });
 
     if (result.isConfirmed) {
-        window.location.href = targetUrl;
+        window.location.href = ACCOUNT_HOME_URL;
     }
 }
 
@@ -189,7 +152,10 @@ regisForm.addEventListener("submit", async (event) => {
         showValidationError("No se pudo crear la cuenta.");
         return;
     }
-
-    persistRegistrationData(usuario, cuenta);
-    await showAccountCreatedModal(usuario, cuenta);
+    const sessionData = {
+        id: usuarioCreado.id,
+        name: usuarioCreado.nombre,
+    }
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+    await showAccountCreatedModal(usuarioCreado, cuenta);
 });
