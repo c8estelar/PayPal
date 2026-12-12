@@ -98,62 +98,20 @@
                     </section>
                     <section id="dashboard-movements" class="dashboard-card" aria-labelledby="dashboard-movements-title">
                         <h2 id="dashboard-movements-title" class="dashboard-section-title">Últimos movimientos</h2>
-                        <ol class="movement-list" role="list">
+                        <ol id="dashboard-movement-list" class="movement-list" role="list"></ol>
+                        <p id="dashboard-movement-status" class="dashboard-status" role="status">Consultando tus movimientos…</p>
+                        <template id="dashboard-movement-template">
                             <li class="movement">
                                 <span class="movement-icon" aria-hidden="true">
-                                    <span class="dashboard-icon dashboard-icon--deposit"></span>
+                                    <span class="dashboard-icon" data-movimiento-icono></span>
                                 </span>
                                 <div class="movement-copy">
-                                    <p class="movement-name">Depósito</p>
-                                    <time class="movement-date" datetime="2026-12-08">8 dic 2026</time>
+                                    <p class="movement-name" data-movimiento-nombre></p>
+                                    <time class="movement-date" data-movimiento-fecha></time>
                                 </div>
-                                <p class="movement-amount">+ $150.000 COP</p>
+                                <p class="movement-amount" data-movimiento-monto></p>
                             </li>
-
-                            <li class="movement">
-                                <span class="movement-icon" aria-hidden="true">
-                                    <span class="dashboard-icon dashboard-icon--transfer"></span>
-                                </span>
-                                <div class="movement-copy">
-                                    <p class="movement-name">Transferencia enviada</p>
-                                    <time class="movement-date" datetime="2026-12-07">7 dic 2026</time>
-                                </div>
-                                <p class="movement-amount">− $45.000 COP</p>
-                            </li>
-
-                            <li class="movement">
-                                <span class="movement-icon" aria-hidden="true">
-                                    <span class="dashboard-icon dashboard-icon--withdraw"></span>
-                                </span>
-                                <div class="movement-copy">
-                                    <p class="movement-name">Retiro</p>
-                                    <time class="movement-date" datetime="2026-12-06">6 dic 2026</time>
-                                </div>
-                                <p class="movement-amount">− $70.000 COP</p>
-                            </li>
-
-                            <li class="movement">
-                                <span class="movement-icon" aria-hidden="true">
-                                    <span class="dashboard-icon dashboard-icon--transfer"></span>
-                                </span>
-                                <div class="movement-copy">
-                                    <p class="movement-name">Transferencia recibida</p>
-                                    <time class="movement-date" datetime="2026-12-05">5 dic 2026</time>
-                                </div>
-                                <p class="movement-amount">+ $120.000 COP</p>
-                            </li>
-
-                            <li class="movement">
-                                <span class="movement-icon" aria-hidden="true">
-                                    <span class="dashboard-icon dashboard-icon--withdraw"></span>
-                                </span>
-                                <div class="movement-copy">
-                                    <p class="movement-name">Compra</p>
-                                    <time class="movement-date" datetime="2026-12-04">4 dic 2026</time>
-                                </div>
-                                <p class="movement-amount">− $32.500 COP</p>
-                            </li>
-                        </ol>
+                        </template>
                     </section>
                 </div>
 

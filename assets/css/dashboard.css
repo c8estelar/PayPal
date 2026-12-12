@@ -436,6 +436,10 @@
     font-variant-numeric: tabular-nums;
 }
 
+.movement-amount--entra { color: var(--paypal-success); }
+
+.movement-list:empty { display: none; }
+
 .account-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

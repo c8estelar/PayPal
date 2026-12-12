@@ -125,31 +125,19 @@
                         id="dashboard-transaction-list"
                         class="m-0 list-none divide-y divide-paypal-border rounded-xl border border-paypal-border px-5 py-1"
                     >
-                        <li class="flex flex-wrap items-center gap-x-3 py-3">
-                            <span
-                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background"
-                            >
-                                <img src="./assets/img/transferir.svg" alt="" class="h-5 w-5">
-                            </span>
-                            <div class="min-w-0 flex-1">
-                                <p class="m-0 truncate text-sm font-semibold text-paypal-text">Pago de almuerzo</p>
-                                <p class="m-0 text-xs text-paypal-muted">1 nov 2026 · Transferencia</p>
-                            </div>
-                            <p class="m-0 shrink-0 text-sm font-semibold text-paypal-text max-sm:mt-1 max-sm:basis-full max-sm:pl-[3.25rem]">− COP 120.000,00</p>
-                        </li>
-                        <li class="flex flex-wrap items-center gap-x-3 py-3">
-                            <span
-                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background"
-                            >
-                                <img src="./assets/img/depositar.svg" alt="" class="h-5 w-5">
-                            </span>
-                            <div class="min-w-0 flex-1">
-                                <p class="m-0 truncate text-sm font-semibold text-paypal-text">Depósito</p>
-                                <p class="m-0 text-xs text-paypal-muted">3 nov 2026 · Depósito</p>
-                            </div>
-                            <p class="m-0 shrink-0 text-sm font-semibold text-paypal-success max-sm:mt-1 max-sm:basis-full max-sm:pl-[3.25rem]">+ COP 200.000,00</p>
-                        </li>
                     </ul>
+                    <template id="movimiento-fila">
+                        <li class="flex flex-wrap items-center gap-x-3 py-3">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background">
+                                <img data-icono src="" alt="" class="h-5 w-5">
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <p data-descripcion class="m-0 truncate text-sm font-semibold text-paypal-text"></p>
+                                <p data-detalle class="m-0 text-xs text-paypal-muted"></p>
+                            </div>
+                            <p data-monto class="m-0 shrink-0 text-sm font-semibold max-sm:mt-1 max-sm:basis-full max-sm:pl-[3.25rem]"></p>
+                        </li>
+                    </template>
                 </section>
             </div>
         

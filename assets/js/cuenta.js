@@ -1,112 +1,170 @@
 import { SESSION_KEY } from "./config.js";
-import { indexCuentas } from "./api.js";
-import { formatBalance, accountTypes, iniciarMenuNavbar } from "./dashboard-accounts.js";
+import { indexCuentas, indexMovimientos } from "./api.js";
+import {
+    formatBalance,
+    accountTypes,
+    iniciarMenuNavbar,
+} from "./dashboard-accounts.js";
 import { logoutAlert, showValidationError } from "./Alerts.js";
 import { depositarSaldo, retirarSaldo } from "./operaciones.js";
 import { tipoFaltante, abrirCuenta } from "./abrirCuenta.js";
 const session = sessionStorage.getItem(SESSION_KEY);
-const cuentaTitulo = document.getElementById("cuenta-titulo")
-const cuentaSaldo = document.getElementById("cuenta-saldo")
-const cuentaBreadcrumb = document.getElementById("cuenta-breadcrumb")
-const cuentaAlternaLink = document.getElementById("cuenta-alterna-link")
-const cuentaAlternaNombre = document.getElementById("cuenta-alterna-nombre")
-const cuentaAlternaMenu = document.getElementById("cuenta-alterna-menu")
-const cuentaFlecha = document.getElementById("cuenta-flecha")
-const depositar = document.getElementById("depositar")
-const retirar = document.getElementById("retirar")
-const navbarCuentas = document.querySelectorAll("[data-nav-cuenta]")
-const abrirCuentaTarjeta = document.getElementById("abrir-cuenta")
-const abrirCuentaBoton = document.getElementById("abrir-cuenta-boton")
-const abrirCuentaTitulo = document.getElementById("abrir-cuenta-titulo")
-const cuentaIcono = document.getElementById("cuenta-icono")
-const cuentaAlternaIcono = document.getElementById("cuenta-alterna-icono")
+const cuentaTitulo = document.getElementById("cuenta-titulo");
+const cuentaSaldo = document.getElementById("cuenta-saldo");
+const cuentaBreadcrumb = document.getElementById("cuenta-breadcrumb");
+const cuentaAlternaLink = document.getElementById("cuenta-alterna-link");
+const cuentaAlternaNombre = document.getElementById("cuenta-alterna-nombre");
+const cuentaAlternaMenu = document.getElementById("cuenta-alterna-menu");
+const cuentaFlecha = document.getElementById("cuenta-flecha");
+const depositar = document.getElementById("depositar");
+const retirar = document.getElementById("retirar");
+const navbarCuentas = document.querySelectorAll("[data-nav-cuenta]");
+const abrirCuentaTarjeta = document.getElementById("abrir-cuenta");
+const abrirCuentaBoton = document.getElementById("abrir-cuenta-boton");
+const abrirCuentaTitulo = document.getElementById("abrir-cuenta-titulo");
+const cuentaIcono = document.getElementById("cuenta-icono");
+const cuentaAlternaIcono = document.getElementById("cuenta-alterna-icono");
+const tablaUltimosMovimientos = document.getElementById(
+    "dashboard-transaction-list",
+);
+const filaUltimosMovimientos = document.getElementById("movimiento-fila");
+const iconos = {
+    deposito: "./assets/img/depositar.svg",
+    retiro: "./assets/img/retirar.svg",
+    transferencia: "./assets/img/transferir.svg",
+};
+const etiquetas = {
+    deposito: "Depósito",
+    retiro: "Retiro",
+    transferencia: "Transferencia",
+};
+const descripcionPorDefecto = {
+    deposito: "Depósito en efectivo",
+    retiro: "Retiro en efectivo",
+    transferencia: "Transferencia entre cuentas",
+};
 const iconosCuenta = {
     ahorros: "./assets/img/cerdito.svg",
     corriente: "./assets/img/billetera.svg",
-}
-let cuentaActual
-let tipoPendiente
+};
+let cuentaActual;
+let tipoPendiente;
 async function mostrarCuenta() {
-    const cuentaMostrar = new URLSearchParams(location.search)
-    const tipoCuenta = cuentaMostrar.get("tipo")
-    const cuentasDisponibles = ["ahorros", "corriente"]
-    if(!cuentasDisponibles.includes(tipoCuenta)){
-        window.location.replace("./dashboard.html")
-        return
+    const cuentaMostrar = new URLSearchParams(location.search);
+    const tipoCuenta = cuentaMostrar.get("tipo");
+    const cuentasDisponibles = ["ahorros", "corriente"];
+    if (!cuentasDisponibles.includes(tipoCuenta)) {
+        window.location.replace("./dashboard.html");
+        return;
     }
-    const user = JSON.parse(session)
-    const cuentas = await indexCuentas("usuarioId" , user.id)
-    document.getElementById("dashboard-user-name").textContent = user.name
-    if(cuentas === null){
-        showValidationError("Imposible encontrar cuenta")
-        window.location.replace("./dashboard.html")
-        return
+    const user = JSON.parse(session);
+    const cuentas = await indexCuentas("usuarioId", user.id);
+    document.getElementById("dashboard-user-name").textContent = user.name;
+    if (cuentas === null) {
+        showValidationError("Imposible encontrar cuenta");
+        window.location.replace("./dashboard.html");
+        return;
     }
-    cuentaActual = cuentas.find((cuenta) => cuenta.tipo === tipoCuenta)
-    if(!cuentaActual){
-        window.location.replace("./dashboard.html")
-        return
+    cuentaActual = cuentas.find((cuenta) => cuenta.tipo === tipoCuenta);
+    if (!cuentaActual) {
+        window.location.replace("./dashboard.html");
+        return;
     }
-    navbarCuentas.forEach(cuentaNav => {
-        const cuentaNavbar= cuentaNav.dataset.navCuenta
-        const verificarCuenta = cuentas.some((cuenta)=> cuenta.tipo === cuentaNavbar)
-        if(!verificarCuenta){
-            cuentaNav.removeAttribute("href")
-            cuentaNav.setAttribute("aria-disabled", "true")
+    navbarCuentas.forEach((cuentaNav) => {
+        const cuentaNavbar = cuentaNav.dataset.navCuenta;
+        const verificarCuenta = cuentas.some(
+            (cuenta) => cuenta.tipo === cuentaNavbar,
+        );
+        if (!verificarCuenta) {
+            cuentaNav.removeAttribute("href");
+            cuentaNav.setAttribute("aria-disabled", "true");
         }
-        
     });
-    cuentaTitulo.textContent = accountTypes.get(cuentaActual.tipo)
-    cuentaBreadcrumb.textContent = accountTypes.get(cuentaActual.tipo)
-    cuentaIcono.src = iconosCuenta[cuentaActual.tipo]
-    cuentaSaldo.textContent = formatBalance(cuentaActual.saldo, cuentaActual.moneda)
-    tipoPendiente = tipoFaltante(cuentas)
-    abrirCuentaTarjeta.hidden = !tipoPendiente
-    if(tipoPendiente) abrirCuentaTitulo.textContent = `Abre hoy mismo tu ${accountTypes.get(tipoPendiente).toLowerCase()}`
-    const cuentaAlterna = cuentas.find((cuenta)=> cuenta.tipo !== tipoCuenta)
-    if(!cuentaAlterna){
-        cuentaAlternaMenu.hidden = true
-        cuentaFlecha.hidden = true
-        return
+    cuentaTitulo.textContent = accountTypes.get(cuentaActual.tipo);
+    cuentaBreadcrumb.textContent = accountTypes.get(cuentaActual.tipo);
+    cuentaIcono.src = iconosCuenta[cuentaActual.tipo];
+    cuentaSaldo.textContent = formatBalance(
+        cuentaActual.saldo,
+        cuentaActual.moneda,
+    );
+    tipoPendiente = tipoFaltante(cuentas);
+    abrirCuentaTarjeta.hidden = !tipoPendiente;
+    if (tipoPendiente)
+        abrirCuentaTitulo.textContent = `Abre hoy mismo tu ${accountTypes.get(tipoPendiente).toLowerCase()}`;
+    mostrarMovimientos()
+    const cuentaAlterna = cuentas.find((cuenta) => cuenta.tipo !== tipoCuenta);
+    if (!cuentaAlterna) {
+        cuentaAlternaMenu.hidden = true;
+        cuentaFlecha.hidden = true;
+        return;
     }
-    cuentaAlternaLink.href = `./cuenta.html?tipo=${cuentaAlterna.tipo}`
-    cuentaAlternaNombre.textContent = accountTypes.get(cuentaAlterna.tipo)
-    cuentaAlternaIcono.src = iconosCuenta[cuentaAlterna.tipo]
+    cuentaAlternaLink.href = `./cuenta.html?tipo=${cuentaAlterna.tipo}`;
+    cuentaAlternaNombre.textContent = accountTypes.get(cuentaAlterna.tipo);
+    cuentaAlternaIcono.src = iconosCuenta[cuentaAlterna.tipo];
 }
-function cuentaSaldoActualizado(resultadoMovimiento){
-    cuentaActual = resultadoMovimiento
-    cuentaSaldo.textContent = formatBalance(cuentaActual.saldo, cuentaActual.moneda)
+function cuentaSaldoActualizado(resultadoMovimiento) {
+    cuentaActual = resultadoMovimiento;
+    cuentaSaldo.textContent = formatBalance(
+        cuentaActual.saldo,
+        cuentaActual.moneda,
+    );
+}
+async function mostrarMovimientos() {
+    const mostrarUltimosMovimientos = await indexMovimientos([cuentaActual]);
+    const ultimosMovimientos = mostrarUltimosMovimientos.slice(0, 3);
+    tablaUltimosMovimientos.innerHTML = "";
+    ultimosMovimientos.forEach((movimiento) => {
+        const copia = filaUltimosMovimientos.content.cloneNode(true);
+        copia.querySelector("[data-icono]").src = iconos[movimiento.tipo];
+        copia.querySelector("[data-descripcion]").textContent =
+            movimiento.descripcion?.trim() ||
+            descripcionPorDefecto[movimiento.tipo];
+        copia.querySelector("[data-detalle]").textContent =
+            `${new Date(movimiento.fecha).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" })} · ${etiquetas[movimiento.tipo]}`;
+        const monto = copia.querySelector("[data-monto]");
+        const entra =
+            movimiento.tipo === "deposito" ||
+            movimiento.cuentaDestinoId === cuentaActual.id;
+        const signo = entra ? "+" : "−";
+        const colorMovimiento = entra
+            ? "text-paypal-success"
+            : "text-paypal-text";
+        monto.textContent = `${signo} ${formatBalance(movimiento.monto, movimiento.moneda)}`;
+        monto.classList.add(colorMovimiento);
+        tablaUltimosMovimientos.appendChild(copia);
+    });
 }
 
 if (!session) {
     window.location.replace("./login.html");
-}else{
-        iniciarMenuNavbar();
-        mostrarCuenta();
-        depositar.addEventListener("click", async (event)=>{
-        if(!cuentaActual) return
-        const resultadoDeposito = await depositarSaldo(cuentaActual)
-        if(!resultadoDeposito) return
-        cuentaSaldoActualizado(resultadoDeposito)
-    })
-    retirar.addEventListener("click", async (event)=>{
-        if(!cuentaActual) return
-        const resultadoRetiro = await retirarSaldo(cuentaActual)
-        if(!resultadoRetiro) return
-        cuentaSaldoActualizado(resultadoRetiro)
-        
-    })
-    abrirCuentaBoton.addEventListener("click", async ()=>{
-        if (!tipoPendiente) return
-        const cuentaNueva = await abrirCuenta(JSON.parse(session).id, tipoPendiente)
-        if(!cuentaNueva) return
-        window.location.reload()
-    })
-    }
-    
+} else {
+    iniciarMenuNavbar();
+    mostrarCuenta();
+    depositar.addEventListener("click", async (event) => {
+        if (!cuentaActual) return;
+        const resultadoDeposito = await depositarSaldo(cuentaActual);
+        if (!resultadoDeposito) return;
+        cuentaSaldoActualizado(resultadoDeposito);
+        mostrarMovimientos()
+    });
+    retirar.addEventListener("click", async (event) => {
+        if (!cuentaActual) return;
+        const resultadoRetiro = await retirarSaldo(cuentaActual);
+        if (!resultadoRetiro) return;
+        cuentaSaldoActualizado(resultadoRetiro);
+        mostrarMovimientos()
+    });
+    abrirCuentaBoton.addEventListener("click", async () => {
+        if (!tipoPendiente) return;
+        const cuentaNueva = await abrirCuenta(
+            JSON.parse(session).id,
+            tipoPendiente,
+        );
+        if (!cuentaNueva) return;
+        window.location.reload();
+    });
+}
+
 document.getElementById("logout").addEventListener("click", async () => {
-    logoutAlert()
+    logoutAlert();
 });
-
-
-
