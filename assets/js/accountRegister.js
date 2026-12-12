@@ -96,7 +96,6 @@ export function createAccountObject(userId) {
 
     accountNumberInput.value = String(accountNumber);
     const userIdAccount = createUserObject(id)
-    console.log(userIdAccount)
 
     return {
         id: generateUniqueId(),

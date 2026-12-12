@@ -185,9 +185,5 @@ regisForm.addEventListener("submit", async (event) => {
     await crearCuenta(cuenta);
 
     persistRegistrationData(usuario, cuenta);
-
-    console.log("Usuario creado:", usuario);
-    console.log("Cuenta creada:", cuenta);
-
     await showAccountCreatedModal(usuario, cuenta);
 });

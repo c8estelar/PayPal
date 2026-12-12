@@ -27,6 +27,19 @@ export async function confirmAlert(monto, tipoMoneda, tipoCuenta) {
     });
     return result.isConfirmed;
 }
+export async function confirmAlertRetiro(monto, tipoMoneda, tipoCuenta) {
+    const result = await Swal.fire({
+        title: "Confirmacion",
+        text: `Vas a retirar ${monto} ${tipoMoneda} en tu cuenta ${tipoCuenta}. ¿Deseas continuar?`,
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Si, retirar",
+        cancelButtonText: "Cancelar",
+    });
+    return result.isConfirmed;
+}
 export function successMovement() {
     Swal.fire("Operación exitosa!",
         "Todo salio bien",

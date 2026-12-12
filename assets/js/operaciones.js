@@ -1,4 +1,4 @@
-import { showValidationError, confirmAlert, successMovement } from "./Alerts.js";
+import { showValidationError, confirmAlert,confirmAlertRetiro,  successMovement } from "./Alerts.js";
 import { actualizarSaldo, crearTransaccion } from "./api.js";
 
 export async function pedirDatosDeposito() {
@@ -51,6 +51,78 @@ export async function pedirDatosDeposito() {
     if (formValues) {
         return formValues;
     }
+}
+export async function pedirDatosRetiro() {
+    const { value: formValues } = await Swal.fire({
+        title: "Retirar desde tu cuenta",
+        imageUrl: "./assets/img/retirar.svg",
+        imageWidth: 64,
+        imageHeight: 64,
+        imageAlt: "",
+        html: `
+            <div class="mt-2 flex flex-col gap-5 text-left">
+                <div class="flex flex-col gap-2">
+                    <label for="monto" class="text-sm font-semibold text-paypal-text">Monto</label>
+                    <input type="number" name="monto" id="monto" min="0" step="0.01" inputmode="decimal" placeholder="0,00"
+                        class="w-full rounded-xl border border-paypal-border bg-paypal-surface px-4 py-3 text-2xl text-paypal-text outline-none transition-colors placeholder:text-paypal-muted focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
+                </div>
+            </div>`,
+        showCancelButton: true,
+        confirmButtonText: "Continuar",
+        cancelButtonText: "Cancelar",
+        reverseButtons: true,
+        buttonsStyling: false,
+        customClass: {
+            popup: "!rounded-2xl !p-6 font-body",
+            image: "!mb-0 !mt-2 rounded-full bg-paypal-background p-3",
+            title: "!text-paypal-dark !text-2xl font-display",
+            htmlContainer: "!mx-0 !text-paypal-text !text-base",
+            actions: "gap-3",
+            confirmButton:
+                "rounded-full bg-paypal-primary px-6 py-2 font-semibold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
+            cancelButton:
+                "rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
+        },
+        focusConfirm: false,
+        didOpen: () => document.getElementById("monto").focus(),
+        preConfirm: () => {
+            return {
+                monto: document.getElementById("monto").value,
+            };
+        },
+    });
+    if (formValues) {
+        return formValues;
+    }
+}
+function armarRetiro(cuentaId, monto, moneda,  fecha){
+    return {
+        cuentaId : cuentaId,
+        tipo : "retiro",
+        monto: monto,
+        moneda : moneda,
+        fecha : fecha,
+        estado : "completada",
+    }   
+}
+export async function retirarSaldo(cuentaActual) {
+    const datos = await pedirDatosRetiro();
+    if (!datos) return
+    if(datos.monto === "") return showValidationError("Ingresa un monto")
+    datos.monto = Number(datos.monto);
+    if(!Number.isFinite(datos.monto)) return showValidationError("El monto debe ser un numero")
+    if (datos.monto <= 0) return showValidationError("El monto debe ser mayor a cero");
+    const confirmacion = await confirmAlertRetiro(datos.monto, cuentaActual.moneda, cuentaActual.tipo)
+    if (!confirmacion) return
+    const nuevoSaldo = cuentaActual.saldo - datos.monto
+    const cuentaActualizada = await actualizarSaldo(cuentaActual.id, nuevoSaldo)
+    if (cuentaActualizada === null) return showValidationError("no se pudo realizar la actualizacion");
+    const fechaDeposito = new Date().toISOString()
+    const transaccion = armarDeposito(cuentaActual.id,datos.monto, cuentaActual.moneda ,fechaDeposito)
+    const Enviartransaccion = await crearTransaccion(transaccion)
+    if (Enviartransaccion === null) return showValidationError("no se pudo realizar la transaccion")
+    successMovement()
+    return cuentaActualizada
 }
 function armarDeposito(cuentaId, monto, moneda,  fecha, descripcion){
     return {

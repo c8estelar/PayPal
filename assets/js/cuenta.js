@@ -2,7 +2,7 @@ import { SESSION_KEY } from "./config.js";
 import { indexCuentas } from "./api.js";
 import { formatBalance, accountTypes } from "./dashboard-accounts.js";
 import { logoutAlert, showValidationError } from "./Alerts.js";
-import { depositarSaldo } from "./operaciones.js";
+import { depositarSaldo, retirarSaldo } from "./operaciones.js";
 const session = sessionStorage.getItem(SESSION_KEY);
 const cuentaTitulo = document.getElementById("cuenta-titulo")
 const cuentaSaldo = document.getElementById("cuenta-saldo")
@@ -12,6 +12,7 @@ const cuentaAlternaNombre = document.getElementById("cuenta-alterna-nombre")
 const cuentaAlternaMenu = document.getElementById("cuenta-alterna-menu")
 const cuentaFlecha = document.getElementById("cuenta-flecha")
 const depositar = document.getElementById("depositar")
+const retirar = document.getElementById("retirar")
 let cuentaActual
 async function mostrarCuenta() {
     const cuentaMostrar = new URLSearchParams(location.search)
@@ -46,6 +47,10 @@ async function mostrarCuenta() {
     cuentaAlternaLink.href = `./cuenta.html?tipo=${cuentaAlterna.tipo}`
     cuentaAlternaNombre.textContent = accountTypes.get(cuentaAlterna.tipo)
 }
+function cuentaSaldoActualizado(){
+    cuentaActual = resultadoDeposito
+    cuentaSaldo.textContent = formatBalance(cuentaActual.saldo, cuentaActual.moneda)
+}
 
 if (!session) {
     window.location.replace("./index.html");
@@ -55,8 +60,14 @@ if (!session) {
         if(!cuentaActual) return
         const resultadoDeposito = await depositarSaldo(cuentaActual)
         if(!resultadoDeposito) return
-        cuentaActual = resultadoDeposito
-        cuentaSaldo.textContent = formatBalance(cuentaActual.saldo, cuentaActual.moneda)
+        cuentaSaldoActualizado()
+    })
+    retirar.addEventListener("click", async (event)=>{
+        if(!cuentaActual) return
+        const resultadoRetiro = await retirarSaldo(cuentaActual)
+        if(!resultadoRetiro) return
+        cuentaSaldoActualizado()
+        
     })
 }
 document.getElementById("logout").addEventListener("click", async () => {
