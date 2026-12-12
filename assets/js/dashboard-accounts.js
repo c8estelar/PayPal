@@ -3,10 +3,10 @@ export const accountTypes = new Map([
     ["corriente", "Cuenta corriente"]
 ]);
 
-function maskAccountNumber(accountNumber) {
-    const digits = typeof accountNumber === "string" ? accountNumber.replace(/[\s-]/g, "") : "";
-    if (!/^\d{5,}$/.test(digits)) return "Número no disponible";
-    return "•••• " + digits.slice(-4);
+function formatAccountNumber(accountNumber) {
+    const digits = String(accountNumber ?? "").replace(/[\s-]/g, "");
+    if (!/^\d+$/.test(digits)) return "Número no disponible";
+    return `N.º ${digits}`;
 }
 
 export function formatBalance(balance, currency) {
@@ -85,7 +85,7 @@ export function renderAccounts(accounts, userId) {
     renderNavCuentas(ownAccounts);
     const cards = ownAccounts?.map(({ tipo, numeroCuenta, saldo, moneda }) => ({
         type: accountTypes.get(tipo) ?? "Tipo de cuenta no disponible",
-        number: maskAccountNumber(numeroCuenta),
+        number: formatAccountNumber(numeroCuenta),
         balance: formatBalance(saldo, moneda),
     }));
     const nextState = JSON.stringify(cards ?? null);

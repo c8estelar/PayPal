@@ -148,9 +148,10 @@ export async function retirarSaldo(cuentaActual) {
     successMovement()
     return cuentaActualizada
 }
-function armarDeposito(cuentaId, monto, moneda,  fecha, descripcion){
+function armarDeposito(cuentaId,monto, moneda,  fecha, descripcion){
     return {
         cuentaId : cuentaId,
+        cuentaDestinoId : cuentaId,
         tipo : "deposito",
         monto : monto,
         moneda : moneda,

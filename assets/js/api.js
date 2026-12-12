@@ -140,3 +140,16 @@ export async function indexCuentas(campo, valor) {
         return null;
     }
 }
+export async function indexTransacciones(campo, valor) {
+    try {
+        const res = await fetch(
+            `${API_URL}${endpoints.transacciones}?${campo}=${encodeURIComponent(valor)}`,
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error("Error al indexar: ", error);
+        return null;
+    }
+}

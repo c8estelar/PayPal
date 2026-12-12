@@ -3,6 +3,7 @@ import { indexCuentas } from "./api.js";
 import { formatBalance, accountTypes } from "./dashboard-accounts.js";
 import { logoutAlert, showValidationError } from "./Alerts.js";
 import { depositarSaldo, retirarSaldo } from "./operaciones.js";
+import { tipoFaltante, abrirCuenta } from "./abrirCuenta.js";
 const session = sessionStorage.getItem(SESSION_KEY);
 const cuentaTitulo = document.getElementById("cuenta-titulo")
 const cuentaSaldo = document.getElementById("cuenta-saldo")
@@ -14,7 +15,11 @@ const cuentaFlecha = document.getElementById("cuenta-flecha")
 const depositar = document.getElementById("depositar")
 const retirar = document.getElementById("retirar")
 const navbarCuentas = document.querySelectorAll("[data-nav-cuenta]")
+const abrirCuentaTarjeta = document.getElementById("abrir-cuenta")
+const abrirCuentaBoton = document.getElementById("abrir-cuenta-boton")
+const abrirCuentaTitulo = document.getElementById("abrir-cuenta-titulo")
 let cuentaActual
+let tipoPendiente
 async function mostrarCuenta() {
     const cuentaMostrar = new URLSearchParams(location.search)
     const tipoCuenta = cuentaMostrar.get("tipo")
@@ -48,6 +53,9 @@ async function mostrarCuenta() {
     cuentaTitulo.textContent = accountTypes.get(cuentaActual.tipo)
     cuentaBreadcrumb.textContent = accountTypes.get(cuentaActual.tipo)
     cuentaSaldo.textContent = formatBalance(cuentaActual.saldo, cuentaActual.moneda)
+    tipoPendiente = tipoFaltante(cuentas)
+    abrirCuentaTarjeta.hidden = !tipoPendiente
+    if(tipoPendiente) abrirCuentaTitulo.textContent = `Abre hoy mismo tu ${accountTypes.get(tipoPendiente).toLowerCase()}`
     const cuentaAlterna = cuentas.find((cuenta)=> cuenta.tipo !== tipoCuenta)
     if(!cuentaAlterna){
         cuentaAlternaMenu.hidden = true
@@ -63,7 +71,7 @@ function cuentaSaldoActualizado(resultadoMovimiento){
 }
 
 if (!session) {
-    window.location.replace("./index.html");
+    window.location.replace("./login.html");
 }else{
         mostrarCuenta();
         depositar.addEventListener("click", async (event)=>{
@@ -78,6 +86,12 @@ if (!session) {
         if(!resultadoRetiro) return
         cuentaSaldoActualizado(resultadoRetiro)
         
+    })
+    abrirCuentaBoton.addEventListener("click", async ()=>{
+        if (!tipoPendiente) return
+        const cuentaNueva = await abrirCuenta(JSON.parse(session).id, tipoPendiente)
+        if(!cuentaNueva) return
+        window.location.reload()
     })
     }
     
