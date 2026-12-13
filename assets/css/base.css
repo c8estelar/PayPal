@@ -104,6 +104,33 @@ h3 {
 .btn-paypal-primary:hover {
     border: 1px solid var(--paypal-blue-primary);
 }
+
+/* Botón bloquear cuenta */
+.btn-bloquear-cuenta {
+    font-family: var(--paypal-font-body);
+    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    background-color: transparent;
+    color: var(--paypal-error);
+    border: 1px solid transparent;
+    border-radius: 24px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-bloquear-cuenta:hover {
+    background-color: var(--paypal-error);
+    color: var(--paypal-white);
+    border-color: var(--paypal-error);
+}
+
+.btn-bloquear-cuenta:focus-visible {
+    outline: 2px solid var(--paypal-error);
+    outline-offset: 2px;
+}
+
 .operaciones{
     background-color: var(--paypal-blue-dark)!important;
 }
