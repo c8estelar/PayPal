@@ -1,4 +1,4 @@
-export const API_URL = "http://localhost:3000"
+export const API_URL = "paypal-production-2707112f.up.railway.app"
 export const endpoints ={
     usuarios: "/usuarios",
     cuentas: "/cuentas",
