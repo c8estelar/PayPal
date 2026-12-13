@@ -168,3 +168,44 @@ if (!session) {
 document.getElementById("logout").addEventListener("click", async () => {
     logoutAlert();
 });
+
+// CONFIRMACIÓN DE BLOQUEO DE CUENTA 
+const FRASE_CONFIRMACION = "deseo bloquear mi cuenta";
+
+const btnAbrirModal = document.getElementById("bloquear-cuenta");
+const modal = document.getElementById("modal-bloquear-cuenta");
+const form = document.getElementById("form-bloquear-cuenta");
+const inputConfirmacion = document.getElementById("input-confirmar-bloqueo");
+const btnCancelar = document.getElementById("cancelar-bloqueo-cuenta");
+const btnConfirmar = document.getElementById("confirmar-bloqueo-cuenta");
+
+function resetearModal() {
+    inputConfirmacion.value = "";
+    btnConfirmar.disabled = true;
+}
+
+btnAbrirModal?.addEventListener("click", () => {
+    resetearModal();
+    modal?.showModal();
+    inputConfirmacion?.focus();
+});
+
+inputConfirmacion?.addEventListener("input", () => {
+    btnConfirmar.disabled = inputConfirmacion.value !== FRASE_CONFIRMACION;
+});
+
+btnCancelar?.addEventListener("click", () => {
+    modal?.close();
+});
+
+modal?.addEventListener("close", resetearModal);
+
+form?.addEventListener("submit", (event) => {
+    if (inputConfirmacion.value !== FRASE_CONFIRMACION) {
+        event.preventDefault();
+        return;
+    }
+
+    // Confirmación validada: aquí irá la lógica de bloqueo más adelante
+    console.log("Confirmación de bloqueo aceptada.");
+});
