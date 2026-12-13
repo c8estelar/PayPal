@@ -188,15 +188,18 @@ const btnConfirmar = document.getElementById("confirmar-bloqueo-cuenta");
 
 function obtenerClaveBloqueo() {
     const userId = JSON.parse(sessionStorage.getItem(SESSION_KEY))?.id ?? "invitado";
+    const cuentaId = cuentaActual?.id ?? "sin-id";
     const tipo = cuentaActual?.tipo ?? new URLSearchParams(location.search).get("tipo") ?? "general";
-    return `paypal_cuenta_bloqueada_${userId}_${tipo}`;
+    return `paypal_cuenta_bloqueada_${userId}_${cuentaId}_${tipo}`;
 }
 
 function estaCuentaBloqueada() {
+    if (!cuentaActual) return false;
     return localStorage.getItem(obtenerClaveBloqueo()) === "true";
 }
 
 function guardarEstadoBloqueo(bloqueada) {
+    if (!cuentaActual) return;
     localStorage.setItem(obtenerClaveBloqueo(), String(bloqueada));
 }
 
