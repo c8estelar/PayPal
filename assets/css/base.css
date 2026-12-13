@@ -206,3 +206,29 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
     .tarjeta-brillo::before { transition: none; }
 }
+
+/* Botones de operación deshabilitados por cuenta bloqueada */
+button.operaciones:disabled,
+button.operaciones.operacion-bloqueada {
+    background-color: var(--paypal-gray-border) !important;
+    color: var(--paypal-gray-muted) !important;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+button.operaciones:disabled img,
+button.operaciones.operacion-bloqueada img {
+    filter: grayscale(1) opacity(0.65);
+}
+
+/* Estado cuando la cuenta ya está bloqueada y el botón sirve para desbloquear */
+.btn-bloquear-cuenta--desbloquear {
+    color: var(--paypal-blue-dark);
+    border-color: var(--paypal-gray-border);
+}
+
+.btn-bloquear-cuenta--desbloquear:hover {
+    background-color: var(--paypal-blue-dark);
+    color: var(--paypal-white);
+    border-color: var(--paypal-blue-dark);
+}

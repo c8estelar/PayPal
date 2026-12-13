@@ -172,19 +172,63 @@ document.getElementById("logout").addEventListener("click", async () => {
 // CONFIRMACIÓN DE BLOQUEO DE CUENTA 
 const FRASE_CONFIRMACION = "deseo bloquear mi cuenta";
 
-const btnAbrirModal = document.getElementById("bloquear-cuenta");
+const btnAccionBloqueo = document.getElementById("bloquear-cuenta");
+const textoAccionBloqueo = document.getElementById("texto-bloquear-cuenta");
+const iconoCandado = document.getElementById("icono-candado-cuenta");
+const botonesOperaciones = document.querySelectorAll("button.operaciones");
+
 const modal = document.getElementById("modal-bloquear-cuenta");
 const form = document.getElementById("form-bloquear-cuenta");
 const inputConfirmacion = document.getElementById("input-confirmar-bloqueo");
 const btnCancelar = document.getElementById("cancelar-bloqueo-cuenta");
 const btnConfirmar = document.getElementById("confirmar-bloqueo-cuenta");
 
+function obtenerClaveBloqueo() {
+    const userId = JSON.parse(sessionStorage.getItem(SESSION_KEY))?.id ?? "invitado";
+    const tipo = cuentaActual?.tipo ?? new URLSearchParams(location.search).get("tipo") ?? "general";
+    return `paypal_cuenta_bloqueada_${userId}_${tipo}`;
+}
+
+function estaCuentaBloqueada() {
+    return localStorage.getItem(obtenerClaveBloqueo()) === "true";
+}
+
+function guardarEstadoBloqueo(bloqueada) {
+    localStorage.setItem(obtenerClaveBloqueo(), String(bloqueada));
+}
+
+function aplicarEstadoCuenta() {
+    const bloqueada = estaCuentaBloqueada();
+
+    botonesOperaciones.forEach((boton) => {
+        boton.disabled = bloqueada;
+        boton.classList.toggle("operacion-bloqueada", bloqueada);
+    });
+
+    if (textoAccionBloqueo) {
+        textoAccionBloqueo.textContent = bloqueada ? "Desbloquear cuenta" : "Bloquear cuenta";
+    }
+    if (iconoCandado) {
+        iconoCandado.alt = bloqueada ? "Cuenta bloqueada" : "Cuenta desbloqueada";
+    }
+    btnAccionBloqueo?.classList.toggle("btn-bloquear-cuenta--desbloquear", bloqueada);
+}
+
 function resetearModal() {
     inputConfirmacion.value = "";
     btnConfirmar.disabled = true;
 }
 
-btnAbrirModal?.addEventListener("click", () => {
+// Al cargar la cuenta en mostrarCuenta(), llama a aplicarEstadoCuenta() justo después de asignar cuentaActual
+btnAccionBloqueo?.addEventListener("click", () => {
+    if (!cuentaActual) return;
+
+    if (estaCuentaBloqueada()) {
+        guardarEstadoBloqueo(false);
+        aplicarEstadoCuenta();
+        return;
+    }
+
     resetearModal();
     modal?.showModal();
     inputConfirmacion?.focus();
@@ -206,6 +250,6 @@ form?.addEventListener("submit", (event) => {
         return;
     }
 
-    // Confirmación validada: aquí irá la lógica de bloqueo más adelante
-    console.log("Confirmación de bloqueo aceptada.");
+    guardarEstadoBloqueo(true);
+    aplicarEstadoCuenta();
 });

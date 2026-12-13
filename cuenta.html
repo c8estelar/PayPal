@@ -226,9 +226,12 @@
                 </details>
             </div>
             <!--BOTÓN PARA BLOQUEAR CUENTA-->
+            <!--BOTÓN PARA BLOQUEAR / DESBLOQUEAR CUENTA-->
             <div class="mt-8 flex justify-end">
                 <button type="button" id="bloquear-cuenta" class="btn-bloquear-cuenta">
-                    Bloquear cuenta
+                    <img id="icono-candado-cuenta" src="./assets/img/iconos-Operaciones/candado-bloquear.svg" alt=""
+                        class="inline-block h-4 w-4 mr-1.5 align-[-2px]">
+                    <span id="texto-bloquear-cuenta">Bloquear cuenta</span>
                 </button>
             </div>
         </aside>
@@ -266,11 +269,8 @@
         </div>
     </footer>
     <!-- ================= MODAL CONFIRMACIÓN BLOQUEO ================= -->
-    <dialog
-        id="modal-bloquear-cuenta"
-        aria-labelledby="modal-bloquear-titulo"
-        class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-6 text-paypal-text shadow-xl backdrop:bg-black/50"
-    >
+    <dialog id="modal-bloquear-cuenta" aria-labelledby="modal-bloquear-titulo"
+        class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-6 text-paypal-text shadow-xl backdrop:bg-black/50">
         <h2 id="modal-bloquear-titulo" class="m-0 text-xl font-bold text-[var(--paypal-blue-dark)]">
             Confirmar bloqueo de cuenta
         </h2>
@@ -283,28 +283,16 @@
             <label for="input-confirmar-bloqueo" class="sr-only">
                 Escribe «deseo bloquear mi cuenta» para confirmar
             </label>
-            <input
-                type="text"
-                id="input-confirmar-bloqueo"
-                autocomplete="off"
-                placeholder="deseo bloquear mi cuenta"
-                class="w-full rounded-lg border border-[var(--paypal-gray-border)] bg-paypal-surface px-3.5 py-2.5 text-sm text-paypal-text placeholder:text-[var(--paypal-gray-muted)] focus:border-[var(--paypal-blue-primary)] focus:outline-none"
-            >
+            <input type="text" id="input-confirmar-bloqueo" autocomplete="off" placeholder="deseo bloquear mi cuenta"
+                class="w-full rounded-lg border border-[var(--paypal-gray-border)] bg-paypal-surface px-3.5 py-2.5 text-sm text-paypal-text placeholder:text-[var(--paypal-gray-muted)] focus:border-[var(--paypal-blue-primary)] focus:outline-none">
 
             <div class="mt-6 flex justify-end gap-3">
-                <button
-                    type="button"
-                    id="cancelar-bloqueo-cuenta"
-                    class="rounded-full border border-[var(--paypal-gray-border)] bg-transparent px-4 py-2 text-sm font-bold text-[var(--paypal-text-dark)] transition-colors hover:bg-[var(--paypal-surface-hover)]"
-                >
+                <button type="button" id="cancelar-bloqueo-cuenta"
+                    class="rounded-full border border-[var(--paypal-gray-border)] bg-transparent px-4 py-2 text-sm font-bold text-[var(--paypal-text-dark)] transition-colors hover:bg-[var(--paypal-surface-hover)]">
                     Cancelar
                 </button>
-                <button
-                    type="submit"
-                    id="confirmar-bloqueo-cuenta"
-                    disabled
-                    class="btn-bloquear-cuenta disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-transparent disabled:hover:bg-transparent disabled:hover:text-[var(--paypal-error)]"
-                >
+                <button type="submit" id="confirmar-bloqueo-cuenta" disabled
+                    class="btn-bloquear-cuenta disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-transparent disabled:hover:bg-transparent disabled:hover:text-[var(--paypal-error)]">
                     Bloquear cuenta
                 </button>
             </div>
