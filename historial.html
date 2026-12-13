@@ -9,6 +9,9 @@
         <script src="./assets/js/tailwind.config.js"></script>
         <link rel="stylesheet" href="./assets/css/base.css">
         <link rel="stylesheet" href="./assets/css/dashboard.css">
+        <link rel="stylesheet" href="./assets/css/comprobante.css">
+        <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+        <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
         <script type="module" src="./assets/js/historial.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
@@ -185,25 +188,31 @@
             </div>
         </footer>
         <template id="historial-fila">
-            <li class="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-paypal-background sm:px-5">
-                <div class="w-10 shrink-0 text-center">
-                    <p data-mes class="m-0 text-xs font-semibold uppercase text-paypal-muted"></p>
-                    <p data-dia class="m-0 text-lg font-semibold leading-tight text-paypal-text"></p>
-                </div>
-                <span
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background transition-colors group-hover:bg-paypal-surface"
-                >
-                    <img data-icono src="" alt="" class="h-5 w-5">
-                </span>
-                <div class="min-w-0 flex-1">
-                    <p data-detalle class="m-0 truncate text-sm font-semibold text-paypal-text"></p>
-                    <p data-descripcion class="m-0 truncate text-xs text-paypal-muted"></p>
-                
-                </div>
-                <!-- Entrada: agregar text-paypal-success. Salida: text-paypal-text -->
-                <p data-monto class="m-0 shrink-0 text-right text-sm font-semibold"></p>
+            <li>
+                <button type="button" data-ver-comprobante
+                    class="group flex w-full items-center gap-4 border-0 bg-transparent px-4 py-4 text-left font-[inherit] transition-colors hover:bg-paypal-background focus-visible:bg-paypal-background focus-visible:outline-none sm:px-5">
+                    <span class="block w-10 shrink-0 text-center">
+                        <span data-mes class="block text-xs font-semibold uppercase text-paypal-muted"></span>
+                        <span data-dia class="block text-lg font-semibold leading-tight text-paypal-text"></span>
+                    </span>
+                    <span
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background transition-colors group-hover:bg-paypal-surface"
+                    >
+                        <img data-icono src="" alt="" class="h-5 w-5">
+                    </span>
+                    <span class="block min-w-0 flex-1">
+                        <span data-detalle class="block truncate text-sm font-semibold text-paypal-text"></span>
+                        <span data-descripcion class="block truncate text-xs text-paypal-muted"></span>
+                    </span>
+                    <!-- Entrada: agregar text-paypal-success. Salida: text-paypal-text -->
+                    <span data-monto class="block shrink-0 text-right text-sm font-semibold"></span>
+                    <span class="shrink-0 text-xl leading-none text-paypal-muted transition-transform group-hover:translate-x-0.5" aria-hidden="true">›</span>
+                    <span class="sr-only">Ver comprobante</span>
+                </button>
             </li>
         </template>
+        <!-- Comprobante de operaciones (contenido en comprobante.js) -->
+        <dialog id="modal-comprobante"></dialog>
     </body>
 
 </html>

@@ -9,6 +9,9 @@
     <script src="./assets/js/tailwind.config.js"></script>
     <link rel="stylesheet" href="./assets/css/base.css">
     <link rel="stylesheet" href="./assets/css/dashboard.css">
+    <link rel="stylesheet" href="./assets/css/comprobante.css">
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <script type="module" src="./assets/js/cuenta.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
@@ -298,6 +301,8 @@
             </div>
         </form>
     </dialog>
+    <!-- Comprobante de operaciones (contenido en comprobante.js) -->
+    <dialog id="modal-comprobante"></dialog>
 </body>
 
 </html>
