@@ -24,6 +24,38 @@ const bankCardShortcuts = document.querySelectorAll("[data-account-shortcut]");
 const navbarCuentas = document.querySelectorAll("[data-nav-cuenta]");
 let previousState = "";
 
+// Menú hamburguesa de la navbar (solo se ve en celular, ver dashboard.css).
+// Abre y cierra la lista de enlaces poniéndole la clase .menu-abierto al <header>.
+// Se llama desde dashboard.js, cuenta.js e historial.js.
+export function iniciarMenuNavbar() {
+    const header = document.querySelector(".dashboard-navbar");
+    const botonMenu = document.querySelector(".dashboard-nav-toggle");
+    if (!header || !botonMenu) return;
+
+    function cambiarMenu(abrir) {
+        header.classList.toggle("menu-abierto", abrir);
+        botonMenu.setAttribute("aria-expanded", String(abrir));
+        botonMenu.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+    }
+
+    botonMenu.addEventListener("click", () => {
+        cambiarMenu(!header.classList.contains("menu-abierto"));
+    });
+
+    // Al elegir un enlace se cierra (sirve para los saltos dentro del dashboard, como #dashboard-accounts)
+    header.querySelectorAll(".dashboard-navbar-links a").forEach((enlace) => {
+        enlace.addEventListener("click", () => cambiarMenu(false));
+    });
+
+    // Escape también lo cierra
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && header.classList.contains("menu-abierto")) {
+            cambiarMenu(false);
+            botonMenu.focus();
+        }
+    });
+}
+
 function renderNavCuentas(cuentas) {
     if (!cuentas) return;
     navbarCuentas.forEach((cuentaNav) => {
