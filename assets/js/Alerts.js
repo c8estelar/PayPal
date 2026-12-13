@@ -1,7 +1,4 @@
 import { SESSION_KEY } from "./config.js";
-
-// Estilo compartido para las alertas que se arman fuera de este archivo:
-// Swal.fire({ ...estiloPaypal, title: "...", ... })
 export const estiloPaypal = {
     iconColor: "#0070e0",
     buttonsStyling: false,
@@ -52,7 +49,7 @@ export function userAlert() {
 export async function confirmAlert(monto, tipoMoneda, tipoCuenta) {
     const result = await Swal.fire({
         title: "Confirma tu depósito",
-        text: `Vas a depositar ${monto.toLocaleString("es-CO")} ${tipoMoneda} en tu cuenta ${tipoCuenta}. ¿Deseas continuar?`,
+        text: `Vas a depositar ${monto.toLocaleString("es-CO")} ${tipoMoneda} en tu ${tipoCuenta.toLowerCase()}. ¿Deseas continuar?`,
         icon: "question",
         iconColor: "#0070e0",
         showCancelButton: true,
@@ -77,7 +74,7 @@ export async function confirmAlert(monto, tipoMoneda, tipoCuenta) {
 export async function confirmAlertRetiro(monto, tipoMoneda, tipoCuenta) {
     const result = await Swal.fire({
         title: "Confirma tu retiro",
-        text: `Vas a retirar ${monto.toLocaleString("es-CO")} ${tipoMoneda} de tu cuenta ${tipoCuenta}. ¿Deseas continuar?`,
+        text: `Vas a retirar ${monto.toLocaleString("es-CO")} ${tipoMoneda} de tu ${tipoCuenta.toLowerCase()}. ¿Deseas continuar?`,
         icon: "question",
         iconColor: "#0070e0",
         showCancelButton: true,

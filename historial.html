@@ -8,99 +8,55 @@
         <script src="https://cdn.tailwindcss.com"></script>
         <script src="./assets/js/tailwind.config.js"></script>
         <link rel="stylesheet" href="./assets/css/base.css">
+        <link rel="stylesheet" href="./assets/css/dashboard.css">
         <script type="module" src="./assets/js/historial.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
     </head>
 
     <body class="m-0 bg-paypal-surface font-body text-paypal-text">
-        <!-- ================= NAVBAR ================= -->
-        <header class="bg-paypal-dark">
-            <div
-                class="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 lg:flex-nowrap lg:py-5"
-            >
-                <img src="./assets/img/Panel.svg" alt="PayPal" class="h-7 w-auto shrink-0 lg:h-8">
+        <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
+        <header class="dashboard-navbar">
+            <div class="dashboard-navbar-inner">
+                <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
 
-                <!-- Móvil: fila completa debajo. Desde lg: en medio, en la misma fila -->
-                <nav class="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto lg:flex-1 lg:pl-6">
-                    <a
-                        href="./dashboard.html"
-                        class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base"
-                    >Inicio</a>
+                <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
+                    <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
 
-                    <!-- Dropdown "Cuenta" sin JS: se abre con hover o al enfocar con teclado (group-focus-within) -->
-                    <div class="group relative">
-                        <button
-                            type="button"
-                            aria-haspopup="true"
-                            class="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base"
-                        >
+                    <div class="dashboard-nav-dropdown">
+                        <button type="button" aria-haspopup="true" class="dashboard-nav-link dashboard-nav-dropdown-button">
                             Cuenta
-                            <img
-                                src="./assets/img/flecha-abajo-blanca.svg"
-                                alt=""
-                                class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
-                            >
+                            <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
                         </button>
-                        <!-- pt-2 deja un "puente" invisible para que el hover no se pierda al bajar el mouse -->
-                        <div
-                            class="invisible absolute left-0 top-full z-20 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
-                        >
-                            <ul
-                                class="m-0 w-56 list-none overflow-hidden rounded-2xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5"
-                            >
+                        <div class="dashboard-nav-dropdown-menu">
+                            <ul class="dashboard-nav-dropdown-list">
                                 <li>
-                                    <a
-                                        href="./cuenta.html?tipo=ahorros"
-                                        data-nav-cuenta="ahorros"
-                                        class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary aria-disabled:pointer-events-none aria-disabled:opacity-50"
-                                    >Cuenta
-                                        ahorro</a>
+                                    <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link" data-nav-cuenta="ahorros">Cuenta ahorro</a>
                                 </li>
                                 <li>
-                                    <a
-                                        href="./cuenta.html?tipo=corriente"
-                                        data-nav-cuenta="corriente"
-                                        class="block rounded-xl px-4 py-3 text-sm font-semibold text-paypal-text hover:bg-paypal-background hover:text-paypal-primary aria-disabled:pointer-events-none aria-disabled:opacity-50"
-                                    >Cuenta
-                                        corriente</a>
+                                    <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link" data-nav-cuenta="corriente">Cuenta corriente</a>
                                 </li>
                             </ul>
                         </div>
                     </div>
 
-                    <a
-                        href="#"
-                        class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base"
-                    >Enviar
-                        y solicitar</a>
-                    <a
-                        href="#"
-                        class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base"
-                    >Cartera</a>
-                    <a
-                        href="./historial.html"
-                        aria-current="page"
-                        class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 aria-[current=page]:bg-white/10 lg:px-4 lg:text-base"
-                    >Movimientos</a>
-                    <a
-                        href="#"
-                        class="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 lg:px-4 lg:text-base"
-                    >Ayuda</a>
+                    <a href="./dashboard.html#dashboard-quick-access" class="dashboard-nav-link">Enviar y solicitar</a>
+                    <a href="./dashboard.html#dashboard-accounts" class="dashboard-nav-link">Cartera</a>
+                    <a href="./historial.html" aria-current="page" class="dashboard-nav-link">Movimientos</a>
+                    <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
                 </nav>
 
-                <div class="flex shrink-0 items-center gap-4">
-                    <button type="button" aria-label="Notificaciones" class="hover:opacity-80">
-                        <img src="./assets/img/campana.svg" alt="" class="h-5 w-5">
+                <div class="dashboard-nav-actions">
+                    <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
+                        <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
                     </button>
-                    <button type="button" aria-label="Configuración" class="hover:opacity-80">
-                        <img src="./assets/img/configuracion.svg" alt="" class="h-5 w-5">
+                    <button type="button" aria-label="Configuración (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
+                        <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
                     </button>
-                    <button
-                        type="button"
-                        id="logout"
-                        class="text-sm font-semibold uppercase text-white hover:underline"
-                    >Cerrar sesión</button>
+                    <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                    <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dashboard-nav-links">
+                        <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                    </button>
                 </div>
             </div>
         </header>
@@ -203,6 +159,31 @@
                 </div>
             </nav>
         </main>
+        <footer class="dashboard-footer">
+            <div class="dashboard-footer-inner dashboard-footer-top">
+                <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
+                    <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+                </a>
+                <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
+                    <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                    <a href="https://www.paypal.com/smarthelp/contact-us" target="_blank" rel="noopener noreferrer">Contactar</a>
+                    <a href="https://www.paypal.com/webapps/mpp/paypal-safety-and-security" target="_blank" rel="noopener noreferrer">Seguridad</a>
+                </nav>
+            </div>
+            <div class="dashboard-footer-bottom">
+                <div class="dashboard-footer-inner">
+                    <div class="dashboard-footer-meta">
+                        <p class="dashboard-footer-copyright">©1999–2026 PayPal, Inc. Todos los derechos reservados.</p>
+                        <nav class="dashboard-footer-links dashboard-footer-legal-links" aria-label="Privacidad y condiciones legales">
+                            <a href="https://www.paypal.com/privacy-center" target="_blank" rel="noopener noreferrer">Privacidad</a>
+                            <a href="https://www.paypal.com/myaccount/privacy/cookiePrefs" target="_blank" rel="noopener noreferrer">Cookies</a>
+                            <a href="https://www.paypal.com/webapps/mpp/ua/legalhub-full" target="_blank" rel="noopener noreferrer">Legal</a>
+                        </nav>
+                    </div>
+                    <p class="dashboard-footer-legal">PayPal Pte. Ltd. cuenta con licencia de la Autoridad Monetaria de Singapur como institución de pagos principal en virtud de la Ley de Servicios de Pago de 2019.</p>
+                </div>
+            </div>
+        </footer>
         <template id="historial-fila">
             <li class="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-paypal-background sm:px-5">
                 <div class="w-10 shrink-0 text-center">

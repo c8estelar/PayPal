@@ -1,5 +1,6 @@
 import { showValidationError, confirmAlert,confirmAlertRetiro,  successMovement } from "./Alerts.js";
 import { actualizarSaldo, crearTransaccion } from "./api.js";
+import { accountTypes } from "./dashboard-accounts.js";
 
 function formatearMonto(inputMonto){
     let montoNormalizado = inputMonto.value.replace(/\D/g, "")
@@ -136,7 +137,8 @@ export async function retirarSaldo(cuentaActual) {
     datos.monto = Number(datos.monto);
     if(!Number.isFinite(datos.monto)) return showValidationError("El monto debe ser un numero")
     if (datos.monto <= 0) return showValidationError("El monto debe ser mayor a cero");
-    const confirmacion = await confirmAlertRetiro(datos.monto, cuentaActual.moneda, cuentaActual.tipo)
+    if(datos.monto>cuentaActual.saldo)return showValidationError("Saldo insuficiente para retirar")
+    const confirmacion = await confirmAlertRetiro(datos.monto, cuentaActual.moneda, accountTypes.get(cuentaActual.tipo))
     if (!confirmacion) return
     const nuevoSaldo = cuentaActual.saldo - datos.monto
     const cuentaActualizada = await actualizarSaldo(cuentaActual.id, nuevoSaldo)
@@ -169,7 +171,7 @@ export async function depositarSaldo(cuentaActual) {
     datos.monto = Number(datos.monto);
     if(!Number.isFinite(datos.monto)) return showValidationError("El monto debe ser un numero")
     if (datos.monto <= 0) return showValidationError("El monto debe ser mayor a cero");
-    const confirmacion = await confirmAlert(datos.monto, cuentaActual.moneda, cuentaActual.tipo)
+    const confirmacion = await confirmAlert(datos.monto, cuentaActual.moneda, accountTypes.get(cuentaActual.tipo))
     if (!confirmacion) return
     const nuevoSaldo = cuentaActual.saldo + datos.monto
     const cuentaActualizada = await actualizarSaldo(cuentaActual.id, nuevoSaldo)

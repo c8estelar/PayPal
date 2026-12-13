@@ -153,3 +153,30 @@ export async function indexTransacciones(campo, valor) {
         return null;
     }
 }
+export async function indexMovimientos(cuentas) {
+    const listaTransacciones = [];
+    for (const cuenta of cuentas) {
+        const transaccionesCargadas = await indexTransacciones(
+            "cuentaId",
+            cuenta.id,
+        );
+        const transferenciasCargadas = await indexTransacciones(
+            "cuentaDestinoId",
+            cuenta.id,
+        );
+
+        listaTransacciones.push(
+            ...(transaccionesCargadas ?? []),
+            ...(transferenciasCargadas ?? []),
+        );
+    }
+
+    const listaOrdenada = listaTransacciones.filter(
+        (transaccion, posicion) =>
+            listaTransacciones.findIndex(
+                (trans) => trans.id === transaccion.id,
+            ) === posicion,
+    );
+
+    return listaOrdenada.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+}

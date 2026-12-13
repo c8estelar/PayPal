@@ -7,10 +7,11 @@
     <title>Registrarse en PayPal | Cuentas Personales | PayPal CO</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="./assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="./assets/css/base.css">
     <link rel="shortcut icon" href="./assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
 </head>
 
-<body class="bg-gray-50">
+<body class="bg-paypal-background font-body">
 
     <main class="grid place-items-center min-h-screen px-4 py-8">
 
@@ -26,10 +27,10 @@
 
                     <input type="email" id="email" placeholder="Correo electrónico"
                         name="email" required
-                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-paypal-primary">
 
                     <button type="button"
-                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="btn-send block mx-auto mt-7 bg-paypal-primary hover:bg-paypal-navy text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-paypal-primary">
                         Siguiente
                     </button>
 
@@ -40,10 +41,10 @@
 
                     <input type="text" id="name" placeholder="Nombre completo"
                         name="name" required
-                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-paypal-primary">
 
                     <button type="button"
-                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="btn-send block mx-auto mt-7 bg-paypal-primary hover:bg-paypal-navy text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-paypal-primary">
                         Siguiente
                     </button>
 
@@ -53,10 +54,10 @@
                 <section data-step class="hidden">
 
                     <input type="date" id="date" name="date" required
-                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-paypal-primary">
 
                     <button type="button"
-                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="btn-send block mx-auto mt-7 bg-paypal-primary hover:bg-paypal-navy text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-paypal-primary">
                         Siguiente
                     </button>
 
@@ -67,10 +68,10 @@
 
                     <input type="text" id="document" placeholder="Numero de Cedula"
                         name="document" required
-                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-paypal-primary">
 
                     <button type="button"
-                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="btn-send block mx-auto mt-7 bg-paypal-primary hover:bg-paypal-navy text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-paypal-primary">
                         Siguiente
                     </button>
 
@@ -81,10 +82,10 @@
 
                     <input type="tel" id="number" placeholder="Numero de telefono"
                         name="number" required
-                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full border border-gray-300 rounded-md py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-paypal-primary">
 
                     <button type="button"
-                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="btn-send block mx-auto mt-7 bg-paypal-primary hover:bg-paypal-navy text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-paypal-primary">
                         Siguiente
                     </button>
 
@@ -95,16 +96,16 @@
 
                     <div class="relative">
                         <input type="password" id="password" name="password" placeholder="Escriba su contraseña" required
-                            class="w-full border border-gray-300 rounded-md py-2.5 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full border border-gray-300 rounded-md py-2.5 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-paypal-primary">
                         <button type="button" id="toggle-password"
-                            class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-md text-gray-500 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+                            class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-md text-gray-500 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-paypal-primary"
                             aria-label="Mostrar contraseña" aria-pressed="false">
                             <img src="./assets/img/eye.svg" alt="" class="h-5 w-5" id="toggle-password-icon">
                         </button>
                     </div>
 
                     <button type="button"
-                        class="btn-send block mx-auto mt-7 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="btn-send block mx-auto mt-7 bg-paypal-primary hover:bg-paypal-navy text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-paypal-primary">
                         Siguiente
                     </button>
 
@@ -156,7 +157,7 @@
                                 <button type="button"
                                     data-account="corriente"
                                     aria-pressed="false"
-                                    class="w-full rounded-full bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                    class="w-full rounded-full bg-paypal-primary px-5 py-3 text-sm font-semibold text-white hover:bg-paypal-navy focus:outline-none focus:ring-2 focus:ring-paypal-primary transition">
                                     Seleccionar
                                 </button>
 
@@ -188,7 +189,7 @@
                                 <button type="button"
                                     data-account="ahorros"
                                     aria-pressed="false"
-                                    class="w-full rounded-full bg-blue-800 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                    class="w-full rounded-full bg-paypal-primary px-5 py-3 text-sm font-semibold text-white hover:bg-paypal-navy focus:outline-none focus:ring-2 focus:ring-paypal-primary transition">
                                     Seleccionar
                                 </button>
 
@@ -200,13 +201,15 @@
 
                     <!-- BOTÓN SIGUIENTE -->
                     <button type="submit"
-                        class="btn-send block mx-auto mt-8 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="btn-send block mx-auto mt-8 bg-paypal-primary hover:bg-paypal-navy text-white font-semibold py-2.5 w-64 rounded-full focus:outline-none focus:ring-2 focus:ring-paypal-primary">
                         Siguiente
                     </button>
 
                 </section>
 
             </form>
+
+            <p class="mt-6 text-center text-sm text-gray-600">¿Ya tienes una cuenta? <a href="./login.html" class="font-semibold text-paypal-primary hover:text-paypal-navy">Inicia sesión</a></p>
 
         </div>
 

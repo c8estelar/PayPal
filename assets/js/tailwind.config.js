@@ -22,8 +22,8 @@ const config = {
                 },
             },
             fontFamily: {
-                body: ["var(--paypal-font-body, Arial, sans-serif)"],
-                display: ["var(--paypal-font-display, Arial, sans-serif)"],
+                body: ["var(--paypal-font-body, Inter, Arial, sans-serif)"],
+                display: ["var(--paypal-font-display, Inter, Arial, sans-serif)"],
             },
         },
     },
