@@ -107,5 +107,6 @@
       "id": "STLw_LMyfv8"
     }
   ],
+  "bolsillos": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

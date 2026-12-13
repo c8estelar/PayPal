@@ -2,7 +2,7 @@ import { showValidationError, confirmAlert,confirmAlertRetiro,  successMovement 
 import { actualizarSaldo, crearTransaccion } from "./api.js";
 import { accountTypes } from "./dashboard-accounts.js";
 
-function formatearMonto(inputMonto){
+export function formatearMonto(inputMonto){
     let montoNormalizado = inputMonto.value.replace(/\D/g, "")
     if(montoNormalizado === ""){
         inputMonto.value= ""
