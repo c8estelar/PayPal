@@ -97,10 +97,10 @@ export function createUserObject() {
     return {
         id: generateUniqueId(),
         email: userFields[0].value.trim(),
-        name: userFields[1].value.trim(),
-        date: userFields[2].value.trim(),
-        document: userFields[3].value.trim(),
-        number: userFields[4].value.trim(),
-        password: userFields[5].value,
+        nombre: userFields[1].value.trim(),
+        fechaNacimiento: userFields[2].value.trim(),
+        documento: userFields[3].value.trim(),
+        telefono: userFields[4].value.trim(),
+        contrasena: userFields[5].value,
     };
 }

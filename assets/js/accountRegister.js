@@ -3,6 +3,8 @@ const accountCards = document.querySelectorAll("[data-account-card]");
 const accountInput = document.getElementById("accountType");
 const accountNumberInput = document.getElementById("accountNumber");
 import { createUserObject } from "./userRegister.js";
+import { estiloPaypal } from "./Alerts.js";
+import { accountTypes } from "./dashboard-accounts.js";
 
 let selectedAccount = null;
 
@@ -26,9 +28,9 @@ function updateAccountSelectionUI(account) {
     accountCards.forEach((card) => {
         const isSelected = card.dataset.accountCard === account;
 
-        card.classList.toggle("border-blue-700", isSelected);
+        card.classList.toggle("border-paypal-primary", isSelected);
         card.classList.toggle("ring-2", isSelected);
-        card.classList.toggle("ring-blue-100", isSelected);
+        card.classList.toggle("ring-[#d1f1ff]", isSelected);
         card.classList.toggle("border-gray-200", !isSelected);
     });
 
@@ -46,19 +48,16 @@ export function initAccountSelection() {
     accountButtons.forEach((button) => {
         button.addEventListener("click", async () => {
             const account = button.dataset.account;
-            const accountName = account === "corriente"
-                ? "Cuenta Corriente"
-                : "Cuenta de Ahorros";
+            const accountName = accountTypes.get(account);
 
             const result = await Swal.fire({
+                ...estiloPaypal,
                 title: "¿Confirmas tu elección?",
                 text: `Has seleccionado ${accountName}. ¿Deseas continuar?`,
                 icon: "question",
                 showCancelButton: true,
                 confirmButtonText: "Sí, confirmar",
                 cancelButtonText: "Cancelar",
-                confirmButtonColor: "#1e40af",
-                cancelButtonColor: "#6b7280",
                 reverseButtons: true,
                 focusCancel: true,
             });
@@ -70,11 +69,11 @@ export function initAccountSelection() {
             updateAccountSelectionUI(account);
 
             await Swal.fire({
+                ...estiloPaypal,
                 title: "¡Elección confirmada!",
                 text: `Has seleccionado ${accountName}.`,
                 icon: "success",
                 confirmButtonText: "Continuar",
-                confirmButtonColor: "#1e40af",
             });
         });
     });
@@ -90,21 +89,19 @@ export function createAccountObject(userId) {
     }
 
     const accountNumber = getNextAccountNumber(selectedAccount);
-    const accountLabel = selectedAccount === "corriente"
-        ? "Cuenta Corriente"
-        : "Cuenta de Ahorros";
+    const accountLabel = accountTypes.get(selectedAccount);
 
     accountNumberInput.value = String(accountNumber);
-    const userIdAccount = createUserObject(id)
-    console.log(userIdAccount)
 
     return {
         id: generateUniqueId(),
-        userId: userIdAccount,
-        type: selectedAccount,
-        accountName: accountLabel,
-        accountNumber,
-        balance: 0,
-        createdAt: new Date().toISOString(),
+        usuarioId: userId,
+        tipo: selectedAccount,
+        nombreCuenta: accountLabel,
+        numeroCuenta: accountNumber,
+        moneda: "COP",
+        saldo: 0,
+        estado: "activa",
+        fechaCreacion: new Date().toISOString(),
     };
 }

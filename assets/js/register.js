@@ -1,5 +1,6 @@
+import { SESSION_KEY } from "./config.js";
 import { formSteps, showSteps } from "./steps.js";
-import { showValidationError } from "./Alerts.js";
+import { showValidationError, estiloPaypal } from "./Alerts.js";
 import { userFields, validateUserStep, createUserObject } from "./userRegister.js";
 import {
     initAccountSelection,
@@ -47,29 +48,14 @@ const accountNumberInput = document.getElementById("accountNumber");
 let selectedAccount = null;
 
 // ==========================================
-// GENERAR NÚMERO DE CUENTA
-// ==========================================
-
-function getNextAccountNumber(accountType) {
-
-    const key = `accountNumber_${accountType}`;
-    const lastNumber = Number(localStorage.getItem(key) || "0");
-    const nextNumber = lastNumber + 1;
-
-    localStorage.setItem(key, String(nextNumber));
-
-    return nextNumber;
-
-}
-
-// ==========================================
 // AMPLIAR EL FORMULARIO EN EL ÚLTIMO PASO
 // ==========================================
 
 const sections = document.querySelectorAll("[data-step]");
+const formContainer = document.getElementById("formContainer");
 
 // Ruta de destino de la página de inicio de la cuenta
-const ACCOUNT_HOME_URL = "./account-home.html";
+const ACCOUNT_HOME_URL = "./dashboard.html";
 
 const observer = new MutationObserver(() => {
     const lastSection = sections[sections.length - 1];
@@ -105,58 +91,32 @@ formSteps((step) => {
 });
 
 initAccountSelection();
-
-function persistRegistrationData(usuario, cuenta) {
-    const users = JSON.parse(localStorage.getItem("users") || "[]");
-    const accounts = JSON.parse(localStorage.getItem("accounts") || "[]");
-
-    users.push(usuario);
-    accounts.push(cuenta);
-
-    localStorage.setItem("users", JSON.stringify(users));
-    localStorage.setItem("accounts", JSON.stringify(accounts));
-    localStorage.setItem("activeAccountId", cuenta.id);
-    localStorage.setItem("activeUserId", usuario.id);
-}
-
 async function showAccountCreatedModal(usuario, cuenta) {
-    const params = new URLSearchParams({
-        accountId: cuenta.id,
-        userId: usuario.id,
-        type: cuenta.type,
-        accountNumber: String(cuenta.accountNumber),
-    });
-
-    const targetUrl = `${ACCOUNT_HOME_URL}?${params.toString()}`;
-
     const result = await Swal.fire({
+        ...estiloPaypal,
         title: "¡Cuenta creada con éxito!",
         icon: "success",
         width: "min(92vw, 30rem)",
-        padding: "1.5rem",
         allowOutsideClick: false,
         allowEscapeKey: false,
         showCancelButton: false,
         confirmButtonText: "Ir al inicio de mi cuenta",
-        confirmButtonColor: "#1e40af",
         customClass: {
-            popup: "rounded-2xl shadow-xl",
-            title: "text-xl sm:text-2xl font-bold text-gray-800",
-            htmlContainer: "text-left text-sm sm:text-base text-gray-600 m-0 mt-3",
-            confirmButton: "w-full sm:w-auto rounded-full px-6 py-3 font-semibold mt-4",
+            ...estiloPaypal.customClass,
+            htmlContainer: "!mx-0 !mt-3 !text-left !text-paypal-text !text-base",
         },
         html: `
-            <div class="space-y-2 rounded-xl bg-gray-50 p-4 border border-gray-200">
-                <p><strong class="text-gray-800">Titular:</strong> ${usuario.name}</p>
-                <p><strong class="text-gray-800">Tipo de cuenta:</strong> ${cuenta.accountName}</p>
-                <p><strong class="text-gray-800">N.° de cuenta:</strong> ${cuenta.accountNumber}</p>
-                <p><strong class="text-gray-800">Saldo inicial:</strong> $${cuenta.balance.toLocaleString("es-CO")}</p>
+            <div class="space-y-2 rounded-xl border border-paypal-border bg-paypal-background p-4">
+                <p class="m-0"><strong class="text-paypal-dark">Titular:</strong> ${usuario.nombre}</p>
+                <p class="m-0"><strong class="text-paypal-dark">Tipo de cuenta:</strong> ${cuenta.nombreCuenta}</p>
+                <p class="m-0"><strong class="text-paypal-dark">N.° de cuenta:</strong> ${cuenta.numeroCuenta}</p>
+                <p class="m-0"><strong class="text-paypal-dark">Saldo inicial:</strong> $${cuenta.saldo.toLocaleString("es-CO")}</p>
             </div>
         `,
     });
 
     if (result.isConfirmed) {
-        window.location.href = targetUrl;
+        window.location.href = ACCOUNT_HOME_URL;
     }
 }
 
@@ -179,15 +139,20 @@ regisForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    const usuario = createUserObject();
-    await registrarUsuario(usuario);
-    const cuenta = createAccountObject(usuario.id);
-    await crearCuenta(cuenta);
-
-    persistRegistrationData(usuario, cuenta);
-
-    console.log("Usuario creado:", usuario);
-    console.log("Cuenta creada:", cuenta);
-
-    await showAccountCreatedModal(usuario, cuenta);
+    const usuarioCreado = await registrarUsuario(createUserObject());
+    if (!usuarioCreado) {
+        showValidationError("No se pudo registrar el usuario.");
+        return;
+    }
+    const cuenta = await crearCuenta(createAccountObject(usuarioCreado.id));
+    if (!cuenta) {
+        showValidationError("No se pudo crear la cuenta.");
+        return;
+    }
+    const sessionData = {
+        id: usuarioCreado.id,
+        name: usuarioCreado.nombre,
+    }
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+    await showAccountCreatedModal(usuarioCreado, cuenta);
 });

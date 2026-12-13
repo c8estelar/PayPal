@@ -140,3 +140,43 @@ export async function indexCuentas(campo, valor) {
         return null;
     }
 }
+export async function indexTransacciones(campo, valor) {
+    try {
+        const res = await fetch(
+            `${API_URL}${endpoints.transacciones}?${campo}=${encodeURIComponent(valor)}`,
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error("Error al indexar: ", error);
+        return null;
+    }
+}
+export async function indexMovimientos(cuentas) {
+    const listaTransacciones = [];
+    for (const cuenta of cuentas) {
+        const transaccionesCargadas = await indexTransacciones(
+            "cuentaId",
+            cuenta.id,
+        );
+        const transferenciasCargadas = await indexTransacciones(
+            "cuentaDestinoId",
+            cuenta.id,
+        );
+
+        listaTransacciones.push(
+            ...(transaccionesCargadas ?? []),
+            ...(transferenciasCargadas ?? []),
+        );
+    }
+
+    const listaOrdenada = listaTransacciones.filter(
+        (transaccion, posicion) =>
+            listaTransacciones.findIndex(
+                (trans) => trans.id === transaccion.id,
+            ) === posicion,
+    );
+
+    return listaOrdenada.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+}
