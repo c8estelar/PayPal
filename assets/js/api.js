@@ -180,3 +180,22 @@ export async function indexMovimientos(cuentas) {
 
     return listaOrdenada.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
 }
+export async function actualizarEstado(id, nuevoEstado) {
+    try {
+        const res = await fetch(`${API_URL}${endpoints.cuentas}/${id}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                estado: nuevoEstado,
+            }),
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error("Error en PATCH:", error);
+        return null;
+    }
+}

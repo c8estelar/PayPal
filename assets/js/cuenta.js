@@ -1,5 +1,5 @@
 import { SESSION_KEY } from "./config.js";
-import { indexCuentas, indexMovimientos } from "./api.js";
+import { actualizarEstado, indexCuentas, indexMovimientos } from "./api.js";
 import {
     formatBalance,
     accountTypes,
@@ -47,6 +47,8 @@ const iconosCuenta = {
     ahorros: "./assets/img/cerdito.svg",
     corriente: "./assets/img/billetera.svg",
 };
+const CANDADO_BLOQUEAR_SRC = "./assets/img/iconos-Operaciones/candado-bloquear.svg";
+const CANDADO_DESBLOQUEAR_SRC = "./assets/img/iconos-Operaciones/candado-desbloquear.svg";
 let cuentaActual;
 let tipoPendiente;
 async function mostrarCuenta() {
@@ -70,6 +72,7 @@ async function mostrarCuenta() {
         window.location.replace("./dashboard.html");
         return;
     }
+    aplicarEstadoCuenta();
     navbarCuentas.forEach((cuentaNav) => {
         const cuentaNavbar = cuentaNav.dataset.navCuenta;
         const verificarCuenta = cuentas.some(
@@ -91,7 +94,7 @@ async function mostrarCuenta() {
     abrirCuentaTarjeta.hidden = !tipoPendiente;
     if (tipoPendiente)
         abrirCuentaTitulo.textContent = `Abre hoy mismo tu ${accountTypes.get(tipoPendiente).toLowerCase()}`;
-    mostrarMovimientos()
+    mostrarMovimientos();
     const cuentaAlterna = cuentas.find((cuenta) => cuenta.tipo !== tipoCuenta);
     if (!cuentaAlterna) {
         cuentaAlternaMenu.hidden = true;
@@ -141,18 +144,18 @@ if (!session) {
     iniciarMenuNavbar();
     mostrarCuenta();
     depositar.addEventListener("click", async (event) => {
-        if (!cuentaActual) return;
+        if (!cuentaActual || estaCuentaBloqueada()) return;
         const resultadoDeposito = await depositarSaldo(cuentaActual);
         if (!resultadoDeposito) return;
         cuentaSaldoActualizado(resultadoDeposito);
-        mostrarMovimientos()
+        mostrarMovimientos();
     });
     retirar.addEventListener("click", async (event) => {
-        if (!cuentaActual) return;
+        if (!cuentaActual || estaCuentaBloqueada()) return;
         const resultadoRetiro = await retirarSaldo(cuentaActual);
         if (!resultadoRetiro) return;
         cuentaSaldoActualizado(resultadoRetiro);
-        mostrarMovimientos()
+        mostrarMovimientos();
     });
     abrirCuentaBoton.addEventListener("click", async () => {
         if (!tipoPendiente) return;
@@ -167,4 +170,87 @@ if (!session) {
 
 document.getElementById("logout").addEventListener("click", async () => {
     logoutAlert();
+});
+
+// CONFIRMACIÓN DE BLOQUEO DE CUENTA
+const FRASE_CONFIRMACION = "deseo bloquear mi cuenta";
+
+const btnAccionBloqueo = document.getElementById("bloquear-cuenta");
+const textoAccionBloqueo = document.getElementById("texto-bloquear-cuenta");
+const iconoCandado = document.getElementById("icono-candado-cuenta");
+const botonesOperaciones = document.querySelectorAll("button.operaciones:not(#abrir-cuenta-boton)");
+
+const modal = document.getElementById("modal-bloquear-cuenta");
+const form = document.getElementById("form-bloquear-cuenta");
+const inputConfirmacion = document.getElementById("input-confirmar-bloqueo");
+const btnCancelar = document.getElementById("cancelar-bloqueo-cuenta");
+const btnConfirmar = document.getElementById("confirmar-bloqueo-cuenta");
+
+function estaCuentaBloqueada() {
+    if (!cuentaActual) return false;
+    return cuentaActual?.estado === "bloqueada"
+}
+
+async function guardarEstadoBloqueo(bloqueada) {
+    if (!cuentaActual) return;
+    const estadoActual = await actualizarEstado(cuentaActual.id, bloqueada ? "bloqueada": "activa")
+    if(estadoActual === null) return
+    cuentaActual.estado = estadoActual.estado
+
+}
+
+function aplicarEstadoCuenta() {
+    const bloqueada = estaCuentaBloqueada();
+
+    botonesOperaciones.forEach((boton) => {
+        boton.disabled = bloqueada;
+        boton.classList.toggle("operacion-bloqueada", bloqueada);
+    });
+
+    if (textoAccionBloqueo) {
+        textoAccionBloqueo.textContent = bloqueada ? "Desbloquear cuenta" : "Bloquear cuenta";
+    }
+    if (iconoCandado) {
+        iconoCandado.src = bloqueada ? CANDADO_DESBLOQUEAR_SRC : CANDADO_BLOQUEAR_SRC;
+        iconoCandado.alt = bloqueada ? "Candado abierto para desbloquear" : "Candado para bloquear";
+    }
+    btnAccionBloqueo?.classList.toggle("btn-bloquear-cuenta--desbloquear", bloqueada);
+}
+
+function resetearModal() {
+    inputConfirmacion.value = "";
+    btnConfirmar.disabled = true;
+}
+
+btnAccionBloqueo?.addEventListener("click", async () => {
+    if (!cuentaActual) return;
+    if (estaCuentaBloqueada()) {
+        await guardarEstadoBloqueo(false);
+        aplicarEstadoCuenta();
+        return;
+    }
+
+    resetearModal();
+    modal?.showModal();
+    inputConfirmacion?.focus();
+});
+
+inputConfirmacion?.addEventListener("input", () => {
+    btnConfirmar.disabled = inputConfirmacion.value !== FRASE_CONFIRMACION;
+});
+
+btnCancelar?.addEventListener("click", () => {
+    modal?.close();
+});
+
+modal?.addEventListener("close", resetearModal);
+
+form?.addEventListener("submit", async (event) => {
+    if (inputConfirmacion.value !== FRASE_CONFIRMACION) {
+        event.preventDefault();
+        return;
+    }
+
+    await guardarEstadoBloqueo(true);
+    aplicarEstadoCuenta();
 });
