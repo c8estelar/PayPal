@@ -1,0 +1,341 @@
+/* Simulador de crédito. Colores y tipografías en base.css. */
+
+/* =========================================
+   ENCABEZADO
+   ========================================= */
+.simulador-hero {
+    background:
+        radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--paypal-blue-light) 55%, transparent) 0, transparent 50%),
+        linear-gradient(135deg, var(--paypal-blue-dark), var(--paypal-blue-navy));
+}
+
+/* Calculadora que "flota" (misma máscara que .dashboard-icon) */
+.simulador-hero-icono {
+    display: none;
+    width: 5.5rem;
+    height: 5.5rem;
+    flex-shrink: 0;
+    background-color: color-mix(in srgb, var(--paypal-white) 85%, transparent);
+    -webkit-mask: url("../img/simulador.svg") center / contain no-repeat;
+    mask: url("../img/simulador.svg") center / contain no-repeat;
+    animation: simulador-flotar 4s ease-in-out infinite;
+}
+
+@media (min-width: 640px) { .simulador-hero-icono { display: block; } }
+
+@keyframes simulador-flotar {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+/* =========================================
+   TIPOS DE CRÉDITO (chips)
+   ========================================= */
+.simulador-tipos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.simulador-tipos label { cursor: pointer; }
+
+.simulador-tipos span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    height: 100%;
+    border: 1.5px solid var(--paypal-gray-border-soft);
+    border-radius: 0.875rem;
+    background: var(--paypal-white);
+    padding: 0.75rem 0.875rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.simulador-tipos strong { color: var(--paypal-text-dark); font-size: 0.875rem; }
+.simulador-tipos small { color: var(--paypal-gray-muted); font-size: 0.75rem; }
+
+.simulador-tipos label:hover span { border-color: var(--paypal-blue-primary); transform: translateY(-2px); }
+
+.simulador-tipos input:checked + span {
+    border-color: var(--paypal-blue-primary);
+    background: color-mix(in srgb, var(--paypal-blue-primary) 7%, var(--paypal-white));
+    box-shadow: 0 8px 18px -12px var(--paypal-blue-primary);
+}
+
+.simulador-tipos input:checked + span strong { color: var(--paypal-blue-dark); }
+.simulador-tipos input:focus-visible + span { outline: 2px solid var(--paypal-blue-primary); outline-offset: 2px; }
+
+/* =========================================
+   CAMPOS: texto + slider
+   ========================================= */
+.simulador-campo { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.simulador-campo-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.simulador-campo-cabecera label {
+    color: var(--paypal-text-dark);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.simulador-valor {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid var(--paypal-gray-border);
+    border-radius: 0.75rem;
+    background: var(--paypal-white);
+    padding: 0.375rem 0.75rem;
+    color: var(--paypal-gray-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.simulador-valor:focus-within {
+    border-color: var(--paypal-blue-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--paypal-blue-primary) 18%, transparent);
+}
+
+.simulador-valor input {
+    width: 7.5rem;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--paypal-text-dark);
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-campo="plazo"] .simulador-valor input,
+[data-campo="tasa"] .simulador-valor input { width: 3.5rem; }
+
+/* Slider: la parte recorrida se pinta con --relleno (lo pone simulador.js) */
+.simulador-rango {
+    --relleno: 50%;
+    width: 100%;
+    height: 0.5rem;
+    margin: 0.25rem 0;
+    border-radius: 999px;
+    background: linear-gradient(
+        to right,
+        var(--paypal-blue-primary) 0 var(--relleno),
+        var(--paypal-gray-bg) var(--relleno) 100%
+    );
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.simulador-rango::-webkit-slider-thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 4px solid var(--paypal-white);
+    border-radius: 50%;
+    background: var(--paypal-blue-primary);
+    box-shadow: 0 2px 8px rgb(0 28 100 / 0.35);
+    transition: transform 0.15s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.simulador-rango::-moz-range-thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 4px solid var(--paypal-white);
+    border-radius: 50%;
+    background: var(--paypal-blue-primary);
+    box-shadow: 0 2px 8px rgb(0 28 100 / 0.35);
+    transition: transform 0.15s ease;
+}
+
+.simulador-rango:hover::-webkit-slider-thumb,
+.simulador-rango:active::-webkit-slider-thumb { transform: scale(1.15); }
+.simulador-rango:hover::-moz-range-thumb,
+.simulador-rango:active::-moz-range-thumb { transform: scale(1.15); }
+
+.simulador-rango:focus-visible { outline: 2px solid var(--paypal-blue-primary); outline-offset: 6px; }
+
+.simulador-limites {
+    display: flex;
+    justify-content: space-between;
+    color: var(--paypal-gray-muted);
+    font-size: 0.75rem;
+}
+
+/* =========================================
+   RESULTADO
+   ========================================= */
+.simulador-resultado { align-self: start; }
+
+@media (min-width: 1024px) {
+    .simulador-resultado { position: sticky; top: 1.5rem; }
+}
+
+.simulador-resultado-tarjeta {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, var(--paypal-blue-primary), var(--paypal-blue-dark));
+    padding: 1.5rem;
+    color: var(--paypal-white);
+    box-shadow: 0 20px 40px -24px var(--paypal-blue-dark);
+}
+
+/* Círculos decorativos */
+.simulador-resultado-tarjeta::before,
+.simulador-resultado-tarjeta::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--paypal-white) 10%, transparent);
+    pointer-events: none;
+}
+
+.simulador-resultado-tarjeta::before { top: -3rem; right: -3rem; width: 9rem; height: 9rem; }
+.simulador-resultado-tarjeta::after { bottom: -4rem; left: -2rem; width: 8rem; height: 8rem; }
+
+.simulador-cuota {
+    position: relative;
+    margin: 0.375rem 0 0.25rem;
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* "Pulso" cada vez que cambia la cuota (simulador.js reinicia la clase) */
+.simulador-cuota--pulso { animation: simulador-pulso 0.45s ease; }
+
+@keyframes simulador-pulso {
+    40% { transform: scale(1.04); text-shadow: 0 0 18px rgb(255 255 255 / 0.55); }
+}
+
+.simulador-datos {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 1.25rem 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--paypal-white) 25%, transparent);
+    padding-top: 1rem;
+}
+
+.simulador-datos > div { display: flex; justify-content: space-between; gap: 1rem; }
+.simulador-datos dt { color: color-mix(in srgb, var(--paypal-white) 80%, transparent); font-size: 0.8125rem; }
+.simulador-datos dd { margin: 0; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* =========================================
+   COMPARAR PLAZOS
+   ========================================= */
+.simulador-comparar {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 0.75rem;
+}
+
+.simulador-opcion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    width: 100%;
+    border: 1.5px solid var(--paypal-gray-border-soft);
+    border-radius: 1rem;
+    background: var(--paypal-white);
+    padding: 1rem;
+    color: var(--paypal-text-dark);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    animation: simulador-entrada 0.4s ease both;
+}
+
+.simulador-comparar li:nth-child(2) .simulador-opcion { animation-delay: 0.05s; }
+.simulador-comparar li:nth-child(3) .simulador-opcion { animation-delay: 0.1s; }
+.simulador-comparar li:nth-child(4) .simulador-opcion { animation-delay: 0.15s; }
+
+@keyframes simulador-entrada { from { opacity: 0; transform: translateY(8px); } }
+
+.simulador-opcion:hover { border-color: var(--paypal-blue-primary); transform: translateY(-3px); }
+
+.simulador-opcion[aria-pressed="true"] {
+    border-color: var(--paypal-blue-primary);
+    box-shadow: 0 10px 22px -16px var(--paypal-blue-primary);
+}
+
+.simulador-opcion:focus-visible { outline: 2px solid var(--paypal-blue-primary); outline-offset: 2px; }
+
+.simulador-opcion-plazo {
+    border-radius: 999px;
+    background: var(--paypal-gray-bg);
+    padding: 0.125rem 0.625rem;
+    color: var(--paypal-blue-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.simulador-opcion[aria-pressed="true"] .simulador-opcion-plazo {
+    background: var(--paypal-blue-primary);
+    color: var(--paypal-white);
+}
+
+.simulador-opcion-cuota {
+    margin-top: 0.375rem;
+    white-space: nowrap;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.simulador-opcion-detalle { color: var(--paypal-gray-muted); font-size: 0.75rem; }
+
+/* Barra: qué parte del total son intereses (--intereses lo pone simulador.js) */
+.simulador-opcion-barra {
+    display: block;
+    width: 100%;
+    height: 0.375rem;
+    margin: 0.375rem 0 0.125rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--paypal-gray-bg);
+}
+
+.simulador-opcion-barra span {
+    display: block;
+    width: var(--intereses, 0%);
+    height: 100%;
+    border-radius: 999px;
+    background: var(--paypal-gold-dark);
+    transition: width 0.5s ease;
+}
+
+@media (max-width: 639px) {
+    .simulador-tipos { grid-template-columns: 1fr; }
+    .simulador-tipos span { flex-direction: row; align-items: baseline; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .simulador-hero-icono,
+    .simulador-opcion,
+    .simulador-cuota--pulso { animation: none; }
+}
+
+.simulador-opcion-cuota::after {
+    content: " /mes";
+    color: var(--paypal-gray-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+}

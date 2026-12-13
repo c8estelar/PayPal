@@ -28,6 +28,9 @@
 .dashboard-icon--piggy { --dashboard-icon-image: url("../img/cerdito.svg"); }
 .dashboard-icon--history { --dashboard-icon-image: url("../img/historial.svg"); }
 .dashboard-icon--search { --dashboard-icon-image: url("../img/buscar.svg"); }
+.dashboard-icon--wallet { --dashboard-icon-image: url("../img/billetera.svg"); }
+.dashboard-icon--simulator { --dashboard-icon-image: url("../img/simulador.svg"); }
+.dashboard-icon--services { --dashboard-icon-image: url("../img/servicios.svg"); }
 
 .dashboard-navbar {
     background: var(--paypal-blue-header);
@@ -680,7 +683,7 @@
     }
     .dashboard-navbar-links a[href$="dashboard.html"] { --nav-icon: url("../img/casa.svg"); }
     .dashboard-nav-dropdown-button { --nav-icon: url("../img/banco.svg"); }
-    .dashboard-navbar-links a[href$="quick-access"] { --nav-icon: url("../img/transferir.svg"); }
+    .dashboard-navbar-links a[href$="simulador.html"] { --nav-icon: url("../img/simulador.svg"); }
     .dashboard-navbar-links a[href$="cartera.html"] { --nav-icon: url("../img/billetera.svg"); }
     .dashboard-navbar-links a[href$="historial.html"] { --nav-icon: url("../img/historial.svg"); }
     .dashboard-navbar-links a[href*="cshelp"] { --nav-icon: url("../img/ayuda.svg"); }
@@ -1115,4 +1118,73 @@ body:has(> .dashboard-footer) > main {
     .chart-stat { display: flex; align-items: center; justify-content: space-between; }
     .chart-stat dd { margin: 0; }
     .chart-segment { display: grid; }
+}
+
+/* =========================================
+   SALDO TOTAL: desplegable "Ir a cuentas"
+   Mismo comportamiento que el desplegable "Cuenta" del navbar (hover / focus-within).
+   dashboard-accounts.js muestra solo las cuentas que el usuario tiene.
+   ========================================= */
+.dashboard-balance-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dashboard-balance-dropdown[hidden] { display: none; }
+
+.dashboard-balance-dropdown .dashboard-balance-action {
+    gap: 0.375rem;
+    border: 0;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard-balance-menu {
+    position: absolute;
+    z-index: 20;
+    top: 100%;
+    left: 0;
+    visibility: hidden;
+    padding-top: 0.5rem;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 150ms, visibility 150ms, transform 150ms;
+}
+
+.dashboard-balance-dropdown:hover .dashboard-balance-menu,
+.dashboard-balance-dropdown:focus-within .dashboard-balance-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dashboard-balance-dropdown:hover .dashboard-nav-arrow,
+.dashboard-balance-dropdown:focus-within .dashboard-nav-arrow { transform: rotate(180deg); }
+
+.dashboard-balance-menu .dashboard-nav-dropdown-list { margin: 0; list-style: none; }
+.dashboard-balance-menu .dashboard-nav-dropdown-link:hover,
+.dashboard-balance-menu .dashboard-nav-dropdown-link:focus-visible { background: var(--paypal-gray-bg); color: var(--paypal-blue-primary); }
+
+/* Acceso rápido aún no disponible (Pago de servicios) */
+.quick-action--pronto { cursor: default; }
+.quick-action--pronto .quick-action-icon { opacity: 0.6; }
+
+.quick-action-badge {
+    display: block;
+    width: fit-content;
+    margin: 0.25rem auto 0;
+    border-radius: 999px;
+    background: var(--paypal-gold);
+    padding: 0 0.375rem;
+    color: var(--paypal-blue-navy);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.1rem;
+}
+
+@media (hover: hover) {
+    .quick-action--pronto:hover .quick-action-icon { background: var(--paypal-surface-warm); }
+    .quick-action--pronto:hover > span { text-decoration: none; }
 }

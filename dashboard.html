@@ -40,7 +40,7 @@
                         </div>
                     </div>
 
-                    <a href="#dashboard-quick-access" class="dashboard-nav-link">Enviar y solicitar</a>
+                    <a href="./simulador.html" class="dashboard-nav-link">Simulador</a>
                     <a href="./cartera.html" class="dashboard-nav-link">Cartera</a>
                     <a href="./historial.html" class="dashboard-nav-link">Movimientos</a>
                     <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
@@ -70,7 +70,22 @@
                         </div>
                         <p id="dashboard-balance" class="dashboard-balance-amount" role="status">Consultando tus saldos…</p>
                         <p class="dashboard-balance-status">Saldo disponible</p>
-                        <a class="dashboard-balance-action" href="#dashboard-quick-access">Transferir</a>
+                        <div class="dashboard-balance-dropdown" data-ir-cuentas hidden>
+                            <button type="button" class="dashboard-balance-action" aria-haspopup="true">
+                                Ir a cuentas
+                                <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
+                            </button>
+                            <div class="dashboard-balance-menu">
+                                <ul class="dashboard-nav-dropdown-list">
+                                    <li data-ir-cuenta="ahorros" hidden>
+                                        <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link">Cuenta de ahorros</a>
+                                    </li>
+                                    <li data-ir-cuenta="corriente" hidden>
+                                        <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link">Cuenta corriente</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                     </section>
                     <section id="dashboard-accounts" class="dashboard-card dashboard-accounts-card" aria-labelledby="dashboard-accounts-title">
                         <h2 id="dashboard-accounts-title" class="dashboard-section-title">Mis cuentas</h2>
@@ -192,26 +207,26 @@
                 <aside class="dashboard-sidebar" aria-label="Accesos y cuentas">
                     <section id="dashboard-quick-access" aria-label="Accesos rápidos">
                         <div class="quick-actions">
-                            <button class="quick-action" type="button">
-                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--transfer"></span></span>
-                                <span>Transferir</span>
-                            </button>
-                            <button class="quick-action" type="button">
-                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--deposit"></span></span>
-                                <span>Depositar</span>
-                            </button>
-                            <button class="quick-action" type="button">
-                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--withdraw"></span></span>
-                                <span>Retirar</span>
-                            </button>
-                            <button class="quick-action" type="button">
+                            <a class="quick-action" href="./cartera.html">
+                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--wallet"></span></span>
+                                <span>Cartera</span>
+                            </a>
+                            <a class="quick-action" href="./historial.html">
                                 <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--history"></span></span>
-                                <span>Historial</span>
-                            </button>
+                                <span>Movimientos</span>
+                            </a>
                             <a class="quick-action" href="#dashboard-accounts">
                                 <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--bank"></span></span>
                                 <span>Mis cuentas</span>
                             </a>
+                            <a class="quick-action" href="./simulador.html">
+                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--simulator"></span></span>
+                                <span>Simulador</span>
+                            </a>
+                            <button class="quick-action quick-action--pronto" type="button" aria-disabled="true" title="Próximamente">
+                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--services"></span></span>
+                                <span>Pago de servicios <span class="quick-action-badge">Pronto</span></span>
+                            </button>
                         </div>
                     </section>
                     <section class="dashboard-activity-search" aria-labelledby="dashboard-activity-search-title">
