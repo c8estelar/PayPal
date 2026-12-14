@@ -55,13 +55,15 @@
             </nav>
 
             <div class="dashboard-nav-actions">
+                <button type="button" id="theme-toggle" class="dashboard-nav-icon" title="cambiar modo oscuro o claro">
+                    <span id="theme-toggle-icon">🌙</span>
+                </button>
                 <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente"
                     aria-disabled="true" class="dashboard-nav-icon">
                     <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
                 </button>
-                <button type="button" aria-label="Configuración (próximamente)" title="Próximamente"
-                    aria-disabled="true" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                <button type="button" title="Configuracion de perfil" class="dashboard-nav-icon">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"><a href="./pages/perfil.html"></a></span>
                 </button>
                 <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
                 <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú"
@@ -303,6 +305,8 @@
     </dialog>
     <!-- Comprobante de operaciones (contenido en comprobante.js) -->
     <dialog id="modal-comprobante"></dialog>
+
+    <script src="../assets/js/tema.js" defer></script>
 </body>
 
 </html>
