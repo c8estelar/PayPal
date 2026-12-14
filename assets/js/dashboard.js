@@ -4,6 +4,7 @@ import { startDashboardBalance } from "./dashboard-balance.js";
 import { indexCuentas, indexMovimientos } from "./api.js";
 import { accountTypes, formatBalance, iniciarMenuNavbar } from "./dashboard-accounts.js";
 import { tipoFaltante, abrirCuenta } from "./abrirCuenta.js";
+import { iniciarGrafica } from "./dashboard-grafica.js";
 const session = sessionStorage.getItem(SESSION_KEY);
 const abrirCuentaTarjeta = document.getElementById("abrir-cuenta")
 const abrirCuentaBoton = document.getElementById("abrir-cuenta-boton")
@@ -24,7 +25,8 @@ const descripcionPorDefecto = {
 let tipoPendiente
 
 async function mostrarMovimientos(cuentas) {
-    const movimientos = (await indexMovimientos(cuentas)).slice(0, 5)
+    const todosLosMovimientos = await indexMovimientos(cuentas)
+    const movimientos = todosLosMovimientos.slice(0, 5)
     listaMovimientos.innerHTML = ""
     movimientos.forEach((movimiento) => {
         const copia = plantillaMovimiento.content.cloneNode(true)
@@ -42,18 +44,21 @@ async function mostrarMovimientos(cuentas) {
         listaMovimientos.appendChild(copia)
     })
     estadoMovimientos.textContent = movimientos.length === 0 ? "Aún no tienes movimientos." : ""
+    return todosLosMovimientos
 }
 
 async function tarjetaAbrirCuenta(userId) {
     const cuentas = await indexCuentas("usuarioId", userId)
     if(cuentas === null) {
         estadoMovimientos.textContent = "No se pudieron cargar tus movimientos."
+        document.getElementById("chart-estado").textContent = "No se pudo cargar la gráfica."
         return
     }
     tipoPendiente = tipoFaltante(cuentas)
     abrirCuentaTarjeta.hidden = !tipoPendiente
     if(tipoPendiente) abrirCuentaTitulo.textContent = `Abre hoy mismo tu ${accountTypes.get(tipoPendiente).toLowerCase()}`
-    mostrarMovimientos(cuentas)
+    const movimientos = await mostrarMovimientos(cuentas)
+    iniciarGrafica(cuentas, movimientos)
 }
 if (!session) {
     window.location.replace("./login.html");
