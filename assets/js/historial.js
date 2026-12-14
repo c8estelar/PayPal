@@ -2,6 +2,7 @@ import { logoutAlert } from "./Alerts.js";
 import { SESSION_KEY } from "./config.js";
 import { indexCuentas, indexMovimientos } from "./api.js";
 import { accountTypes, iniciarMenuNavbar } from "./dashboard-accounts.js";
+import { mostrarComprobante } from "./comprobante.js";
 let cuentasUsuario = [];
 let transacciones = [];
 let porPagina = 10;
@@ -109,6 +110,9 @@ function pintarLista(transacciones) {
         }
         monto.textContent = `${signo}${transaccion.monto.toLocaleString("es-CO")}`;
         monto.classList.add(colorMovimiento);
+        copia.querySelector("[data-ver-comprobante]").addEventListener("click", () => {
+            mostrarComprobante(transaccion, cuentasUsuario);
+        });
 
         lista.appendChild(copia);
     });
