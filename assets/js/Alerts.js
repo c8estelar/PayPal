@@ -15,7 +15,7 @@ export const estiloPaypal = {
 };
 
 export function showValidationError(message) {
-    Swal.fire({
+    return Swal.fire({
         icon: "warning",
         title: "Revisa tus datos",
         text: message,

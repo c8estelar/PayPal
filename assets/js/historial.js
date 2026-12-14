@@ -3,6 +3,7 @@ import { SESSION_KEY } from "./config.js";
 import { indexCuentas, indexMovimientos } from "./api.js";
 import { accountTypes, iniciarMenuNavbar } from "./dashboard-accounts.js";
 import { mostrarComprobante } from "./comprobante.js";
+import { direccionMovimiento, coincideCuentaMovimiento } from "./movimientos.js";
 let cuentasUsuario = [];
 let transacciones = [];
 let porPagina = 10;
@@ -70,16 +71,17 @@ function validacionCuenta(transaccion) {
     const idCuentaPropia = validarDestino
         ? transaccion.cuentaDestinoId
         : transaccion.cuentaId;
-    return cuentasUsuario.find((cuenta) => cuenta.id === idCuentaPropia);
+    return cuentasUsuario.find((cuenta) => cuenta.tipo === filtroCuenta.value &&
+        [transaccion.cuentaId, transaccion.cuentaDestinoId].includes(cuenta.id)) ??
+        cuentasUsuario.find((cuenta) => cuenta.id === idCuentaPropia);
 }
 function pintarLista(transacciones) {
     const lista = document.getElementById("historial-lista");
     lista.innerHTML = "";
     transacciones.forEach((transaccion) => {
         const cuentaDetalle = validacionCuenta(transaccion);
-        const validarDestino = cuentasUsuario.some(
-            (cuenta) => cuenta.id === transaccion.cuentaDestinoId,
-        );
+        const cuentasVisibles = cuentasUsuario.filter((cuenta) => filtroCuenta.value === "" || cuenta.tipo === filtroCuenta.value);
+        const direccion = direccionMovimiento(transaccion, cuentasVisibles);
         const copia = molde.content.cloneNode(true);
         const fecha = new Date(transaccion.fecha);
         copia.querySelector("[data-dia]").textContent = fecha.getDate();
@@ -92,7 +94,7 @@ function pintarLista(transacciones) {
             transaccion.descripcion?.trim() ||
             descripcionPorDefecto[transaccion.tipo];
         copia.querySelector("[data-detalle]").textContent =
-            `${etiquetas[transaccion.tipo]} · ${accountTypes.get(cuentaDetalle.tipo)}`;
+            `${etiquetas[transaccion.tipo]} · ${direccion === "interno" ? "Entre tus cuentas" : accountTypes.get(cuentaDetalle.tipo)}`;
         const monto = copia.querySelector("[data-monto]");
         let signo = "";
         let colorMovimiento = "";
@@ -103,10 +105,10 @@ function pintarLista(transacciones) {
             signo = "-";
             colorMovimiento = "text-paypal-error";
         } else if (transaccion.tipo === "transferencia") {
-            signo = validarDestino ? "+" : "-";
-            colorMovimiento = validarDestino
+            signo = direccion === "interno" ? "↔ " : direccion === "entrada" ? "+" : "-";
+            colorMovimiento = direccion === "entrada"
                 ? "text-paypal-success"
-                : "text-paypal-error";
+                : direccion === "interno" ? "text-paypal-text" : "text-paypal-error";
         }
         monto.textContent = `${signo}${transaccion.monto.toLocaleString("es-CO")}`;
         monto.classList.add(colorMovimiento);
@@ -123,7 +125,6 @@ function filtrado() {
     const filtroTipoCuenta = filtroCuenta.value;
 
     const ResultadosBusqueda = transacciones.filter((transaccion) => {
-        const cuentaVerificada = validacionCuenta(transaccion).tipo;
         const coincideTexto =
             textoBuscador === "" ||
             (
@@ -137,7 +138,7 @@ function filtrado() {
             filtroTipoMovimiento === "" ||
             transaccion.tipo === filtroTipoMovimiento;
         const coincideTipoCuenta =
-            filtroTipoCuenta === "" || cuentaVerificada === filtroTipoCuenta;
+            coincideCuentaMovimiento(transaccion, cuentasUsuario, filtroTipoCuenta);
         return coincideTexto && coincideTipoCuenta && coincideTipoMovimiento;
     });
     listaFiltrada = ResultadosBusqueda;
