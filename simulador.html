@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Simulador de crédito | PayPal</title>
+        <link rel="preload" href="./assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="./assets/js/tailwind.config.js"></script>
+        <link rel="stylesheet" href="./assets/css/base.css">
+        <link rel="stylesheet" href="./assets/css/dashboard.css">
+        <link rel="stylesheet" href="./assets/css/simulador.css">
+        <script type="module" src="./assets/js/simulador.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </head>
+    <body class="dashboard-page m-0 font-body">
+        <a class="dashboard-skip-link" href="#simulador-main">Saltar al contenido</a>
+        <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
+        <header class="dashboard-navbar">
+            <div class="dashboard-navbar-inner">
+                <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+
+                <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
+                    <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
+
+                    <div class="dashboard-nav-dropdown">
+                        <button type="button" aria-haspopup="true" class="dashboard-nav-link dashboard-nav-dropdown-button">
+                            Cuenta
+                            <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
+                        </button>
+                        <div class="dashboard-nav-dropdown-menu">
+                            <ul class="dashboard-nav-dropdown-list">
+                                <li>
+                                    <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link" data-nav-cuenta="ahorros">Cuenta ahorro</a>
+                                </li>
+                                <li>
+                                    <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link" data-nav-cuenta="corriente">Cuenta corriente</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a href="./simulador.html" aria-current="page" class="dashboard-nav-link">Simulador</a>
+                    <a href="./cartera.html" class="dashboard-nav-link">Cartera</a>
+                    <a href="./historial.html" class="dashboard-nav-link">Movimientos</a>
+                    <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                </nav>
+
+                <div class="dashboard-nav-actions">
+                    <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
+                        <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" aria-label="Configuración (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
+                        <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                    <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dashboard-nav-links">
+                        <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= CONTENIDO ================= -->
+        <main id="simulador-main" tabindex="-1" class="mx-auto w-full max-w-[64rem] px-4 py-8 lg:py-10">
+            <!-- Encabezado -->
+            <section class="simulador-hero tarjeta-brillo rounded-2xl text-white" aria-labelledby="simulador-titulo">
+                <div class="relative z-10 flex items-center justify-between gap-6 p-6 sm:p-8">
+                    <div class="flex flex-col gap-2">
+                        <h1 id="simulador-titulo" class="m-0 text-2xl font-bold !text-white sm:text-3xl">Simulador de crédito</h1>
+                        <p class="m-0 max-w-md text-sm text-white/85">Mueve los valores y descubre al instante cuánto pagarías cada mes. Es solo un cálculo: no solicitas nada.</p>
+                    </div>
+                    <span class="simulador-hero-icono" aria-hidden="true"></span>
+                </div>
+            </section>
+
+            <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+                <!-- ===== Datos del crédito ===== -->
+                <form id="simulador-form" class="dashboard-card flex flex-col gap-7" novalidate>
+                    <fieldset class="m-0 border-0 p-0">
+                        <legend class="mb-3 text-sm font-semibold text-paypal-text">Tipo de crédito</legend>
+                        <div class="simulador-tipos">
+                            <label>
+                                <input type="radio" name="tipo" value="libre" class="sr-only" checked>
+                                <span><strong>Libre inversión</strong><small>Desde 24 % E.A.</small></span>
+                            </label>
+                            <label>
+                                <input type="radio" name="tipo" value="vehiculo" class="sr-only">
+                                <span><strong>Vehículo</strong><small>Desde 17 % E.A.</small></span>
+                            </label>
+                            <label>
+                                <input type="radio" name="tipo" value="vivienda" class="sr-only">
+                                <span><strong>Vivienda</strong><small>Desde 12,5 % E.A.</small></span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Cada campo: texto editable + slider sincronizados -->
+                    <div class="simulador-campo" data-campo="monto">
+                        <div class="simulador-campo-cabecera">
+                            <label for="monto-texto">¿Cuánto necesitas?</label>
+                            <div class="simulador-valor">
+                                <span aria-hidden="true">COP</span>
+                                <input type="text" id="monto-texto" inputmode="numeric" autocomplete="off">
+                            </div>
+                        </div>
+                        <input type="range" id="monto-rango" class="simulador-rango" aria-label="Monto del crédito">
+                        <div class="simulador-limites"><span data-min></span><span data-max></span></div>
+                    </div>
+
+                    <div class="simulador-campo" data-campo="plazo">
+                        <div class="simulador-campo-cabecera">
+                            <label for="plazo-texto">¿En cuántos meses?</label>
+                            <div class="simulador-valor">
+                                <input type="text" id="plazo-texto" inputmode="numeric" autocomplete="off">
+                                <span aria-hidden="true">meses</span>
+                            </div>
+                        </div>
+                        <input type="range" id="plazo-rango" class="simulador-rango" aria-label="Plazo en meses">
+                        <div class="simulador-limites"><span data-min></span><span data-max></span></div>
+                    </div>
+
+                    <div class="simulador-campo" data-campo="tasa">
+                        <div class="simulador-campo-cabecera">
+                            <label for="tasa-texto">Tasa de interés</label>
+                            <div class="simulador-valor">
+                                <input type="text" id="tasa-texto" inputmode="decimal" autocomplete="off">
+                                <span aria-hidden="true">% E.A.</span>
+                            </div>
+                        </div>
+                        <input type="range" id="tasa-rango" class="simulador-rango" aria-label="Tasa efectiva anual">
+                        <div class="simulador-limites"><span data-min></span><span data-max></span></div>
+                    </div>
+                </form>
+
+                <!-- ===== Resultado ===== -->
+                <aside class="simulador-resultado" aria-labelledby="resultado-titulo">
+                    <div class="simulador-resultado-tarjeta">
+                        <h2 id="resultado-titulo" class="m-0 text-sm font-semibold !text-white/85">Tu cuota mensual</h2>
+                        <p id="resultado-cuota" class="simulador-cuota" aria-live="polite">—</p>
+                        <p id="resultado-resumen" class="m-0 text-xs text-white/80"></p>
+                        <dl class="simulador-datos">
+                            <div><dt>Total a pagar</dt><dd id="resultado-total">—</dd></div>
+                            <div><dt>Intereses</dt><dd id="resultado-intereses">—</dd></div>
+                            <div><dt>Tasa mensual</dt><dd id="resultado-mensual">—</dd></div>
+                        </dl>
+                    </div>
+                    <p class="m-0 mt-3 px-1 text-xs leading-relaxed text-paypal-muted">
+                        Cálculo con cuota fija (sistema francés). Tasas de referencia; no incluye seguros, comisiones ni estudio de crédito.
+                    </p>
+                </aside>
+            </div>
+
+            <!-- ===== Comparar plazos ===== -->
+            <section class="mt-8" aria-labelledby="comparar-titulo">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h2 id="comparar-titulo" class="m-0 text-lg font-bold">Compara plazos</h2>
+                    <p class="m-0 text-sm text-paypal-muted">Toca una opción para aplicarla.</p>
+                </div>
+                <ul id="comparar-lista" class="simulador-comparar m-0 mt-4 list-none p-0" role="list"></ul>
+            </section>
+
+            <template id="comparar-plantilla">
+                <li>
+                    <button type="button" class="simulador-opcion" aria-pressed="false">
+                        <span class="simulador-opcion-plazo" data-plazo></span>
+                        <span class="simulador-opcion-cuota" data-cuota></span>
+                        <span class="simulador-opcion-detalle" data-total></span>
+                        <span class="simulador-opcion-barra" aria-hidden="true"><span data-barra></span></span>
+                        <span class="simulador-opcion-detalle" data-intereses></span>
+                    </button>
+                </li>
+            </template>
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="dashboard-footer">
+            <div class="dashboard-footer-inner dashboard-footer-top">
+                <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
+                    <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+                </a>
+                <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
+                    <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                    <a href="https://www.paypal.com/smarthelp/contact-us" target="_blank" rel="noopener noreferrer">Contactar</a>
+                    <a href="https://www.paypal.com/webapps/mpp/paypal-safety-and-security" target="_blank" rel="noopener noreferrer">Seguridad</a>
+                </nav>
+            </div>
+            <div class="dashboard-footer-bottom">
+                <div class="dashboard-footer-inner">
+                    <div class="dashboard-footer-meta">
+                        <p class="dashboard-footer-copyright">©1999–2026 PayPal, Inc. Todos los derechos reservados.</p>
+                        <nav class="dashboard-footer-links dashboard-footer-legal-links" aria-label="Privacidad y condiciones legales">
+                            <a href="https://www.paypal.com/privacy-center" target="_blank" rel="noopener noreferrer">Privacidad</a>
+                            <a href="https://www.paypal.com/myaccount/privacy/cookiePrefs" target="_blank" rel="noopener noreferrer">Cookies</a>
+                            <a href="https://www.paypal.com/webapps/mpp/ua/legalhub-full" target="_blank" rel="noopener noreferrer">Legal</a>
+                        </nav>
+                    </div>
+                    <p class="dashboard-footer-legal">PayPal Pte. Ltd. cuenta con licencia de la Autoridad Monetaria de Singapur como institución de pagos principal en virtud de la Ley de Servicios de Pago de 2019.</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
