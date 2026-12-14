@@ -7,6 +7,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../assets/js/tailwind.config.js"></script>
     <link rel="stylesheet" href="../assets/css/base.css">
+    <!-- Sin defer: aplica el modo oscuro antes de pintar la página -->
+    <script src="../assets/js/tema.js"></script>
     <link rel="stylesheet" href="../assets/css/dashboard.css">
     <script type="module" src="../assets/js/perfil.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -56,10 +58,6 @@
                 <button type="button" id="theme-toggle" class="dashboard-nav-icon" title="cambiar modo oscuro o claro">
                     <span id="theme-toggle-icon">🌙</span>
                 </button>
-                <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente"
-                    aria-disabled="true" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
-                </button>
                 <button type="button" class="dashboard-nav-icon">
                     <a href="./perfil.html" class="dashboard-nav-icon" aria-label="Perfil">
                         <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
@@ -103,7 +101,7 @@
 
                     <div class="flex items-center gap-4">
                         <p
-                            class="m-0 min-w-0 break-words text-2xl font-black tracking-tight text-[var(--paypal-black)] xl:text-[1.8rem]">
+                            class="m-0 min-w-0 break-words text-2xl font-black tracking-tight text-paypal-strong xl:text-[1.8rem]">
                             <span id="dashboard-user-name"></span>
                         </p>
                         <button id="edit-profile-name" data-edit-field="nombre" type="button" aria-label="Editar nombre" title="Editar nombre"
@@ -116,14 +114,14 @@
 
                 <section aria-labelledby="account-options-title" class="w-full self-start">
                     <h2 id="account-options-title"
-                        class="mb-4 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
+                        class="mb-4 text-2xl font-bold text-paypal-strong sm:text-3xl">
                         Opciones de cuenta
                     </h2>
                     <div class="space-y-4 rounded-[1.75rem] bg-[var(--paypal-white)] p-4 sm:p-5">
                         <label class="relative block rounded-xl border border-[var(--paypal-gray-border)] px-3 py-2">
                             <span class="block text-sm text-[var(--paypal-gray-muted)]">Idioma <img src="../assets/img/arrowDown.svg" alt="flecha down" class="h-4 w-3 mx-2 ml-auto"></span>
                             <select id="profile-language"
-                                class="w-full appearance-none bg-transparent pr-8 text-base text-[var(--paypal-black)] focus:outline-none">
+                                class="w-full appearance-none bg-transparent pr-8 text-base text-paypal-strong focus:outline-none">
                                 <option value="es">Español</option>
                                 <option value="en">English</option>
                             </select>
@@ -133,7 +131,7 @@
                         <label class="relative block rounded-xl border border-[var(--paypal-gray-border)] px-3 py-2">
                             <span class="block text-sm text-[var(--paypal-gray-muted)]">Zona horaria <img src="../assets/img/arrowDown.svg" alt="flecha down" class="h-4 w-3 mx-2 ml-auto"></span>
                             <select id="profile-time-zone"
-                                class="w-full appearance-none bg-transparent pr-8 text-base text-[var(--paypal-black)] focus:outline-none">
+                                class="w-full appearance-none bg-transparent pr-8 text-base text-paypal-strong focus:outline-none">
                                 <option value="America/Los_Angeles">(GMT-08:00) hora del Pacífico (Los Ángeles)</option>
                                 <option value="America/Bogota">(GMT-05:00) hora de Colombia</option>
                             </select>
@@ -143,17 +141,17 @@
                             <div class="flex items-center justify-between gap-4">
                                 <div>
                                     <dt class="text-sm text-[var(--paypal-gray-muted)]">Nacionalidad</dt>
-                                    <dd id="profile-nationality" class="m-0 mt-1 text-base text-[var(--paypal-black)]">Cargando…</dd>
+                                    <dd id="profile-nationality" class="m-0 mt-1 text-base text-paypal-strong">Cargando…</dd>
                                 </div>
                             </div>
                             <div>
                                 <dt class="text-sm text-[var(--paypal-gray-muted)]">ID de usuario</dt>
-                                <dd id="profile-user-id" class="m-0 mt-1 break-all text-base text-[var(--paypal-black)]">Cargando…</dd>
+                                <dd id="profile-user-id" class="m-0 mt-1 break-all text-base text-paypal-strong">Cargando…</dd>
                             </div>
                             <div class="flex items-end justify-between gap-4">
                                 <div>
                                     <dt class="text-sm text-[var(--paypal-gray-muted)]">Identificación nacional</dt>
-                                    <dd id="profile-document" class="m-0 mt-1 text-base text-[var(--paypal-black)]">Cargando…</dd>
+                                    <dd id="profile-document" class="m-0 mt-1 text-base text-paypal-strong">Cargando…</dd>
                                 </div>
                                 <button id="edit-profile-document" data-edit-field="documento" type="button" aria-label="Editar identificación nacional"
                                     title="Editar identificación nacional"
@@ -164,7 +162,7 @@
                             <div class="flex items-end justify-between gap-4">
                                 <div>
                                     <dt class="text-sm text-[var(--paypal-gray-muted)]">Fecha de nacimiento</dt>
-                                    <dd id="profile-birth-date" class="m-0 mt-1 text-base text-[var(--paypal-black)]">Cargando…</dd>
+                                    <dd id="profile-birth-date" class="m-0 mt-1 text-base text-paypal-strong">Cargando…</dd>
                                 </div>
                                 <button id="edit-profile-birth-date" data-edit-field="fechaNacimiento" type="button" aria-label="Editar fecha de nacimiento"
                                     title="Editar fecha de nacimiento"
@@ -175,7 +173,7 @@
                         </dl>
 
                         <button id="change-password" type="button"
-                            class="flex min-h-24 w-full items-center gap-4 rounded-2xl border border-[var(--paypal-gray-border)] px-6 py-5 text-left text-base text-[var(--paypal-black)] transition-colors hover:bg-[var(--paypal-gray-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--paypal-blue-primary)]">
+                            class="flex min-h-24 w-full items-center gap-4 rounded-2xl border border-[var(--paypal-gray-border)] px-6 py-5 text-left text-base text-paypal-strong transition-colors hover:bg-[var(--paypal-gray-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--paypal-blue-primary)]">
                             <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6 shrink-0" fill="none"
                                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -193,7 +191,7 @@
             <div aria-label="Datos de contacto" class="order-2 space-y-8 xl:col-start-2 xl:row-start-1">
                 <section aria-labelledby="emails-title">
                     <div class="mb-6 flex items-center justify-between gap-4">
-                        <h2 id="emails-title" class="m-0 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
+                        <h2 id="emails-title" class="m-0 text-2xl font-bold text-paypal-strong sm:text-3xl">
                             Correos electrónicos
                         </h2>
                         
@@ -204,7 +202,7 @@
                             <span class="rounded-full bg-[var(--paypal-gray-border)] px-1.5 py-0.5 text-sm font-semibold">
                                 Principal
                             </span>
-                            <p id="profile-email" class="m-0 mt-1 truncate text-base text-[var(--paypal-black)]">Cargando correo…</p>
+                            <p id="profile-email" class="m-0 mt-1 truncate text-base text-paypal-strong">Cargando correo…</p>
                         </div>
                         <button id="edit-profile-email" data-edit-field="email" type="button" aria-label="Editar correo electrónico"
                             title="Editar correo electrónico"
@@ -216,7 +214,7 @@
 
                 <section aria-labelledby="phones-title">
                     <div class="mb-6 flex items-center justify-between gap-4">
-                        <h2 id="phones-title" class="m-0 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
+                        <h2 id="phones-title" class="m-0 text-2xl font-bold text-paypal-strong sm:text-3xl">
                             Números de teléfono
                         </h2>
                         
@@ -227,7 +225,7 @@
                             <span class="rounded-full bg-[var(--paypal-gray-border)] px-1.5 py-0.5 text-sm font-semibold">
                                 Principal
                             </span>
-                            <p id="profile-phone" class="m-0 mt-1 text-base text-[var(--paypal-black)]">Cargando teléfono…</p>
+                            <p id="profile-phone" class="m-0 mt-1 text-base text-paypal-strong">Cargando teléfono…</p>
                             <p class="m-0 text-sm text-[var(--paypal-gray-muted)]">Móvil</p>
                         </div>
                         <button id="edit-profile-phone" data-edit-field="telefono" type="button" aria-label="Editar teléfono"
@@ -240,7 +238,7 @@
 
                 <section aria-labelledby="profile-accounts-title">
                     <div class="mb-6 flex items-center justify-between gap-4">
-                        <h2 id="profile-accounts-title" class="m-0 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
+                        <h2 id="profile-accounts-title" class="m-0 text-2xl font-bold text-paypal-strong sm:text-3xl">
                             Cuentas
                         </h2>
                     </div>
@@ -253,11 +251,11 @@
                         <li class="flex min-w-0 items-center gap-3 py-4">
                             <img src="../assets/img/bankPerfil.svg" alt="" class="h-6 w-6 shrink-0">
                             <div class="min-w-0 flex-1">
-                                <p data-account-name class="m-0 font-semibold text-[var(--paypal-black)]"></p>
+                                <p data-account-name class="m-0 font-semibold text-paypal-strong"></p>
                                 <p data-account-number class="m-0 text-sm text-[var(--paypal-gray-muted)]"></p>
                                 <p data-account-created class="m-0 text-xs text-[var(--paypal-gray-muted)]"></p>
                             </div>
-                            <p data-account-balance class="m-0 shrink-0 text-right text-sm font-semibold text-[var(--paypal-black)]"></p>
+                            <p data-account-balance class="m-0 shrink-0 text-right text-sm font-semibold text-paypal-strong"></p>
                             <button type="button" data-edit-account aria-label="Editar cuenta" title="Editar cuenta"
                                 class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--paypal-gray-bg)]">
                                 <img src="../assets/img/pencilPerfil.svg" alt="" class="h-5 w-5">
@@ -303,7 +301,6 @@
         </div>
     </footer>
     
-    <script src="../assets/js/tema.js" defer></script>
 </body>
 
 </html>

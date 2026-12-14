@@ -256,6 +256,22 @@ function actualizar() {
     grafica.update();
 }
 
+// Chart.js guarda los colores como texto, así que al cambiar de tema
+// se vuelve a crear la gráfica para que lea las variables nuevas.
+function redibujarConTema() {
+    if (!grafica) return;
+    grafica.destroy();
+    crearGrafica(gruposActuales);
+    // Respeta las series que el usuario ocultó con la leyenda
+    botonesLeyenda.forEach((boton) => {
+        const visible = boton.getAttribute("aria-pressed") !== "false";
+        grafica.setDatasetVisibility(Number(boton.dataset.serie), visible);
+    });
+    grafica.update("none");
+}
+
+document.addEventListener("tema-cambiado", redibujarConTema);
+
 export function iniciarGrafica(cuentas, listaMovimientos) {
     if (typeof Chart === "undefined") {
         estado.textContent = "No se pudo cargar la gráfica.";

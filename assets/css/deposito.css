@@ -19,7 +19,7 @@
     padding: 0;
     font-family: var(--paypal-font-display);
     font-size: 1.5rem;
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
 }
 
 /* Contenedor de los campos: en columna y con espacio entre ellos */
@@ -38,7 +38,7 @@
     margin-bottom: 6px;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
 }
 
 /* "monto" → "Monto" */
@@ -72,7 +72,7 @@
     font-family: var(--paypal-font-display);
     font-size: 2.5rem;
     font-weight: 700;
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
     -moz-appearance: textfield;
     appearance: textfield;
 }
@@ -129,7 +129,7 @@
     background-color: var(--paypal-blue-primary);
     font-size: 1rem;
     font-weight: 600;
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
     transition: background-color 0.2s ease;
 }
 

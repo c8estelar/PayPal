@@ -43,13 +43,13 @@ export async function pedirDatosDeposito() {
         customClass: {
             popup: "!rounded-2xl !p-6 font-body",
             image: "!mb-0 !mt-2 rounded-full bg-paypal-background p-3",
-            title: "!text-paypal-dark !text-2xl font-display",
+            title: "!text-paypal-heading !text-2xl font-display",
             htmlContainer: "!mx-0 !text-paypal-text !text-base",
             actions: "gap-3",
             confirmButton:
                 "rounded-full bg-paypal-primary px-6 py-2 font-semibold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
             cancelButton:
-                "rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
+                "rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-link transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
         },
         focusConfirm: false,
         didOpen: () =>{
@@ -94,13 +94,13 @@ export async function pedirDatosRetiro() {
         customClass: {
             popup: "!rounded-2xl !p-6 font-body",
             image: "!mb-0 !mt-2 rounded-full bg-paypal-background p-3",
-            title: "!text-paypal-dark !text-2xl font-display",
+            title: "!text-paypal-heading !text-2xl font-display",
             htmlContainer: "!mx-0 !text-paypal-text !text-base",
             actions: "gap-3",
             confirmButton:
                 "rounded-full bg-paypal-primary px-6 py-2 font-semibold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
             cancelButton:
-                "rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
+                "rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-link transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary",
         },
         focusConfirm: false,
         didOpen: () =>{

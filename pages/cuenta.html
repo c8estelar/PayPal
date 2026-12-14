@@ -6,22 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuenta | PayPal</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="./assets/js/tailwind.config.js"></script>
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/dashboard.css">
-    <link rel="stylesheet" href="./assets/css/comprobante.css">
+    <script src="../assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <!-- Sin defer: aplica el modo oscuro antes de pintar la página -->
+    <script src="../assets/js/tema.js"></script>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/comprobante.css">
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <script type="module" src="./assets/js/cuenta.js"></script>
+    <script type="module" src="../assets/js/cuenta.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+    <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
 </head>
 
 <body class="m-0 bg-[var(--paypal-surface-warm)] font-body text-paypal-text">
     <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
     <header class="dashboard-navbar">
         <div class="dashboard-navbar-inner">
-            <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+            <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
 
             <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
                 <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
@@ -58,13 +60,9 @@
                 <button type="button" id="theme-toggle" class="dashboard-nav-icon" title="cambiar modo oscuro o claro">
                     <span id="theme-toggle-icon">🌙</span>
                 </button>
-                <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente"
-                    aria-disabled="true" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
-                </button>
-                <button type="button" title="Configuracion de perfil" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"><a href="./pages/perfil.html"></a></span>
-                </button>
+                <a href="./perfil.html" class="dashboard-nav-icon" title="Configuración de perfil" aria-label="Configuración de perfil">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                </a>
                 <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
                 <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú"
                     aria-expanded="false" aria-controls="dashboard-nav-links">
@@ -91,20 +89,20 @@
                 <div class="mt-6 grid grid-cols-2 gap-4">
                     <button type="button" id="depositar"
                         class="operaciones flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-paypal-primary px-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img
-                            src="./assets/img/depositar.svg" alt=""
+                            src="../assets/img/depositar.svg" alt=""
                             class="h-5 w-5 shrink-0 brightness-0 invert">Depositar</button>
                     <button type="button" id="retirar"
                         class="operaciones flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-paypal-primary px-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img
-                            src="./assets/img/retirar.svg" alt=""
+                            src="../assets/img/retirar.svg" alt=""
                             class="h-5 w-5 shrink-0 brightness-0 invert">Retirar</button>
                     <button type="button"
                         class="operaciones flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-paypal-primary px-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img
-                            src="./assets/img/transferir.svg" alt=""
+                            src="../assets/img/transferir.svg" alt=""
                             class="h-5 w-5 shrink-0 brightness-0 invert"><span>Transferir<span class="hidden sm:inline">
                                 a cuenta</span></span></button>
                     <button type="button"
                         class="operaciones flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-paypal-primary px-3 text-base font-bold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary"><img
-                            src="./assets/img/envioPaypal.svg" alt=""
+                            src="../assets/img/envioPaypal.svg" alt=""
                             class="h-5 w-5 shrink-0 brightness-0 invert">Enviar</button>
                 </div>
             </section>
@@ -115,7 +113,7 @@
                 <div class="mb-3 flex items-center justify-between gap-2">
                     <h2 id="transactions-title" class="m-0 text-base font-normal text-paypal-text">Últimos movimientos
                     </h2>
-                    <a href="./historial.html" class="text-sm font-bold text-paypal-primary hover:underline">Ver
+                    <a href="./historial.html" class="text-sm font-bold text-paypal-link hover:underline">Ver
                         todo</a>
                 </div>
                 <ul id="dashboard-transaction-list"
@@ -147,16 +145,16 @@
             <nav aria-label="Cuentas" class="mb-6 flex justify-end max-lg:order-first">
                 <ol class="m-0 flex list-none items-center gap-2 p-0 text-sm text-paypal-muted">
                     <li class="flex items-center gap-1.5">
-                        <img src="./assets/img/banco.svg" alt="" class="h-4 w-4">
+                        <img src="../assets/img/banco.svg" alt="" class="h-4 w-4">
                         Cuentas
                     </li>
                     <li aria-hidden="true">/</li>
                     <li class="group relative">
                         <button type="button" aria-current="page" aria-haspopup="true"
                             class="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-paypal-text transition-colors hover:bg-paypal-background group-focus-within:bg-paypal-background">
-                            <img id="cuenta-icono" src="./assets/img/billetera.svg" alt="" class="h-4 w-4">
+                            <img id="cuenta-icono" src="../assets/img/billetera.svg" alt="" class="h-4 w-4">
                             <span id="cuenta-breadcrumb"></span>
-                            <img id="cuenta-flecha" src="./assets/img/flecha-abajo.svg" alt=""
+                            <img id="cuenta-flecha" src="../assets/img/flecha-abajo.svg" alt=""
                                 class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
                         </button>
 
@@ -166,7 +164,7 @@
                             <div class="w-64 rounded-xl bg-paypal-surface p-2 shadow-lg ring-1 ring-black/5">
                                 <a id="cuenta-alterna-link" href="#"
                                     class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-paypal-background">
-                                    <img id="cuenta-alterna-icono" src="./assets/img/billetera.svg" alt=""
+                                    <img id="cuenta-alterna-icono" src="../assets/img/billetera.svg" alt=""
                                         class="h-4 w-4 shrink-0">
                                     <span id="cuenta-alterna-nombre"
                                         class="min-w-0 flex-1 truncate text-sm text-paypal-text"></span>
@@ -183,7 +181,7 @@
                         <span id="abrir-cuenta-titulo" class="text-base font-bold"></span>
                         <span class="text-sm text-white/90">Beneficios a tan solo un click</span>
                     </span>
-                    <img src="./assets/img/iconos-Operaciones/cerditoAhorro.svg" alt="" class="h-20 w-20 shrink-0">
+                    <img src="../assets/img/iconos-Operaciones/cerditoAhorro.svg" alt="" class="h-20 w-20 shrink-0">
                 </button>
             </div>
             <h2 id="info-title" class="m-0 mb-3 text-sm font-normal text-paypal-text">Preguntas frecuentes</h2>
@@ -192,7 +190,7 @@
                     <summary
                         class="flex min-h-[7rem] cursor-pointer list-none items-end justify-between gap-4 [&::-webkit-details-marker]:hidden">
                         <p class="m-0 mx-4 my-4 text-base font-bold">¿Cómo puedo depositar?</p>
-                        <img src="./assets/img/iconos-Operaciones/depositarDinerito.svg" alt="" class="h-20 w-20">
+                        <img src="../assets/img/iconos-Operaciones/depositarDinerito.svg" alt="" class="h-20 w-20">
                     </summary>
                     <p class="m-0 px-4 pb-4 text-sm leading-relaxed text-white/90">Usa el botón «Depositar» debajo de tu
                         saldo, escribe el monto y confirma. El dinero se suma a esta cuenta y aparece en tus
@@ -202,7 +200,7 @@
                     <summary
                         class="flex min-h-[7rem] cursor-pointer list-none items-end justify-between gap-4 [&::-webkit-details-marker]:hidden">
                         <p class="m-0 mx-4 my-4 text-base font-bold">¿Dónde puedo retirar?</p>
-                        <img src="./assets/img/iconos-Operaciones/retirarManota.svg" alt="" class="h-20 w-20">
+                        <img src="../assets/img/iconos-Operaciones/retirarManota.svg" alt="" class="h-20 w-20">
                     </summary>
                     <p class="m-0 px-4 pb-4 text-sm leading-relaxed text-white/90">Desde el botón «Retirar» de esta
                         misma página. Solo puedes retirar hasta el saldo disponible de la cuenta.</p>
@@ -211,7 +209,7 @@
                     <summary
                         class="flex min-h-[7rem] cursor-pointer list-none items-end justify-between gap-4 [&::-webkit-details-marker]:hidden">
                         <p class="m-0 mx-4 my-4 text-base font-bold">¿Cómo muevo dinero entre mis cuentas?</p>
-                        <img src="./assets/img/iconos-Operaciones/transferirTarjetitas.svg" alt=""
+                        <img src="../assets/img/iconos-Operaciones/transferirTarjetitas.svg" alt=""
                             class="h-[100px] w-[100px]">
                     </summary>
                     <p class="m-0 px-4 pb-4 text-sm leading-relaxed text-white/90">Con «Transferir a cuenta» pasas
@@ -222,7 +220,7 @@
                     <summary
                         class="flex min-h-[7rem] cursor-pointer list-none items-end justify-between gap-4 [&::-webkit-details-marker]:hidden">
                         <p class="m-0 mx-4 my-4 text-base font-bold">¿Cómo envío dinero a otra persona?</p>
-                        <img src="./assets/img/iconos-Operaciones/EnviarBilletes.svg" alt=""
+                        <img src="../assets/img/iconos-Operaciones/EnviarBilletes.svg" alt=""
                             class="h-[100px] w-[100px]">
                     </summary>
                     <p class="m-0 px-4 pb-4 text-sm leading-relaxed text-white/90">Con el botón «Enviar» mandas dinero a
@@ -234,7 +232,7 @@
             <!--BOTÓN PARA BLOQUEAR / DESBLOQUEAR CUENTA-->
             <div class="mt-8 flex justify-end">
                 <button type="button" id="bloquear-cuenta" class="btn-bloquear-cuenta">
-                    <img id="icono-candado-cuenta" src="./assets/img/iconos-Operaciones/candado-bloquear.svg" alt=""
+                    <img id="icono-candado-cuenta" src="../assets/img/iconos-Operaciones/candado-bloquear.svg" alt=""
                         class="inline-block h-4 w-4 mr-1.5 align-[-2px]">
                     <span id="texto-bloquear-cuenta">Bloquear cuenta</span>
                 </button>
@@ -244,7 +242,7 @@
     <footer class="dashboard-footer">
         <div class="dashboard-footer-inner dashboard-footer-top">
             <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
-                <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+                <img src="../assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
             </a>
             <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
                 <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
@@ -276,7 +274,7 @@
     <!-- ================= MODAL CONFIRMACIÓN BLOQUEO ================= -->
     <dialog id="modal-bloquear-cuenta" aria-labelledby="modal-bloquear-titulo"
         class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-6 text-paypal-text shadow-xl backdrop:bg-black/50">
-        <h2 id="modal-bloquear-titulo" class="m-0 text-xl font-bold text-[var(--paypal-blue-dark)]">
+        <h2 id="modal-bloquear-titulo" class="m-0 text-xl font-bold text-paypal-heading">
             Confirmar bloqueo de cuenta
         </h2>
         <p class="mt-2 text-sm leading-relaxed text-[var(--paypal-gray-muted)]">
@@ -306,7 +304,6 @@
     <!-- Comprobante de operaciones (contenido en comprobante.js) -->
     <dialog id="modal-comprobante"></dialog>
 
-    <script src="../assets/js/tema.js" defer></script>
 </body>
 
 </html>

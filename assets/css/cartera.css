@@ -4,10 +4,10 @@
    COLORES PERSONALIZABLES
    Cada tarjeta guarda su color en data-color y aquí se traduce a variables.
    ========================================= */
-[data-color="marino"] { --bolsillo-color: var(--paypal-blue-dark); --bolsillo-texto: var(--paypal-white); }
-[data-color="azul"] { --bolsillo-color: var(--paypal-blue-primary); --bolsillo-texto: var(--paypal-white); }
-[data-color="cian"] { --bolsillo-color: var(--paypal-blue-light); --bolsillo-texto: var(--paypal-white); }
-[data-color="verde"] { --bolsillo-color: var(--paypal-success); --bolsillo-texto: var(--paypal-white); }
+[data-color="marino"] { --bolsillo-color: var(--paypal-blue-dark); --bolsillo-texto: var(--paypal-text-on-color); }
+[data-color="azul"] { --bolsillo-color: var(--paypal-blue-primary); --bolsillo-texto: var(--paypal-text-on-color); }
+[data-color="cian"] { --bolsillo-color: var(--paypal-blue-light); --bolsillo-texto: var(--paypal-text-on-color); }
+[data-color="verde"] { --bolsillo-color: var(--paypal-success); --bolsillo-texto: var(--paypal-text-on-color); }
 [data-color="dorado"] { --bolsillo-color: var(--paypal-gold); --bolsillo-texto: var(--paypal-blue-navy); }
 [data-color="naranja"] { --bolsillo-color: var(--paypal-warning); --bolsillo-texto: var(--paypal-blue-navy); }
 
@@ -51,8 +51,8 @@
     transition: transform 0.25s ease;
 }
 
-.cartera-tab:hover { color: var(--paypal-blue-dark); }
-.cartera-tab[aria-selected="true"] { color: var(--paypal-blue-dark); }
+.cartera-tab:hover { color: var(--paypal-text-heading); }
+.cartera-tab[aria-selected="true"] { color: var(--paypal-text-heading); }
 .cartera-tab[aria-selected="true"]::after { transform: scaleX(1); }
 
 .cartera-tab:focus-visible {
@@ -73,7 +73,7 @@
 
 .cartera-tab[aria-selected="true"] .cartera-tab-contador {
     background: var(--paypal-blue-primary);
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
 }
 
 /* =========================================
@@ -108,7 +108,7 @@
     width: 9rem;
     height: 9rem;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--paypal-white) 15%, transparent);
+    background: color-mix(in srgb, var(--paypal-text-on-color) 15%, transparent);
 }
 
 .bolsillo-tarjeta:hover {
@@ -296,7 +296,7 @@
     border-radius: 999px;
     background: transparent;
     padding: 0.5rem 0.75rem;
-    color: var(--paypal-blue-primary);
+    color: var(--paypal-text-link);
     font: inherit;
     font-size: 0.875rem;
     font-weight: 700;
@@ -308,7 +308,7 @@
 
 .meta-accion--principal {
     background: var(--paypal-blue-primary);
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
 }
 
 .meta-accion--principal:hover { background: var(--paypal-blue-navy); }
@@ -334,7 +334,7 @@
     border-radius: 1rem;
     background: transparent;
     padding: 1rem;
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -358,7 +358,7 @@
     height: 2.75rem;
     border-radius: 50%;
     background: var(--paypal-blue-primary);
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
     font-size: 1.5rem;
     line-height: 1;
     transition: transform 0.2s ease;
@@ -392,7 +392,7 @@
 
 .cartera-segmento input:checked + span {
     background: var(--paypal-white);
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
     box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
 }
 

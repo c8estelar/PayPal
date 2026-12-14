@@ -6,22 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Actividad | PayPal</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="./assets/js/tailwind.config.js"></script>
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/dashboard.css">
-    <link rel="stylesheet" href="./assets/css/comprobante.css">
+    <script src="../assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <!-- Sin defer: aplica el modo oscuro antes de pintar la página -->
+    <script src="../assets/js/tema.js"></script>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/comprobante.css">
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <script type="module" src="./assets/js/historial.js"></script>
+    <script type="module" src="../assets/js/historial.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+    <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
 </head>
 
 <body class="m-0 bg-paypal-surface font-body text-paypal-text">
     <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
     <header class="dashboard-navbar">
         <div class="dashboard-navbar-inner">
-            <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+            <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
 
             <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
                 <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
@@ -57,13 +59,9 @@
                 <button type="button" id="theme-toggle" class="dashboard-nav-icon" title="cambiar modo oscuro o claro">
                     <span id="theme-toggle-icon">🌙</span>
                 </button>
-                <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente"
-                    aria-disabled="true" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
-                </button>
-                <button type="button" title="Configuracion de perfil" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"><a href="./pages/perfil.html"></a></span>
-                </button>
+                <a href="./perfil.html" class="dashboard-nav-icon" title="Configuración de perfil" aria-label="Configuración de perfil">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                </a>
                 <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
                 <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú"
                     aria-expanded="false" aria-controls="dashboard-nav-links">
@@ -78,7 +76,7 @@
         <form id="historial-filtros" role="search" class="mb-8 flex flex-col gap-4">
             <div class="flex items-center gap-2">
                 <div class="relative flex-1">
-                    <img src="./assets/img/buscar.svg" alt=""
+                    <img src="../assets/img/buscar.svg" alt=""
                         class="pointer-events-none absolute left-6 top-1/2 h-5 w-5 -translate-y-1/2">
                     <label for="historial-buscar" class="sr-only">Buscar movimientos</label>
                     <input type="search" id="historial-buscar" name="buscar" placeholder="Buscar por descripción"
@@ -86,8 +84,8 @@
                 </div>
                 <button type="button" id="historial-toggle-filtros" aria-label="Mostrar filtros" aria-expanded="false"
                     aria-controls="historial-panel-filtros"
-                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paypal-background transition-colors hover:bg-[#e6ecf2] aria-expanded:bg-[#d1f1ff]">
-                    <img src="./assets/img/filtros.svg" alt="" class="h-5 w-5">
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paypal-background transition-colors hover:bg-[var(--paypal-surface-hover)] aria-expanded:bg-paypal-accent-soft">
+                    <img src="../assets/img/filtros.svg" alt="" class="h-5 w-5">
                 </button>
             </div>
             <div id="historial-panel-filtros" hidden>
@@ -97,24 +95,24 @@
                         <div class="relative">
                             <label for="historial-tipo" class="sr-only">Tipo de movimiento</label>
                             <select id="historial-tipo" name="tipo"
-                                class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary">
+                                class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-paypal-accent-soft pl-4 pr-10 text-sm font-semibold text-paypal-accent outline-none transition-colors hover:bg-paypal-accent-soft-hover focus-visible:ring-2 focus-visible:ring-paypal-primary">
                                 <option value="">Todos los tipos</option>
                                 <option value="deposito">Depósitos</option>
                                 <option value="retiro">Retiros</option>
                                 <option value="transferencia">Transferencias</option>
                             </select>
-                            <img src="./assets/img/flecha-abajo.svg" alt=""
+                            <img src="../assets/img/flecha-abajo.svg" alt=""
                                 class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2">
                         </div>
                         <div class="relative">
                             <label for="historial-cuenta" class="sr-only">Cuenta</label>
                             <select id="historial-cuenta" name="cuenta"
-                                class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary">
+                                class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-paypal-accent-soft pl-4 pr-10 text-sm font-semibold text-paypal-accent outline-none transition-colors hover:bg-paypal-accent-soft-hover focus-visible:ring-2 focus-visible:ring-paypal-primary">
                                 <option value="">Todas las cuentas</option>
                                 <option value="ahorros">Cuenta de ahorros</option>
                                 <option value="corriente">Cuenta corriente</option>
                             </select>
-                            <img src="./assets/img/flecha-abajo.svg" alt=""
+                            <img src="../assets/img/flecha-abajo.svg" alt=""
                                 class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2">
                         </div>
                     </div>
@@ -128,8 +126,8 @@
 
             <div id="historial-vacio" hidden>
                 <div class="flex flex-col items-center gap-1 px-6 py-16 text-center">
-                    <p class="m-0 font-display text-2xl font-normal text-paypal-navy">Sin transacciones todavía.</p>
-                    <p class="m-0 text-base text-paypal-navy">¿Desea intentarlo de nuevo con otros filtros?</p>
+                    <p class="m-0 font-display text-2xl font-normal text-paypal-accent">Sin transacciones todavía.</p>
+                    <p class="m-0 text-base text-paypal-accent">¿Desea intentarlo de nuevo con otros filtros?</p>
                 </div>
             </div>
 
@@ -139,16 +137,16 @@
             <p id="historial-pagina-info" class="m-0 text-sm text-paypal-muted"></p>
             <div class="flex items-center gap-2">
                 <button type="button" id="historial-anterior"
-                    class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-primary transition-colors hover:bg-paypal-background disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted">Anterior</button>
+                    class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-link transition-colors hover:bg-paypal-background disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted">Anterior</button>
                 <button type="button" id="historial-siguiente"
-                    class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-primary transition-colors hover:bg-paypal-background disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted">Siguiente</button>
+                    class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-link transition-colors hover:bg-paypal-background disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted">Siguiente</button>
             </div>
         </nav>
     </main>
     <footer class="dashboard-footer">
         <div class="dashboard-footer-inner dashboard-footer-top">
             <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
-                <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+                <img src="../assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
             </a>
             <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
                 <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
@@ -205,7 +203,6 @@
     <!-- Comprobante de operaciones (contenido en comprobante.js) -->
     <dialog id="modal-comprobante"></dialog>
 
-    <script src="../assets/js/tema.js" defer></script>
 </body>
 
 </html>

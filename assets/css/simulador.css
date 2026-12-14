@@ -15,7 +15,7 @@
     width: 5.5rem;
     height: 5.5rem;
     flex-shrink: 0;
-    background-color: color-mix(in srgb, var(--paypal-white) 85%, transparent);
+    background-color: color-mix(in srgb, var(--paypal-text-on-color) 85%, transparent);
     -webkit-mask: url("../img/simulador.svg") center / contain no-repeat;
     mask: url("../img/simulador.svg") center / contain no-repeat;
     animation: simulador-flotar 4s ease-in-out infinite;
@@ -62,7 +62,7 @@
     box-shadow: 0 8px 18px -12px var(--paypal-blue-primary);
 }
 
-.simulador-tipos input:checked + span strong { color: var(--paypal-blue-dark); }
+.simulador-tipos input:checked + span strong { color: var(--paypal-text-heading); }
 .simulador-tipos input:focus-visible + span { outline: 2px solid var(--paypal-blue-primary); outline-offset: 2px; }
 
 /* =========================================
@@ -188,7 +188,7 @@
     border-radius: 1.25rem;
     background: linear-gradient(160deg, var(--paypal-blue-primary), var(--paypal-blue-dark));
     padding: 1.5rem;
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
     box-shadow: 0 20px 40px -24px var(--paypal-blue-dark);
 }
 
@@ -198,7 +198,7 @@
     content: "";
     position: absolute;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--paypal-white) 10%, transparent);
+    background: color-mix(in srgb, var(--paypal-text-on-color) 10%, transparent);
     pointer-events: none;
 }
 
@@ -228,12 +228,12 @@
     flex-direction: column;
     gap: 0.625rem;
     margin: 1.25rem 0 0;
-    border-top: 1px solid color-mix(in srgb, var(--paypal-white) 25%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--paypal-text-on-color) 25%, transparent);
     padding-top: 1rem;
 }
 
 .simulador-datos > div { display: flex; justify-content: space-between; gap: 1rem; }
-.simulador-datos dt { color: color-mix(in srgb, var(--paypal-white) 80%, transparent); font-size: 0.8125rem; }
+.simulador-datos dt { color: color-mix(in srgb, var(--paypal-text-on-color) 80%, transparent); font-size: 0.8125rem; }
 .simulador-datos dd { margin: 0; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
 
 /* =========================================
@@ -282,14 +282,14 @@
     border-radius: 999px;
     background: var(--paypal-gray-bg);
     padding: 0.125rem 0.625rem;
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
     font-size: 0.75rem;
     font-weight: 700;
 }
 
 .simulador-opcion[aria-pressed="true"] .simulador-opcion-plazo {
     background: var(--paypal-blue-primary);
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
 }
 
 .simulador-opcion-cuota {
