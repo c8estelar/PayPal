@@ -28,6 +28,9 @@
 .dashboard-icon--piggy { --dashboard-icon-image: url("../img/cerdito.svg"); }
 .dashboard-icon--history { --dashboard-icon-image: url("../img/historial.svg"); }
 .dashboard-icon--search { --dashboard-icon-image: url("../img/buscar.svg"); }
+.dashboard-icon--wallet { --dashboard-icon-image: url("../img/billetera.svg"); }
+.dashboard-icon--simulator { --dashboard-icon-image: url("../img/simulador.svg"); }
+.dashboard-icon--services { --dashboard-icon-image: url("../img/servicios.svg"); }
 
 .dashboard-navbar {
     background: var(--paypal-blue-header);
@@ -680,8 +683,8 @@
     }
     .dashboard-navbar-links a[href$="dashboard.html"] { --nav-icon: url("../img/casa.svg"); }
     .dashboard-nav-dropdown-button { --nav-icon: url("../img/banco.svg"); }
-    .dashboard-navbar-links a[href$="quick-access"] { --nav-icon: url("../img/transferir.svg"); }
-    .dashboard-navbar-links a[href$="dashboard-accounts"] { --nav-icon: url("../img/billetera.svg"); }
+    .dashboard-navbar-links a[href$="simulador.html"] { --nav-icon: url("../img/simulador.svg"); }
+    .dashboard-navbar-links a[href$="cartera.html"] { --nav-icon: url("../img/billetera.svg"); }
     .dashboard-navbar-links a[href$="historial.html"] { --nav-icon: url("../img/historial.svg"); }
     .dashboard-navbar-links a[href*="cshelp"] { --nav-icon: url("../img/ayuda.svg"); }
 
@@ -728,6 +731,7 @@
     .dashboard-bank-cards { order: 3; }
     .dashboard-activity-search { order: 4; }
     #dashboard-movements { order: 5; }
+    #dashboard-chart { order: 6; }
 
     .dashboard-card,
     .dashboard-bank-cards,
@@ -902,4 +906,285 @@ body:has(> .dashboard-footer) > main {
     .dashboard-page *,
     .dashboard-page *::before,
     .dashboard-page *::after { transition: none; }
+}
+
+/* =========================================
+   GRÁFICA DE INGRESOS Y GASTOS (Chart.js)
+   Colores de las series: --paypal-blue-primary (ingresos) y --paypal-gold-dark (gastos).
+   ========================================= */
+.chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.chart-select {
+    border: 1px solid var(--paypal-gray-border);
+    border-radius: 999px;
+    background: var(--paypal-white);
+    padding: 0.375rem 2rem 0.375rem 0.875rem;
+    color: var(--paypal-text-dark);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.chart-select:focus-visible { outline: 2px solid var(--paypal-blue-primary); outline-offset: 2px; }
+
+/* Selector de periodo tipo segmento */
+.chart-segment {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+    margin-top: 1rem;
+    border-radius: 999px;
+    background: var(--paypal-gray-bg);
+    padding: 0.25rem;
+}
+
+.chart-segment button {
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    padding: 0.375rem 1rem;
+    color: var(--paypal-gray-muted);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chart-segment button:hover { color: var(--paypal-blue-dark); }
+
+.chart-segment button[aria-pressed="true"] {
+    background: var(--paypal-white);
+    color: var(--paypal-blue-dark);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+}
+
+.chart-segment button:focus-visible { outline: 2px solid var(--paypal-blue-primary); outline-offset: 1px; }
+
+/* Totales */
+.chart-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+}
+
+.chart-stat {
+    border-radius: 0.75rem;
+    background: var(--paypal-gray-bg);
+    padding: 0.75rem;
+}
+
+.chart-stat dt {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--paypal-gray-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.chart-stat dd {
+    margin: 0.25rem 0 0;
+    color: var(--paypal-text-emphasis);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.chart-stat dd.chart-neto--positivo { color: var(--paypal-success); }
+.chart-stat dd.chart-neto--negativo { color: var(--paypal-error); }
+
+.chart-swatch {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+.chart-swatch--ingresos { background: var(--paypal-blue-primary); }
+.chart-swatch--gastos { background: var(--paypal-gold-dark); }
+
+/* Leyenda interactiva */
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.chart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--paypal-gray-border-soft);
+    border-radius: 999px;
+    background: var(--paypal-white);
+    padding: 0.25rem 0.75rem;
+    color: var(--paypal-text-dark);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.chart-legend-item:hover { background: var(--paypal-surface-hover); }
+.chart-legend-item[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }
+.chart-legend-item:focus-visible { outline: 2px solid var(--paypal-blue-primary); outline-offset: 2px; }
+
+/* Lienzo */
+.chart-canvas {
+    position: relative;
+    height: 16rem;
+    margin-top: 0.75rem;
+}
+
+.chart-empty {
+    position: absolute;
+    inset: 0 0 2rem 2.5rem;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--paypal-gray-muted);
+    font-size: 0.875rem;
+    pointer-events: none;
+}
+
+/* Tabla accesible */
+.chart-table-toggle {
+    margin-top: 0.75rem;
+    border: 0;
+    background: transparent;
+    padding: 0.25rem 0;
+    color: var(--paypal-blue-primary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.chart-table-toggle:hover { text-decoration: underline; }
+.chart-table-toggle:focus-visible { outline: 2px solid var(--paypal-blue-primary); outline-offset: 2px; }
+
+.chart-table-wrap {
+    max-height: 16rem;
+    margin-top: 0.5rem;
+    overflow: auto;
+    border: 1px solid var(--paypal-gray-border-soft);
+    border-radius: 0.75rem;
+}
+
+.chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-table th,
+.chart-table td {
+    padding: 0.5rem 0.625rem;
+    border-bottom: 1px solid var(--paypal-gray-border-soft);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.chart-table th:first-child { text-align: left; }
+
+.chart-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--paypal-gray-bg);
+    color: var(--paypal-gray-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.chart-table tbody th { color: var(--paypal-text-dark); font-weight: 600; }
+.chart-table tbody tr:last-child th,
+.chart-table tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 479px) {
+    .chart-stats { grid-template-columns: 1fr; }
+    .chart-stat { display: flex; align-items: center; justify-content: space-between; }
+    .chart-stat dd { margin: 0; }
+    .chart-segment { display: grid; }
+}
+
+/* =========================================
+   SALDO TOTAL: desplegable "Ir a cuentas"
+   Mismo comportamiento que el desplegable "Cuenta" del navbar (hover / focus-within).
+   dashboard-accounts.js muestra solo las cuentas que el usuario tiene.
+   ========================================= */
+.dashboard-balance-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dashboard-balance-dropdown[hidden] { display: none; }
+
+.dashboard-balance-dropdown .dashboard-balance-action {
+    gap: 0.375rem;
+    border: 0;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard-balance-menu {
+    position: absolute;
+    z-index: 20;
+    top: 100%;
+    left: 0;
+    visibility: hidden;
+    padding-top: 0.5rem;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 150ms, visibility 150ms, transform 150ms;
+}
+
+.dashboard-balance-dropdown:hover .dashboard-balance-menu,
+.dashboard-balance-dropdown:focus-within .dashboard-balance-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dashboard-balance-dropdown:hover .dashboard-nav-arrow,
+.dashboard-balance-dropdown:focus-within .dashboard-nav-arrow { transform: rotate(180deg); }
+
+.dashboard-balance-menu .dashboard-nav-dropdown-list { margin: 0; list-style: none; }
+.dashboard-balance-menu .dashboard-nav-dropdown-link:hover,
+.dashboard-balance-menu .dashboard-nav-dropdown-link:focus-visible { background: var(--paypal-gray-bg); color: var(--paypal-blue-primary); }
+
+/* Acceso rápido aún no disponible (Pago de servicios) */
+.quick-action--pronto { cursor: default; }
+.quick-action--pronto .quick-action-icon { opacity: 0.6; }
+
+.quick-action-badge {
+    display: block;
+    width: fit-content;
+    margin: 0.25rem auto 0;
+    border-radius: 999px;
+    background: var(--paypal-gold);
+    padding: 0 0.375rem;
+    color: var(--paypal-blue-navy);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.1rem;
+}
+
+@media (hover: hover) {
+    .quick-action--pronto:hover .quick-action-icon { background: var(--paypal-surface-warm); }
+    .quick-action--pronto:hover > span { text-decoration: none; }
 }

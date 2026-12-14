@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard | PayPal</title>
+        <link rel="preload" href="./assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="./assets/js/tailwind.config.js"></script>
+        <link rel="stylesheet" href="./assets/css/base.css">
+        <link rel="stylesheet" href="./assets/css/dashboard.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+        <script type="module" src="./assets/js/dashboard.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </head>
+    <body class="dashboard-page m-0 font-body">
+        <a class="dashboard-skip-link" href="#dashboard-main">Saltar al contenido</a>
+        <header class="dashboard-navbar">
+            <div class="dashboard-navbar-inner">
+                <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+
+                <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
+                    <a href="./dashboard.html" aria-current="page" class="dashboard-nav-link">Inicio</a>
+
+                    <div class="dashboard-nav-dropdown">
+                        <button type="button" aria-haspopup="true" class="dashboard-nav-link dashboard-nav-dropdown-button">
+                            Cuenta
+                            <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
+                        </button>
+                        <div class="dashboard-nav-dropdown-menu">
+                            <ul class="dashboard-nav-dropdown-list">
+                                <li>
+                                    <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link" data-nav-cuenta="ahorros">Cuenta ahorro</a>
+                                </li>
+                                <li>
+                                    <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link" data-nav-cuenta="corriente">Cuenta corriente</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a href="./simulador.html" class="dashboard-nav-link">Simulador</a>
+                    <a href="./cartera.html" class="dashboard-nav-link">Cartera</a>
+                    <a href="./historial.html" class="dashboard-nav-link">Movimientos</a>
+                    <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                </nav>
+
+                <div class="dashboard-nav-actions">
+                    <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
+                        <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" aria-label="Configuración (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
+                        <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                    <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dashboard-nav-links">
+                        <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main id="dashboard-main" tabindex="-1" class="dashboard-content">
+            <div class="dashboard-layout">
+                <div class="dashboard-primary">
+                    <section class="dashboard-card dashboard-balance-card" aria-labelledby="dashboard-balance-title">
+                        <div class="dashboard-balance-heading">
+                            <h1 id="dashboard-balance-title" class="dashboard-section-title">Saldo total</h1>
+                            <p class="dashboard-greeting">Hola, <span id="dashboard-user-name"></span></p>
+                        </div>
+                        <p id="dashboard-balance" class="dashboard-balance-amount" role="status">Consultando tus saldos…</p>
+                        <p class="dashboard-balance-status">Saldo disponible</p>
+                        <div class="dashboard-balance-dropdown" data-ir-cuentas hidden>
+                            <button type="button" class="dashboard-balance-action" aria-haspopup="true">
+                                Ir a cuentas
+                                <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
+                            </button>
+                            <div class="dashboard-balance-menu">
+                                <ul class="dashboard-nav-dropdown-list">
+                                    <li data-ir-cuenta="ahorros" hidden>
+                                        <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link">Cuenta de ahorros</a>
+                                    </li>
+                                    <li data-ir-cuenta="corriente" hidden>
+                                        <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link">Cuenta corriente</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="dashboard-accounts" class="dashboard-card dashboard-accounts-card" aria-labelledby="dashboard-accounts-title">
+                        <h2 id="dashboard-accounts-title" class="dashboard-section-title">Mis cuentas</h2>
+                        <p id="dashboard-account-status" class="dashboard-status" role="status">Consultando tus cuentas.</p>
+                        <ul id="dashboard-account-list" class="account-grid" role="list"></ul>
+                        <div id="abrir-cuenta" class="mt-4" hidden>
+                            <button
+                                type="button"
+                                id="abrir-cuenta-boton"
+                                class="operaciones ahorro flex min-h-[7rem] w-full items-end justify-between gap-4 rounded-xl text-left text-white"
+                            >
+                                <span class="mx-4 my-4 flex flex-col gap-1">
+                                    <span id="abrir-cuenta-titulo" class="text-base font-bold"></span>
+                                    <span class="text-sm text-white/90">Beneficios a tan solo un click.</span>
+                                </span>
+                                <img src="./assets/img/iconos-Operaciones/cerditoAhorro.svg" alt="" class="h-20 w-20 shrink-0">
+                            </button>
+                        </div>
+                        <template id="dashboard-account-template">
+                            <li class="account-card">
+                                <h3 class="account-card-title" data-account-type></h3>
+                                <p class="account-card-number" data-account-number></p>
+                                <p class="account-card-balance" data-account-balance></p>
+                            </li>
+                        </template>
+                    </section>
+                    <section id="dashboard-movements" class="dashboard-card" aria-labelledby="dashboard-movements-title">
+                        <h2 id="dashboard-movements-title" class="dashboard-section-title">Últimos movimientos</h2>
+                        <ol id="dashboard-movement-list" class="movement-list" role="list"></ol>
+                        <p id="dashboard-movement-status" class="dashboard-status" role="status">Consultando tus movimientos…</p>
+                        <template id="dashboard-movement-template">
+                            <li class="movement">
+                                <span class="movement-icon" aria-hidden="true">
+                                    <span class="dashboard-icon" data-movimiento-icono></span>
+                                </span>
+                                <div class="movement-copy">
+                                    <p class="movement-name" data-movimiento-nombre></p>
+                                    <time class="movement-date" data-movimiento-fecha></time>
+                                </div>
+                                <p class="movement-amount" data-movimiento-monto></p>
+                            </li>
+                        </template>
+                    </section>
+                    <section id="dashboard-chart" class="dashboard-card chart-card" aria-labelledby="dashboard-chart-title">
+                        <div class="chart-header">
+                            <h2 id="dashboard-chart-title" class="dashboard-section-title">Ingresos y gastos</h2>
+                            <label class="sr-only" for="chart-cuenta">Cuenta</label>
+                            <select id="chart-cuenta" class="chart-select">
+                                <option value="">Todas las cuentas</option>
+                                <option value="ahorros">Cuenta de ahorros</option>
+                                <option value="corriente">Cuenta corriente</option>
+                            </select>
+                        </div>
+
+                        <div class="chart-segment" role="group" aria-label="Periodo">
+                            <button type="button" data-periodo="dias" aria-pressed="true">Días</button>
+                            <button type="button" data-periodo="semanas" aria-pressed="false">Semanas</button>
+                            <button type="button" data-periodo="mes" aria-pressed="false">Mes</button>
+                        </div>
+
+                        <dl class="chart-stats">
+                            <div class="chart-stat">
+                                <dt><span class="chart-swatch chart-swatch--ingresos" aria-hidden="true"></span>Ingresos</dt>
+                                <dd id="chart-total-ingresos">—</dd>
+                            </div>
+                            <div class="chart-stat">
+                                <dt><span class="chart-swatch chart-swatch--gastos" aria-hidden="true"></span>Gastos</dt>
+                                <dd id="chart-total-gastos">—</dd>
+                            </div>
+                            <div class="chart-stat">
+                                <dt>Balance neto</dt>
+                                <dd id="chart-total-neto">—</dd>
+                            </div>
+                        </dl>
+
+                        <div class="chart-legend" aria-label="Mostrar u ocultar series">
+                            <button type="button" class="chart-legend-item" data-serie="0" aria-pressed="true">
+                                <span class="chart-swatch chart-swatch--ingresos" aria-hidden="true"></span>Ingresos
+                            </button>
+                            <button type="button" class="chart-legend-item" data-serie="1" aria-pressed="true">
+                                <span class="chart-swatch chart-swatch--gastos" aria-hidden="true"></span>Gastos
+                            </button>
+                        </div>
+
+                        <div class="chart-canvas">
+                            <canvas id="chart-ingresos-gastos" role="img" aria-label="Gráfica de ingresos y gastos"></canvas>
+                            <p id="chart-vacio" class="chart-empty" hidden>Sin movimientos en este periodo.</p>
+                        </div>
+                        <p id="chart-estado" class="dashboard-status" role="status">Consultando tus movimientos…</p>
+
+                        <button type="button" id="chart-ver-tabla" class="chart-table-toggle" aria-expanded="false" aria-controls="chart-tabla-contenedor">
+                            Ver como tabla
+                        </button>
+                        <div id="chart-tabla-contenedor" class="chart-table-wrap" hidden>
+                            <table class="chart-table">
+                                <caption class="sr-only">Ingresos y gastos por periodo</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Periodo</th>
+                                        <th scope="col">Ingresos</th>
+                                        <th scope="col">Gastos</th>
+                                        <th scope="col">Neto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="chart-tabla-cuerpo"></tbody>
+                            </table>
+                        </div>
+                        <template id="chart-fila-template">
+                            <tr>
+                                <th scope="row" data-periodo-nombre></th>
+                                <td data-ingresos></td>
+                                <td data-gastos></td>
+                                <td data-neto></td>
+                            </tr>
+                        </template>
+                    </section>
+                </div>
+
+                <aside class="dashboard-sidebar" aria-label="Accesos y cuentas">
+                    <section id="dashboard-quick-access" aria-label="Accesos rápidos">
+                        <div class="quick-actions">
+                            <a class="quick-action" href="./cartera.html">
+                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--wallet"></span></span>
+                                <span>Cartera</span>
+                            </a>
+                            <a class="quick-action" href="./historial.html">
+                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--history"></span></span>
+                                <span>Movimientos</span>
+                            </a>
+                            <a class="quick-action" href="#dashboard-accounts">
+                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--bank"></span></span>
+                                <span>Mis cuentas</span>
+                            </a>
+                            <a class="quick-action" href="./simulador.html">
+                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--simulator"></span></span>
+                                <span>Simulador</span>
+                            </a>
+                            <button class="quick-action quick-action--pronto" type="button" aria-disabled="true" title="Próximamente">
+                                <span class="quick-action-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--services"></span></span>
+                                <span>Pago de servicios <span class="quick-action-badge">Pronto</span></span>
+                            </button>
+                        </div>
+                    </section>
+                    <section class="dashboard-activity-search" aria-labelledby="dashboard-activity-search-title">
+                        <h2 id="dashboard-activity-search-title" class="dashboard-section-title">Actividad</h2>
+                        <a class="dashboard-search-link" href="./historial.html">
+                            <span class="dashboard-search-icon" aria-hidden="true"><span class="dashboard-icon dashboard-icon--search"></span></span>
+                            <span>Ver movimientos</span>
+                        </a>
+                    </section>
+                    <section class="dashboard-bank-cards" aria-labelledby="dashboard-bank-cards-title">
+                        <h2 id="dashboard-bank-cards-title" class="dashboard-section-title">Cuentas bancarias y tarjetas</h2>
+                        <p id="bank-card-status" class="bank-card-status" role="status">Consultando tus cuentas…</p>
+                        <ul class="bank-card-shortcuts" role="list">
+                            <li>
+                                <a class="bank-card-shortcut" data-account-shortcut="ahorros" aria-disabled="true">
+                                    <span class="bank-card-icon bank-card-icon-bank" aria-hidden="true">
+                                        <span class="dashboard-icon dashboard-icon--piggy"></span>
+                                    </span>
+                                    <span class="bank-card-copy">
+                                        <span class="bank-card-name">Cuenta de ahorros</span>
+                                        <span class="bank-card-details" data-account-status>Consultando cuenta…</span>
+                                        <span class="bank-card-balance sr-only" data-account-balance></span>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="bank-card-shortcut" data-account-shortcut="corriente" aria-disabled="true">
+                                    <span class="bank-card-icon bank-card-icon-card" aria-hidden="true">
+                                        <span class="dashboard-icon dashboard-icon--withdraw"></span>
+                                    </span>
+                                    <span class="bank-card-copy">
+                                        <span class="bank-card-name">Cuenta corriente</span>
+                                        <span class="bank-card-details" data-account-status>Consultando cuenta…</span>
+                                        <span class="bank-card-balance sr-only" data-account-balance></span>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </main>
+        <footer class="dashboard-footer">
+            <div class="dashboard-footer-inner dashboard-footer-top">
+                <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
+                    <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+                </a>
+                <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
+                    <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                    <a href="https://www.paypal.com/smarthelp/contact-us" target="_blank" rel="noopener noreferrer">Contactar</a>
+                    <a href="https://www.paypal.com/webapps/mpp/paypal-safety-and-security" target="_blank" rel="noopener noreferrer">Seguridad</a>
+                </nav>
+            </div>
+            <div class="dashboard-footer-bottom">
+                <div class="dashboard-footer-inner">
+                    <div class="dashboard-footer-meta">
+                        <p class="dashboard-footer-copyright">©1999–2026 PayPal, Inc. Todos los derechos reservados.</p>
+                        <nav class="dashboard-footer-links dashboard-footer-legal-links" aria-label="Privacidad y condiciones legales">
+                            <a href="https://www.paypal.com/privacy-center" target="_blank" rel="noopener noreferrer">Privacidad</a>
+                            <a href="https://www.paypal.com/myaccount/privacy/cookiePrefs" target="_blank" rel="noopener noreferrer">Cookies</a>
+                            <a href="https://www.paypal.com/webapps/mpp/ua/legalhub-full" target="_blank" rel="noopener noreferrer">Legal</a>
+                        </nav>
+                    </div>
+                    <p class="dashboard-footer-legal">PayPal Pte. Ltd. cuenta con licencia de la Autoridad Monetaria de Singapur como institución de pagos principal en virtud de la Ley de Servicios de Pago de 2019.</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

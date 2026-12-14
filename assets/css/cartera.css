@@ -1,0 +1,496 @@
+/* Cartera: bolsillos y metas de ahorro. Colores y tipografías en base.css. */
+
+/* =========================================
+   COLORES PERSONALIZABLES
+   Cada tarjeta guarda su color en data-color y aquí se traduce a variables.
+   ========================================= */
+[data-color="marino"] { --bolsillo-color: var(--paypal-blue-dark); --bolsillo-texto: var(--paypal-white); }
+[data-color="azul"] { --bolsillo-color: var(--paypal-blue-primary); --bolsillo-texto: var(--paypal-white); }
+[data-color="cian"] { --bolsillo-color: var(--paypal-blue-light); --bolsillo-texto: var(--paypal-white); }
+[data-color="verde"] { --bolsillo-color: var(--paypal-success); --bolsillo-texto: var(--paypal-white); }
+[data-color="dorado"] { --bolsillo-color: var(--paypal-gold); --bolsillo-texto: var(--paypal-blue-navy); }
+[data-color="naranja"] { --bolsillo-color: var(--paypal-warning); --bolsillo-texto: var(--paypal-blue-navy); }
+
+/* =========================================
+   RESUMEN
+   ========================================= */
+.cartera-resumen {
+    background:
+        radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--paypal-blue-light) 55%, transparent) 0, transparent 45%),
+        linear-gradient(135deg, var(--paypal-blue-dark), var(--paypal-blue-navy));
+}
+
+/* =========================================
+   PESTAÑAS
+   ========================================= */
+.cartera-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+    background: transparent;
+    padding: 0.75rem 1rem;
+    color: var(--paypal-gray-muted);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.cartera-tab::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--paypal-blue-primary);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+.cartera-tab:hover { color: var(--paypal-blue-dark); }
+.cartera-tab[aria-selected="true"] { color: var(--paypal-blue-dark); }
+.cartera-tab[aria-selected="true"]::after { transform: scaleX(1); }
+
+.cartera-tab:focus-visible {
+    outline: 2px solid var(--paypal-blue-primary);
+    outline-offset: -2px;
+    border-radius: 0.5rem;
+}
+
+.cartera-tab-contador {
+    min-width: 1.5rem;
+    border-radius: 999px;
+    background: var(--paypal-gray-bg);
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.cartera-tab[aria-selected="true"] .cartera-tab-contador {
+    background: var(--paypal-blue-primary);
+    color: var(--paypal-white);
+}
+
+/* =========================================
+   GRILLA
+   ========================================= */
+.cartera-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+}
+
+/* =========================================
+   TARJETA BOLSILLO
+   ========================================= */
+.bolsillo-tarjeta {
+    min-height: 11rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--bolsillo-color), color-mix(in srgb, var(--bolsillo-color) 70%, var(--paypal-black)));
+    color: var(--bolsillo-texto);
+    box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--bolsillo-color) 80%, transparent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+    animation: tarjeta-entrada 0.4s ease both;
+}
+
+/* Círculo decorativo de fondo */
+.bolsillo-tarjeta::after {
+    content: "";
+    position: absolute;
+    top: -2.5rem;
+    right: -2.5rem;
+    z-index: -1;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--paypal-white) 15%, transparent);
+}
+
+.bolsillo-tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--bolsillo-color) 90%, transparent);
+}
+
+.bolsillo-tarjeta h3 { color: inherit; }
+
+.bolsillo-tarjeta--mini {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 0;
+    animation: none;
+}
+
+.bolsillo-tarjeta--mini:hover { transform: none; }
+
+.bolsillo-accion {
+    flex: 1;
+    border: 1px solid color-mix(in srgb, var(--bolsillo-texto) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bolsillo-texto) 12%, transparent);
+    padding: 0.5rem 0.75rem;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.bolsillo-accion:hover { background: color-mix(in srgb, var(--bolsillo-texto) 25%, transparent); }
+
+.bolsillo-accion:focus-visible {
+    outline: 2px solid var(--bolsillo-texto);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   MENÚ ⋯ (details)
+   ========================================= */
+.bolsillo-menu { position: relative; }
+
+.bolsillo-menu summary {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.bolsillo-menu summary::-webkit-details-marker { display: none; }
+.bolsillo-menu summary:hover,
+.bolsillo-menu[open] summary { background: color-mix(in srgb, currentColor 15%, transparent); }
+
+.bolsillo-menu-lista {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    min-width: 8rem;
+    overflow: hidden;
+    border: 1px solid var(--paypal-gray-border-soft);
+    border-radius: 0.75rem;
+    background: var(--paypal-white);
+    box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.35);
+}
+
+.bolsillo-menu-lista button {
+    border: 0;
+    background: transparent;
+    padding: 0.625rem 1rem;
+    color: var(--paypal-text-dark);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.bolsillo-menu-lista button.text-paypal-error { color: var(--paypal-error); }
+.bolsillo-menu-lista button:hover { background: var(--paypal-surface-hover); }
+
+/* La tarjeta con el menú abierto queda por encima de las vecinas */
+.bolsillo-tarjeta:has(.bolsillo-menu[open]),
+.meta-tarjeta:has(.bolsillo-menu[open]) {
+    z-index: 5;
+    overflow: visible;
+}
+
+/* =========================================
+   TARJETA META + ANILLO DE PROGRESO
+   ========================================= */
+.meta-tarjeta {
+    position: relative;
+    border: 1px solid var(--paypal-gray-border-soft);
+    border-top: 4px solid var(--bolsillo-color);
+    border-radius: 1rem;
+    background: var(--paypal-white);
+    padding: 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: tarjeta-entrada 0.4s ease both;
+}
+
+.meta-tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -18px rgb(0 0 0 / 0.35);
+}
+
+.meta-punto {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--bolsillo-color);
+}
+
+.meta-anillo {
+    position: relative;
+    width: 6.5rem;
+    height: 6.5rem;
+    flex-shrink: 0;
+}
+
+.meta-anillo svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.meta-anillo circle {
+    fill: none;
+    stroke-width: 12;
+}
+
+.meta-anillo-fondo { stroke: var(--paypal-gray-bg); }
+
+.meta-anillo-progreso {
+    stroke: var(--bolsillo-color);
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.8s ease;
+    animation: anillo-llenar 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Sin "to": anima desde vacío hasta el valor que pone cartera.js en stroke-dasharray */
+@keyframes anillo-llenar {
+    from { stroke-dasharray: 0 100; }
+}
+
+.meta-anillo-texto {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--paypal-text-dark);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.meta-cumplida {
+    width: fit-content;
+    margin: 0.25rem 0 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--paypal-success) 15%, var(--paypal-white));
+    padding: 0.125rem 0.625rem;
+    color: var(--paypal-success);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.meta-tarjeta--cumplida .meta-anillo-texto { color: var(--paypal-success); }
+
+.meta-accion {
+    flex: 1;
+    border: 1px solid var(--paypal-blue-primary);
+    border-radius: 999px;
+    background: transparent;
+    padding: 0.5rem 0.75rem;
+    color: var(--paypal-blue-primary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.meta-accion:hover { background: var(--paypal-gray-bg); }
+
+.meta-accion--principal {
+    background: var(--paypal-blue-primary);
+    color: var(--paypal-white);
+}
+
+.meta-accion--principal:hover { background: var(--paypal-blue-navy); }
+
+.meta-accion:focus-visible {
+    outline: 2px solid var(--paypal-blue-primary);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   TARJETA "NUEVO"
+   ========================================= */
+.cartera-nuevo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    width: 100%;
+    height: 100%;
+    min-height: 11rem;
+    border: 2px dashed var(--paypal-gray-border);
+    border-radius: 1rem;
+    background: transparent;
+    padding: 1rem;
+    color: var(--paypal-blue-dark);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cartera-nuevo:hover {
+    border-color: var(--paypal-blue-primary);
+    background: var(--paypal-white);
+}
+
+.cartera-nuevo:focus-visible {
+    outline: 2px solid var(--paypal-blue-primary);
+    outline-offset: 2px;
+}
+
+.cartera-nuevo-icono {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--paypal-blue-primary);
+    color: var(--paypal-white);
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.cartera-nuevo:hover .cartera-nuevo-icono { transform: rotate(90deg); }
+
+/* =========================================
+   FORMULARIO: tipo (segmento) y colores
+   ========================================= */
+.cartera-segmento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    border-radius: 999px;
+    background: var(--paypal-gray-bg);
+    padding: 0.25rem;
+}
+
+.cartera-segmento span {
+    display: block;
+    border-radius: 999px;
+    padding: 0.5rem 0.75rem;
+    color: var(--paypal-gray-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cartera-segmento input:checked + span {
+    background: var(--paypal-white);
+    color: var(--paypal-blue-dark);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+}
+
+.cartera-segmento input:focus-visible + span { outline: 2px solid var(--paypal-blue-primary); }
+
+.cartera-color { cursor: pointer; }
+
+.cartera-color input + span {
+    display: block;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--bolsillo-color);
+    box-shadow: 0 0 0 2px var(--paypal-white), 0 0 0 2px transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cartera-color:hover input + span { transform: scale(1.1); }
+
+.cartera-color input:checked + span {
+    box-shadow: 0 0 0 3px var(--paypal-white), 0 0 0 5px var(--bolsillo-color);
+}
+
+.cartera-color input:focus-visible + span { outline: 2px solid var(--paypal-blue-primary); outline-offset: 6px; }
+
+/* =========================================
+   CONFETI (celebración al completar una meta)
+   ========================================= */
+.confeti {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confeti span {
+    position: absolute;
+    top: -1rem;
+    width: 0.625rem;
+    height: 1rem;
+    border-radius: 2px;
+    background: var(--paypal-blue-primary);
+    animation: confeti-caer 2.8s cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
+}
+
+.confeti span:nth-child(4n + 1) { background: var(--paypal-gold); }
+.confeti span:nth-child(4n + 2) { background: var(--paypal-blue-light); }
+.confeti span:nth-child(4n + 3) { background: var(--paypal-success); border-radius: 50%; width: 0.75rem; height: 0.75rem; }
+.confeti span:nth-child(5n) { background: var(--paypal-blue-dark); }
+
+.confeti span:nth-child(1) { left: 4%; animation-delay: 0s; }
+.confeti span:nth-child(2) { left: 9%; animation-delay: 0.3s; }
+.confeti span:nth-child(3) { left: 13%; animation-delay: 0.1s; }
+.confeti span:nth-child(4) { left: 18%; animation-delay: 0.5s; }
+.confeti span:nth-child(5) { left: 22%; animation-delay: 0.2s; }
+.confeti span:nth-child(6) { left: 27%; animation-delay: 0.6s; }
+.confeti span:nth-child(7) { left: 31%; animation-delay: 0.05s; }
+.confeti span:nth-child(8) { left: 36%; animation-delay: 0.4s; }
+.confeti span:nth-child(9) { left: 40%; animation-delay: 0.15s; }
+.confeti span:nth-child(10) { left: 45%; animation-delay: 0.55s; }
+.confeti span:nth-child(11) { left: 49%; animation-delay: 0.25s; }
+.confeti span:nth-child(12) { left: 53%; animation-delay: 0.7s; }
+.confeti span:nth-child(13) { left: 57%; animation-delay: 0.1s; }
+.confeti span:nth-child(14) { left: 61%; animation-delay: 0.45s; }
+.confeti span:nth-child(15) { left: 65%; animation-delay: 0.2s; }
+.confeti span:nth-child(16) { left: 69%; animation-delay: 0.65s; }
+.confeti span:nth-child(17) { left: 73%; animation-delay: 0s; }
+.confeti span:nth-child(18) { left: 77%; animation-delay: 0.35s; }
+.confeti span:nth-child(19) { left: 81%; animation-delay: 0.15s; }
+.confeti span:nth-child(20) { left: 85%; animation-delay: 0.5s; }
+.confeti span:nth-child(21) { left: 88%; animation-delay: 0.3s; }
+.confeti span:nth-child(22) { left: 92%; animation-delay: 0.6s; }
+.confeti span:nth-child(23) { left: 95%; animation-delay: 0.1s; }
+.confeti span:nth-child(24) { left: 98%; animation-delay: 0.4s; }
+
+.confeti span:nth-child(odd) { animation-name: confeti-caer-izquierda; }
+
+@keyframes confeti-caer {
+    0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+    100% { transform: translate(3rem, 105vh) rotate(720deg); opacity: 0.6; }
+}
+
+@keyframes confeti-caer-izquierda {
+    0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+    100% { transform: translate(-3rem, 105vh) rotate(-540deg); opacity: 0.6; }
+}
+
+@keyframes tarjeta-entrada {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+/* =========================================
+   MOVIMIENTO REDUCIDO
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+    .bolsillo-tarjeta,
+    .meta-tarjeta,
+    .meta-anillo-progreso { animation: none; transition: none; }
+    .confeti { display: none; }
+}

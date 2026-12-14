@@ -18,9 +18,20 @@
       "nombreCuenta": "Cuenta de Ahorros",
       "numeroCuenta": 5,
       "moneda": "COP",
-      "saldo": 1980000,
+      "saldo": 2000000,
       "estado": "activa",
       "fechaCreacion": "2026-12-12T06:32:56.340Z"
+    },
+    {
+      "id": "w1VWzTxh7hA",
+      "usuarioId": "VhIC3NZwowI",
+      "tipo": "corriente",
+      "nombreCuenta": "Cuenta corriente",
+      "numeroCuenta": 3,
+      "moneda": "COP",
+      "saldo": 0,
+      "estado": "activa",
+      "fechaCreacion": "2026-12-14T02:54:54.829Z"
     }
   ],
   "transacciones": [
@@ -83,7 +94,19 @@
       "estado": "completada",
       "descripcion": "estoy probando mi cuenta corriente",
       "id": "PrfBSYwqCUQ"
+    },
+    {
+      "cuentaId": "sQG60HPWQ2c",
+      "cuentaDestinoId": "sQG60HPWQ2c",
+      "tipo": "deposito",
+      "monto": 20000,
+      "moneda": "COP",
+      "fecha": "2026-12-14T02:35:47.141Z",
+      "estado": "completada",
+      "descripcion": "",
+      "id": "STLw_LMyfv8"
     }
   ],
+  "bolsillos": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

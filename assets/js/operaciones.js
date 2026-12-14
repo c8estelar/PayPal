@@ -1,8 +1,9 @@
-import { showValidationError, confirmAlert,confirmAlertRetiro,  successMovement } from "./Alerts.js";
+import { showValidationError, confirmAlert,confirmAlertRetiro } from "./Alerts.js";
 import { actualizarSaldo, crearTransaccion } from "./api.js";
 import { accountTypes } from "./dashboard-accounts.js";
+import { mostrarComprobante } from "./comprobante.js";
 
-function formatearMonto(inputMonto){
+export function formatearMonto(inputMonto){
     let montoNormalizado = inputMonto.value.replace(/\D/g, "")
     if(montoNormalizado === ""){
         inputMonto.value= ""
@@ -147,7 +148,7 @@ export async function retirarSaldo(cuentaActual) {
     const transaccion = armarRetiro(cuentaActual.id,datos.monto, cuentaActual.moneda ,fechaRetiro)
     const Enviartransaccion = await crearTransaccion(transaccion)
     if (Enviartransaccion === null) return showValidationError("no se pudo realizar la transaccion")
-    successMovement()
+    mostrarComprobante(Enviartransaccion, [cuentaActualizada], true)
     return cuentaActualizada
 }
 function armarDeposito(cuentaId,monto, moneda,  fecha, descripcion){
@@ -180,6 +181,6 @@ export async function depositarSaldo(cuentaActual) {
     const transaccion = armarDeposito(cuentaActual.id,datos.monto, cuentaActual.moneda ,fechaDeposito,datos.descripcion)
     const Enviartransaccion = await crearTransaccion(transaccion)
     if (Enviartransaccion === null) return showValidationError("no se pudo realizar la transaccion")
-    successMovement()
+    mostrarComprobante(Enviartransaccion, [cuentaActualizada], true)
     return cuentaActualizada
 }

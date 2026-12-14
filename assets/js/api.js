@@ -214,3 +214,82 @@ export async function indexMovimientos(cuentas) {
 
     return listaOrdenada.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
 }
+export async function actualizarEstado(id, nuevoEstado) {
+    try {
+        const res = await fetch(`${API_URL}${endpoints.cuentas}/${id}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                estado: nuevoEstado,
+            }),
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error("Error en PATCH:", error);
+        return null;
+    }
+}
+export async function indexBolsillos(campo, valor) {
+    try {
+        const res = await fetch(
+            `${API_URL}${endpoints.bolsillos}?${campo}=${encodeURIComponent(valor)}`,
+            { cache: "no-store" },
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error("Error al indexar: ", error);
+        return null;
+    }
+}
+export async function crearBolsillo(bolsillo) {
+    try {
+        const res = await fetch(`${API_URL}${endpoints.bolsillos}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(bolsillo),
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error("Error en POST:", error);
+        return null;
+    }
+}
+export async function actualizarBolsillo(id, cambios) {
+    try {
+        const res = await fetch(`${API_URL}${endpoints.bolsillos}/${id}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(cambios),
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error("Error en PATCH:", error);
+        return null;
+    }
+}
+export async function borrarBolsillo(id) {
+    try {
+        const res = await fetch(`${API_URL}${endpoints.bolsillos}/${id}`, {
+            method: "DELETE",
+        });
+        if (!res.ok) return false;
+        return true;
+    } catch (error) {
+        console.error("Error en DELETE:", error);
+        return false;
+    }
+}

@@ -22,6 +22,8 @@ const status = document.getElementById("dashboard-account-status");
 const bankCardStatus = document.getElementById("bank-card-status");
 const bankCardShortcuts = document.querySelectorAll("[data-account-shortcut]");
 const navbarCuentas = document.querySelectorAll("[data-nav-cuenta]");
+const irCuentas = document.querySelector("[data-ir-cuentas]");
+const irCuentasOpciones = document.querySelectorAll("[data-ir-cuenta]");
 let previousState = "";
 
 // Menú hamburguesa de la navbar (solo se ve en celular, ver dashboard.css).
@@ -71,6 +73,16 @@ export function renderNavCuentas(cuentas) {
     });
 }
 
+// Desplegable "Ir a cuentas" del saldo total: solo muestra las cuentas que el usuario tiene
+function renderIrCuentas(cuentas) {
+    if (!irCuentas) return;
+    if (!cuentas) return;
+    irCuentasOpciones.forEach((opcion) => {
+        opcion.hidden = !cuentas.some((cuenta) => cuenta.tipo === opcion.dataset.irCuenta);
+    });
+    irCuentas.hidden = cuentas.length === 0;
+}
+
 function renderBankCardShortcuts(accounts) {
     const accountsFailedToLoad = accounts == null;
     const missingTypes = [];
@@ -115,6 +127,7 @@ export function renderAccounts(accounts, userId) {
     const ownAccounts = accounts?.filter((account) => String(account.usuarioId) === String(userId));
     renderBankCardShortcuts(ownAccounts);
     renderNavCuentas(ownAccounts);
+    renderIrCuentas(ownAccounts);
     const cards = ownAccounts?.map(({ tipo, numeroCuenta, saldo, moneda }) => ({
         type: accountTypes.get(tipo) ?? "Tipo de cuenta no disponible",
         number: formatAccountNumber(numeroCuenta),
