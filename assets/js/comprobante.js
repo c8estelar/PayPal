@@ -1,6 +1,7 @@
 import { accountTypes, formatBalance } from "./dashboard-accounts.js";
+import { direccionMovimiento } from "./movimientos.js";
 
-// Comprobante de una operación (depósito, retiro y más adelante transferencia/envío).
+// Comprobante de depósitos, retiros y transferencias.
 // La página solo necesita <dialog id="modal-comprobante"></dialog> y los CDN de jsPDF y SheetJS.
 // El esqueleto no lleva datos del usuario: los datos se escriben siempre con textContent.
 const esqueleto = `
@@ -52,26 +53,26 @@ function nombreCuenta(cuenta) {
 }
 
 // Arma los datos del comprobante desde la transacción y las cuentas del usuario
-function armarDatos(transaccion, cuentas) {
+export function armarDatos(transaccion, cuentas) {
     const propia = (id) => cuentas.find((cuenta) => cuenta.id === id);
-    const entra =
-        transaccion.tipo === "deposito" ||
-        (transaccion.tipo !== "retiro" && Boolean(propia(transaccion.cuentaDestinoId)));
+    const direccion = direccionMovimiento(transaccion, cuentas);
+    const entra = direccion === "entrada";
     const fecha = new Date(transaccion.fecha);
     const cuentaPrincipal = propia(entra ? transaccion.cuentaDestinoId ?? transaccion.cuentaId : transaccion.cuentaId);
     const esTransferencia = transaccion.tipo === "transferencia" || transaccion.tipo === "envio";
     return {
         id: transaccion.id,
+        referencia: transaccion.referencia ?? transaccion.id,
         clave: transaccion.tipo,
         tipo: etiquetas[transaccion.tipo] ?? "Movimiento",
         entra: entra,
         monto: transaccion.monto,
         moneda: transaccion.moneda,
-        montoTexto: `${entra ? "+" : "−"} ${formatBalance(transaccion.monto, transaccion.moneda)}`,
+        montoTexto: `${direccion === "interno" ? "" : entra ? "+ " : "− "}${formatBalance(transaccion.monto, transaccion.moneda)}`,
         estado: transaccion.estado === "completada" ? "Completada" : transaccion.estado ?? "Completada",
-        cuenta: nombreCuenta(cuentaPrincipal),
-        cuentaTitulo: esTransferencia ? (entra ? "Recibida en" : "Cuenta origen") : "Cuenta",
-        destino: esTransferencia && !entra ? nombreCuenta(propia(transaccion.cuentaDestinoId)) ?? "" : "",
+        cuenta: nombreCuenta(esTransferencia ? propia(transaccion.cuentaId) ?? transaccion.cuentaOrigen : cuentaPrincipal),
+        cuentaTitulo: esTransferencia ? "Cuenta origen" : "Cuenta",
+        destino: esTransferencia ? nombreCuenta(propia(transaccion.cuentaDestinoId) ?? transaccion.cuentaDestino) : "",
         fecha: fecha.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }),
         hora: fecha.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }),
         descripcion: transaccion.descripcion?.trim() ?? "",
@@ -80,7 +81,7 @@ function armarDatos(transaccion, cuentas) {
 
 function pintar(datos, nuevo) {
     const q = (selector) => modal.querySelector(selector);
-    q("[data-c-titulo]").textContent = nuevo ? `${datos.tipo} exitoso` : `Comprobante de ${datos.tipo.toLowerCase()}`;
+    q("[data-c-titulo]").textContent = nuevo ? (datos.clave === "transferencia" ? "Transferencia exitosa" : `${datos.tipo} exitoso`) : `Comprobante de ${datos.tipo.toLowerCase()}`;
     q("[data-c-monto]").textContent = datos.montoTexto;
     q("[data-c-estado]").textContent = datos.estado;
     q("[data-c-tipo]").textContent = datos.tipo;
@@ -92,7 +93,7 @@ function pintar(datos, nuevo) {
     q("[data-c-hora]").textContent = datos.hora;
     q("[data-c-fila-descripcion]").hidden = datos.descripcion === "";
     q("[data-c-descripcion]").textContent = datos.descripcion;
-    q("[data-c-referencia]").textContent = datos.id;
+    q("[data-c-referencia]").textContent = datos.referencia;
     q(".comprobante").classList.toggle("comprobante--nuevo", nuevo);
     q(".comprobante").classList.toggle("comprobante--entra", datos.entra);
 }
@@ -106,7 +107,7 @@ function filasDetalle(datos) {
     if (datos.destino) filas.push(["Cuenta destino", datos.destino]);
     filas.push(["Fecha", datos.fecha], ["Hora", datos.hora]);
     if (datos.descripcion) filas.push(["Descripción", datos.descripcion]);
-    filas.push(["Estado", datos.estado], ["Referencia", datos.id]);
+    filas.push(["Estado", datos.estado], ["Referencia", datos.referencia]);
     return filas;
 }
 
@@ -190,7 +191,7 @@ function exportarPdf(datos) {
 function exportarHoja(datos, formato) {
     const filas = [
         ["Campo", "Valor"],
-        ["Monto", datos.entra ? datos.monto : -datos.monto],
+        ["Monto", datos.montoTexto.startsWith("−") ? -datos.monto : datos.monto],
         ["Moneda", datos.moneda],
         ...filasDetalle(datos),
     ];
