@@ -23,6 +23,7 @@
      ========================================= */
     --paypal-gold: #ffc439; /* Amarillo dorado (Botón oficial de PayPal Checkout) */
     --paypal-gold-hover: #f2ba36; /* Amarillo hover para botones */
+    --paypal-gold-dark: #d99a00; /* Dorado oscuro (serie "Gastos" de la gráfica) */
     --paypal-black: #000000; /* Negro puro (Texto sobre botones dorados) */
 
     /* =========================================
