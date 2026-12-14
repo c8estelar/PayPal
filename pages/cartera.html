@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cartera | PayPal</title>
-    <link rel="preload" href="./assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+    <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="./assets/js/tailwind.config.js"></script>
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/dashboard.css">
-    <link rel="stylesheet" href="./assets/css/cartera.css">
-    <script type="module" src="./assets/js/cartera.js"></script>
+    <script src="../assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/cartera.css">
+    <script type="module" src="../assets/js/cartera.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
@@ -21,7 +21,7 @@
     <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
     <header class="dashboard-navbar">
         <div class="dashboard-navbar-inner">
-            <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+            <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
 
             <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
                 <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
@@ -62,7 +62,7 @@
                     <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
                 </button>
                 <button type="button" title="Configuracion de perfil" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"><a href="./pages/perfil.html"></a></span>
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"><a href="./perfil.html"></a></span>
                 </button>
                 <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
                 <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú"
@@ -84,7 +84,7 @@
                     <p id="cartera-conteo" class="m-0 mt-1 text-sm text-white/80"></p>
                 </div>
                 <div class="flex items-center gap-4">
-                    <img src="./assets/img/iconos-Operaciones/cerditoAhorroAnimated.svg" alt=""
+                    <img src="../assets/img/iconos-Operaciones/cerditoAhorroAnimated.svg" alt=""
                         class="hidden h-24 w-24 sm:block">
                     <button type="button" id="cartera-crear"
                         class="flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 font-bold text-paypal-dark transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
@@ -209,7 +209,7 @@
     <footer class="dashboard-footer">
         <div class="dashboard-footer-inner dashboard-footer-top">
             <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
-                <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+                <img src="../assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
             </a>
             <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
                 <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>

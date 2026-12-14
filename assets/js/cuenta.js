@@ -47,8 +47,8 @@ const iconosCuenta = {
     ahorros: "../assets/img/cerdito.svg",
     corriente: "../assets/img/billetera.svg",
 };
-const CANDADO_BLOQUEAR_SRC = "./assets/img/iconos-Operaciones/candado-bloquear.svg";
-const CANDADO_DESBLOQUEAR_SRC = "./assets/img/iconos-Operaciones/candado-desbloquear.svg";
+const CANDADO_BLOQUEAR_SRC = "../assets/img/iconos-Operaciones/candado-bloquear.svg";
+const CANDADO_DESBLOQUEAR_SRC = "../assets/img/iconos-Operaciones/candado-desbloquear.svg";
 let cuentaActual;
 let tipoPendiente;
 async function mostrarCuenta() {
