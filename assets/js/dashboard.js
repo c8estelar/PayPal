@@ -5,6 +5,7 @@ import { indexCuentas, indexMovimientos } from "./api.js";
 import { accountTypes, formatBalance, iniciarMenuNavbar } from "./dashboard-accounts.js";
 import { tipoFaltante, abrirCuenta } from "./abrirCuenta.js";
 import { iniciarGrafica } from "./dashboard-grafica.js";
+import { direccionMovimiento } from "./movimientos.js";
 const session = sessionStorage.getItem(SESSION_KEY);
 const abrirCuentaTarjeta = document.getElementById("abrir-cuenta")
 const abrirCuentaBoton = document.getElementById("abrir-cuenta-boton")
@@ -30,8 +31,8 @@ async function mostrarMovimientos(cuentas) {
     listaMovimientos.innerHTML = ""
     movimientos.forEach((movimiento) => {
         const copia = plantillaMovimiento.content.cloneNode(true)
-        const entra = movimiento.tipo === "deposito" ||
-            cuentas.some((cuenta) => cuenta.id === movimiento.cuentaDestinoId)
+        const direccion = direccionMovimiento(movimiento, cuentas)
+        const entra = direccion === "entrada"
         copia.querySelector("[data-movimiento-icono]").classList.add(iconosMovimiento[movimiento.tipo])
         copia.querySelector("[data-movimiento-nombre]").textContent =
             movimiento.descripcion?.trim() || descripcionPorDefecto[movimiento.tipo]
@@ -39,7 +40,7 @@ async function mostrarMovimientos(cuentas) {
         fecha.dateTime = movimiento.fecha
         fecha.textContent = new Date(movimiento.fecha).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" })
         const monto = copia.querySelector("[data-movimiento-monto]")
-        monto.textContent = `${entra ? "+" : "−"} ${formatBalance(movimiento.monto, movimiento.moneda)}`
+        monto.textContent = `${direccion === "interno" ? "↔" : entra ? "+" : "−"} ${formatBalance(movimiento.monto, movimiento.moneda)}`
         if (entra) monto.classList.add("movement-amount--entra")
         listaMovimientos.appendChild(copia)
     })
