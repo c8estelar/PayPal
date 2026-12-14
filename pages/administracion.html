@@ -1,1 +1,128 @@
-<h1>Administración</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | PayPal</title>
+    <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <script src="../assets/js/tema.js"></script>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/administracion.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="../assets/js/administracion.js"></script>
+</head>
+<body class="dashboard-page m-0 font-body">
+    <header class="dashboard-navbar">
+        <div class="dashboard-navbar-inner">
+            <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+            <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
+                <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
+                <a href="./cuenta.html" class="dashboard-nav-link">Cuenta</a>
+                <a href="./simulador.html" class="dashboard-nav-link">Simulador</a>
+                <a href="./cartera.html" class="dashboard-nav-link">Cartera</a>
+                <a href="./historial.html" class="dashboard-nav-link">Movimientos</a>
+                <a href="./administracion.html" aria-current="page" class="dashboard-nav-link">Administración</a>
+            </nav>
+            <div class="dashboard-nav-actions">
+                <button type="button" id="theme-toggle" class="dashboard-nav-icon" title="Cambiar modo oscuro o claro">
+                    <span id="theme-toggle-icon">🌙</span>
+                </button>
+                <a href="./perfil.html" class="dashboard-nav-icon" title="Configuración de perfil" aria-label="Configuración de perfil">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                </a>
+                <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dashboard-nav-links">
+                    <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-shell">
+            <section class="admin-heading" aria-labelledby="admin-title">
+                <div>
+                    <p class="admin-eyebrow">Centro de control</p>
+                    <h1 id="admin-title">Administración de usuarios</h1>
+                    <p>Gestiona los perfiles registrados en el sistema.</p>
+                </div>
+                <button type="button" id="add-user" class="admin-primary-button">
+                    <span aria-hidden="true">+</span> Nuevo usuario
+                </button>
+            </section>
+
+            <section class="admin-stats" aria-label="Resumen de usuarios">
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon" aria-hidden="true">◎</span>
+                    <div><span>Usuarios registrados</span><strong id="admin-total">0</strong></div>
+                </article>
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon admin-stat-icon--success" aria-hidden="true">✓</span>
+                    <div><span>Perfiles completos</span><strong id="admin-complete">0</strong></div>
+                </article>
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon admin-stat-icon--gold" aria-hidden="true">↗</span>
+                    <div><span>Registros recientes</span><strong id="admin-recent">0</strong></div>
+                </article>
+            </section>
+
+            <section class="admin-table-card" aria-labelledby="users-table-title">
+                <div class="admin-table-toolbar">
+                    <div>
+                        <h2 id="users-table-title">Usuarios</h2>
+                        <p id="admin-result-count">Cargando usuarios…</p>
+                    </div>
+                    <label class="admin-search">
+                        <span class="sr-only">Buscar usuario</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15A6.5 6.5 0 1 1 5 11.5a6.5 6.5 0 0 1 13 0Z"/></svg>
+                        <input id="admin-search" type="search" placeholder="Buscar por nombre, correo o documento">
+                    </label>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Usuario</th>
+                                <th scope="col">Documento</th>
+                                <th scope="col">Teléfono</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col" class="admin-actions-heading">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-body"></tbody>
+                    </table>
+                    <p id="admin-empty" class="admin-empty" hidden>No se encontraron usuarios.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="user-dialog" class="admin-dialog">
+        <form id="user-form">
+            <div class="admin-dialog-header">
+                <div><p class="admin-eyebrow">Datos del perfil</p><h2 id="dialog-title">Nuevo usuario</h2></div>
+                <button type="button" id="close-dialog" class="admin-icon-button" aria-label="Cerrar">×</button>
+            </div>
+            <input id="user-id" type="hidden">
+            <div class="admin-form-grid">
+                <label><span>Nombre completo</span><input id="user-name" type="text" autocomplete="name" required></label>
+                <label><span>Correo electrónico</span><input id="user-email" type="email" autocomplete="email" required></label>
+                <label><span>Documento</span><input id="user-document" type="text" inputmode="numeric" required></label>
+                <label><span>Teléfono</span><input id="user-phone" type="tel" inputmode="tel" required></label>
+                <label><span>Fecha de nacimiento</span><input id="user-birth-date" type="date" required></label>
+                <label><span id="password-label">Contraseña</span><input id="user-password" type="password" autocomplete="new-password" required></label>
+            </div>
+            <p id="admin-form-error" class="admin-form-error" role="alert" hidden></p>
+            <div class="admin-dialog-actions">
+                <button type="button" id="cancel-dialog" class="admin-secondary-button">Cancelar</button>
+                <button type="submit" id="save-user" class="admin-primary-button">Guardar usuario</button>
+            </div>
+        </form>
+    </dialog>
+
+</body>
+</html>
