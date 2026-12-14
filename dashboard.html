@@ -10,6 +10,7 @@
         <script src="./assets/js/tailwind.config.js"></script>
         <link rel="stylesheet" href="./assets/css/base.css">
         <link rel="stylesheet" href="./assets/css/dashboard.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
         <script type="module" src="./assets/js/dashboard.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
@@ -111,6 +112,79 @@
                                 </div>
                                 <p class="movement-amount" data-movimiento-monto></p>
                             </li>
+                        </template>
+                    </section>
+                    <section id="dashboard-chart" class="dashboard-card chart-card" aria-labelledby="dashboard-chart-title">
+                        <div class="chart-header">
+                            <h2 id="dashboard-chart-title" class="dashboard-section-title">Ingresos y gastos</h2>
+                            <label class="sr-only" for="chart-cuenta">Cuenta</label>
+                            <select id="chart-cuenta" class="chart-select">
+                                <option value="">Todas las cuentas</option>
+                                <option value="ahorros">Cuenta de ahorros</option>
+                                <option value="corriente">Cuenta corriente</option>
+                            </select>
+                        </div>
+
+                        <div class="chart-segment" role="group" aria-label="Periodo">
+                            <button type="button" data-periodo="dias" aria-pressed="true">Días</button>
+                            <button type="button" data-periodo="semanas" aria-pressed="false">Semanas</button>
+                            <button type="button" data-periodo="mes" aria-pressed="false">Mes</button>
+                        </div>
+
+                        <dl class="chart-stats">
+                            <div class="chart-stat">
+                                <dt><span class="chart-swatch chart-swatch--ingresos" aria-hidden="true"></span>Ingresos</dt>
+                                <dd id="chart-total-ingresos">—</dd>
+                            </div>
+                            <div class="chart-stat">
+                                <dt><span class="chart-swatch chart-swatch--gastos" aria-hidden="true"></span>Gastos</dt>
+                                <dd id="chart-total-gastos">—</dd>
+                            </div>
+                            <div class="chart-stat">
+                                <dt>Balance neto</dt>
+                                <dd id="chart-total-neto">—</dd>
+                            </div>
+                        </dl>
+
+                        <div class="chart-legend" aria-label="Mostrar u ocultar series">
+                            <button type="button" class="chart-legend-item" data-serie="0" aria-pressed="true">
+                                <span class="chart-swatch chart-swatch--ingresos" aria-hidden="true"></span>Ingresos
+                            </button>
+                            <button type="button" class="chart-legend-item" data-serie="1" aria-pressed="true">
+                                <span class="chart-swatch chart-swatch--gastos" aria-hidden="true"></span>Gastos
+                            </button>
+                        </div>
+
+                        <div class="chart-canvas">
+                            <canvas id="chart-ingresos-gastos" role="img" aria-label="Gráfica de ingresos y gastos"></canvas>
+                            <p id="chart-vacio" class="chart-empty" hidden>Sin movimientos en este periodo.</p>
+                        </div>
+                        <p id="chart-estado" class="dashboard-status" role="status">Consultando tus movimientos…</p>
+
+                        <button type="button" id="chart-ver-tabla" class="chart-table-toggle" aria-expanded="false" aria-controls="chart-tabla-contenedor">
+                            Ver como tabla
+                        </button>
+                        <div id="chart-tabla-contenedor" class="chart-table-wrap" hidden>
+                            <table class="chart-table">
+                                <caption class="sr-only">Ingresos y gastos por periodo</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Periodo</th>
+                                        <th scope="col">Ingresos</th>
+                                        <th scope="col">Gastos</th>
+                                        <th scope="col">Neto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="chart-tabla-cuerpo"></tbody>
+                            </table>
+                        </div>
+                        <template id="chart-fila-template">
+                            <tr>
+                                <th scope="row" data-periodo-nombre></th>
+                                <td data-ingresos></td>
+                                <td data-gastos></td>
+                                <td data-neto></td>
+                            </tr>
                         </template>
                     </section>
                 </div>
