@@ -1,5 +1,5 @@
 import { SESSION_KEY } from "./config.js";
-import { indexCuentas, indexMovimientos } from "./api.js";
+import { actualizarEstado, indexCuentas, indexMovimientos } from "./api.js";
 import {
     formatBalance,
     accountTypes,
@@ -178,7 +178,7 @@ const FRASE_CONFIRMACION = "deseo bloquear mi cuenta";
 const btnAccionBloqueo = document.getElementById("bloquear-cuenta");
 const textoAccionBloqueo = document.getElementById("texto-bloquear-cuenta");
 const iconoCandado = document.getElementById("icono-candado-cuenta");
-const botonesOperaciones = document.querySelectorAll("button.operaciones");
+const botonesOperaciones = document.querySelectorAll("button.operaciones:not(#abrir-cuenta-boton)");
 
 const modal = document.getElementById("modal-bloquear-cuenta");
 const form = document.getElementById("form-bloquear-cuenta");
@@ -186,21 +186,17 @@ const inputConfirmacion = document.getElementById("input-confirmar-bloqueo");
 const btnCancelar = document.getElementById("cancelar-bloqueo-cuenta");
 const btnConfirmar = document.getElementById("confirmar-bloqueo-cuenta");
 
-function obtenerClaveBloqueo() {
-    const userId = JSON.parse(sessionStorage.getItem(SESSION_KEY))?.id ?? "invitado";
-    const cuentaId = cuentaActual?.id ?? "sin-id";
-    const tipo = cuentaActual?.tipo ?? new URLSearchParams(location.search).get("tipo") ?? "general";
-    return `paypal_cuenta_bloqueada_${userId}_${cuentaId}_${tipo}`;
-}
-
 function estaCuentaBloqueada() {
     if (!cuentaActual) return false;
-    return localStorage.getItem(obtenerClaveBloqueo()) === "true";
+    return cuentaActual?.estado === "bloqueada"
 }
 
-function guardarEstadoBloqueo(bloqueada) {
+async function guardarEstadoBloqueo(bloqueada) {
     if (!cuentaActual) return;
-    localStorage.setItem(obtenerClaveBloqueo(), String(bloqueada));
+    const estadoActual = await actualizarEstado(cuentaActual.id, bloqueada ? "bloqueada": "activa")
+    if(estadoActual === null) return
+    cuentaActual.estado = estadoActual.estado
+
 }
 
 function aplicarEstadoCuenta() {
@@ -226,11 +222,10 @@ function resetearModal() {
     btnConfirmar.disabled = true;
 }
 
-btnAccionBloqueo?.addEventListener("click", () => {
+btnAccionBloqueo?.addEventListener("click", async () => {
     if (!cuentaActual) return;
-
     if (estaCuentaBloqueada()) {
-        guardarEstadoBloqueo(false);
+        await guardarEstadoBloqueo(false);
         aplicarEstadoCuenta();
         return;
     }
@@ -250,12 +245,12 @@ btnCancelar?.addEventListener("click", () => {
 
 modal?.addEventListener("close", resetearModal);
 
-form?.addEventListener("submit", (event) => {
+form?.addEventListener("submit", async (event) => {
     if (inputConfirmacion.value !== FRASE_CONFIRMACION) {
         event.preventDefault();
         return;
     }
 
-    guardarEstadoBloqueo(true);
+    await guardarEstadoBloqueo(true);
     aplicarEstadoCuenta();
 });
