@@ -352,7 +352,7 @@ function createModalField(labelText, type, value = "", options = {}) {
         border: "2px solid var(--paypal-blue-primary)",
         borderRadius: "0.75rem",
         backgroundColor: "var(--paypal-white)",
-        color: "var(--paypal-black)",
+        color: "var(--paypal-text-strong)",
         font: "inherit",
     });
 

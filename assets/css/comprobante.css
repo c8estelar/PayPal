@@ -49,7 +49,7 @@
     margin-bottom: 0.5rem;
     border-radius: 50%;
     background: var(--paypal-gray-bg);
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
 }
 
 .comprobante-check { width: 2.25rem; height: 2.25rem; }
@@ -88,7 +88,7 @@
 
 .comprobante-titulo {
     margin: 0;
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
     font-size: 1.125rem;
     font-weight: 800;
 }
@@ -192,7 +192,7 @@
     border-radius: 999px;
     background: var(--paypal-white);
     padding: 0.375rem 0.75rem;
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
     font: inherit;
     font-size: 0.8125rem;
     font-weight: 700;
@@ -221,7 +221,7 @@
     border-radius: 999px;
     background: var(--paypal-blue-primary);
     padding: 0.5rem 1.5rem;
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
     font: inherit;
     font-weight: 700;
     cursor: pointer;

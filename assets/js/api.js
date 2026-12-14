@@ -4,11 +4,14 @@ export async function indexUsuarios(campo, valor) {
         const res = await fetch(
             `${API_URL}${endpoints.usuarios}?${campo}=${encodeURIComponent(valor)}`,
         );
-        if (!res.ok) return [];
+        if (!res.ok) {
+            console.error(`[API] Error al buscar usuarios por "${campo}": GET ${endpoints.usuarios} respondió ${res.status} ${res.statusText}`);
+            return [];
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error al indexar: ", error);
+        console.error(`[API] No se pudo buscar usuarios por "${campo}" (sin conexión con la API o respuesta inválida):`, error);
         return [];
     }
 }
@@ -21,11 +24,14 @@ export async function registrarUsuario(usuario) {
             },
             body: JSON.stringify(usuario),
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al registrar el usuario: POST ${endpoints.usuarios} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error en POST:", error);
+        console.error("[API] No se pudo registrar el usuario (sin conexión con la API o respuesta inválida):", error);
         return null;
     }
 }
@@ -38,11 +44,14 @@ export async function crearCuenta(cuenta) {
             },
             body: JSON.stringify(cuenta),
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al crear la cuenta: POST ${endpoints.cuentas} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error en POST:", error);
+        console.error("[API] No se pudo crear la cuenta (sin conexión con la API o respuesta inválida):", error);
         return null;
     }
 }
@@ -51,10 +60,13 @@ export async function borrarCuenta(id) {
         const res = await fetch(`${API_URL}${endpoints.cuentas}/${id}`, {
             method: "DELETE",
         });
-        if (!res.ok) return false;
+        if (!res.ok) {
+            console.error(`[API] Error al borrar la cuenta ${id}: DELETE ${endpoints.cuentas}/${id} respondió ${res.status} ${res.statusText}`);
+            return false;
+        }
         return true;
     } catch (error) {
-        console.error("Error en DELETE:", error);
+        console.error(`[API] No se pudo borrar la cuenta ${id} (sin conexión con la API):`, error);
         return false;
     }
 }
@@ -63,10 +75,13 @@ export async function borrarUsuario(id) {
         const res = await fetch(`${API_URL}${endpoints.usuarios}/${id}`, {
             method: "DELETE",
         });
-        if (!res.ok) return false;
+        if (!res.ok) {
+            console.error(`[API] Error al borrar el usuario ${id}: DELETE ${endpoints.usuarios}/${id} respondió ${res.status} ${res.statusText}`);
+            return false;
+        }
         return true;
     } catch (error) {
-        console.error("Error en DELETE:", error);
+        console.error(`[API] No se pudo borrar el usuario ${id} (sin conexión con la API):`, error);
         return false;
     }
 }
@@ -75,11 +90,14 @@ export async function indexCuentaUsuario(usuarioId) {
         const res = await fetch(
             `${API_URL}${endpoints.cuentas}?usuarioId=${encodeURIComponent(usuarioId)}`,
         );
-        if (!res.ok) return [];
+        if (!res.ok) {
+            console.error(`[API] Error al buscar las cuentas del usuario ${usuarioId}: GET ${endpoints.cuentas} respondió ${res.status} ${res.statusText}`);
+            return [];
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error al indexar: ", error);
+        console.error(`[API] No se pudo buscar las cuentas del usuario ${usuarioId} (sin conexión con la API o respuesta inválida):`, error);
         return [];
     }
 }
@@ -94,11 +112,14 @@ export async function actualizarSaldo(id, nuevoSaldo) {
                 saldo: nuevoSaldo,
             }),
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al actualizar el saldo de la cuenta ${id}: PATCH ${endpoints.cuentas}/${id} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error en PATCH:", error);
+        console.error(`[API] No se pudo actualizar el saldo de la cuenta ${id} (sin conexión con la API o respuesta inválida):`, error);
         return null;
     }
 }
@@ -114,6 +135,7 @@ export async function actualizarUsuario(id, cambios) {
         },
     );
     if (!res.ok) {
+        console.error(`[API] Error al actualizar el usuario ${id}: PATCH ${endpoints.usuarios}/${id} respondió ${res.status} ${res.statusText}`);
         throw new Error(`No se pudo actualizar el usuario (HTTP ${res.status}).`);
     }
     if (res.status === 204) return null;
@@ -131,6 +153,7 @@ export async function actualizarCuenta(id, cambios) {
         },
     );
     if (!res.ok) {
+        console.error(`[API] Error al actualizar la cuenta ${id}: PATCH ${endpoints.cuentas}/${id} respondió ${res.status} ${res.statusText}`);
         throw new Error(`No se pudo actualizar la cuenta (HTTP ${res.status}).`);
     }
     if (res.status === 204) return null;
@@ -145,11 +168,14 @@ export async function crearTransaccion(transaccion) {
             },
             body: JSON.stringify(transaccion),
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al registrar la transacción (${transaccion.tipo}): POST ${endpoints.transacciones} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error en POST:", error);
+        console.error(`[API] No se pudo registrar la transacción (${transaccion.tipo}) (sin conexión con la API o respuesta inválida):`, error);
         return null;
     }
 }
@@ -164,13 +190,17 @@ export async function indexCuentas(campo, valor) {
             },
         );
         if (!res.ok)
-            throw new Error("La API de cuentas no respondió correctamente.");
+            throw new Error(`La API de cuentas respondió ${res.status} ${res.statusText}.`);
         const data = await res.json();
         if (!Array.isArray(data))
             throw new Error("La respuesta de cuentas no es un arreglo.");
         return data;
     } catch (error) {
-        console.error("Error en GET:", error);
+        if (error.name === "TimeoutError") {
+            console.error(`[API] Error al buscar cuentas por "${campo}": la API tardó más de 4 segundos en responder.`, error);
+        } else {
+            console.error(`[API] Error al buscar cuentas por "${campo}": GET ${endpoints.cuentas} falló.`, error);
+        }
         return null;
     }
 }
@@ -179,11 +209,14 @@ export async function indexTransacciones(campo, valor) {
         const res = await fetch(
             `${API_URL}${endpoints.transacciones}?${campo}=${encodeURIComponent(valor)}`,
         );
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al buscar transacciones por "${campo}": GET ${endpoints.transacciones} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error al indexar: ", error);
+        console.error(`[API] No se pudo buscar transacciones por "${campo}" (sin conexión con la API o respuesta inválida):`, error);
         return null;
     }
 }
@@ -225,11 +258,14 @@ export async function actualizarEstado(id, nuevoEstado) {
                 estado: nuevoEstado,
             }),
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al cambiar el estado de la cuenta ${id} a "${nuevoEstado}": PATCH ${endpoints.cuentas}/${id} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error en PATCH:", error);
+        console.error(`[API] No se pudo cambiar el estado de la cuenta ${id} (sin conexión con la API o respuesta inválida):`, error);
         return null;
     }
 }
@@ -239,11 +275,14 @@ export async function indexBolsillos(campo, valor) {
             `${API_URL}${endpoints.bolsillos}?${campo}=${encodeURIComponent(valor)}`,
             { cache: "no-store" },
         );
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al buscar bolsillos por "${campo}": GET ${endpoints.bolsillos} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error al indexar: ", error);
+        console.error(`[API] No se pudo buscar bolsillos por "${campo}" (sin conexión con la API o respuesta inválida):`, error);
         return null;
     }
 }
@@ -256,11 +295,14 @@ export async function crearBolsillo(bolsillo) {
             },
             body: JSON.stringify(bolsillo),
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al crear el bolsillo: POST ${endpoints.bolsillos} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error en POST:", error);
+        console.error("[API] No se pudo crear el bolsillo (sin conexión con la API o respuesta inválida):", error);
         return null;
     }
 }
@@ -273,11 +315,14 @@ export async function actualizarBolsillo(id, cambios) {
             },
             body: JSON.stringify(cambios),
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+            console.error(`[API] Error al actualizar el bolsillo ${id}: PATCH ${endpoints.bolsillos}/${id} respondió ${res.status} ${res.statusText}`);
+            return null;
+        }
         const data = await res.json();
         return data;
     } catch (error) {
-        console.error("Error en PATCH:", error);
+        console.error(`[API] No se pudo actualizar el bolsillo ${id} (sin conexión con la API o respuesta inválida):`, error);
         return null;
     }
 }
@@ -286,10 +331,13 @@ export async function borrarBolsillo(id) {
         const res = await fetch(`${API_URL}${endpoints.bolsillos}/${id}`, {
             method: "DELETE",
         });
-        if (!res.ok) return false;
+        if (!res.ok) {
+            console.error(`[API] Error al borrar el bolsillo ${id}: DELETE ${endpoints.bolsillos}/${id} respondió ${res.status} ${res.statusText}`);
+            return false;
+        }
         return true;
     } catch (error) {
-        console.error("Error en DELETE:", error);
+        console.error(`[API] No se pudo borrar el bolsillo ${id} (sin conexión con la API):`, error);
         return false;
     }
 }

@@ -39,6 +39,19 @@
     --paypal-text-emphasis: color-mix(in srgb, var(--paypal-blue-navy) 65%, var(--paypal-black) 35%);
     --paypal-gray-border-soft: color-mix(in srgb, var(--paypal-gray-border) 45%, var(--paypal-white) 55%);
     --paypal-surface-hover: color-mix(in srgb, var(--paypal-gray-border) 32%, var(--paypal-white));
+    --paypal-accent-soft: #d1f1ff; /* Fondo celeste suave (filtros, chips) */
+    --paypal-accent-soft-hover: #b8e6fb;
+
+    /* =========================================
+     COLORES DE TEXTO
+     Úsalos para "color:". Los de fondo (--paypal-white, --paypal-blue-dark...)
+     son para "background:"; así cada tema puede cambiar unos sin romper los otros.
+     ========================================= */
+    --paypal-text-heading: #142c8e; /* Títulos y textos destacados en azul */
+    --paypal-text-strong: #000000; /* Texto de máximo contraste (datos del perfil) */
+    --paypal-text-accent: #001c64; /* Texto sobre --paypal-accent-soft y mensajes informativos */
+    --paypal-text-link: #0070e0; /* Enlaces y acentos azules sobre fondos claros */
+    --paypal-text-on-color: #ffffff; /* Texto sobre fondos de color (botones, tarjetas azules). No cambia con el tema */
 
     /* =========================================
      COLORES DE ESTADO (Alertas y Validación)
@@ -55,18 +68,53 @@
     --paypal-font-body: "Inter", Arial, sans-serif;
 }
 
-body[data-theme="dark"]{
+/* El tema va en <html> (lo pone tema.js antes de pintar la página).
+   Al estar en el mismo elemento que :root, las variables con color-mix()
+   (--paypal-surface-hover, --paypal-gray-border-soft...) se recalculan solas. */
+html[data-theme="dark"] {
     color-scheme: dark;
     --paypal-bg-alt: #0b1220;
     --paypal-gray-bg: #111827;
     --paypal-white: #1b2638;
     --paypal-gray-border: #344158;
     --paypal-gray-muted: #aab7ca;
+    --paypal-accent-soft: #1d3a5c;
+    --paypal-accent-soft-hover: #26496f;
+
     --paypal-text-dark: #e5eaf2;
+    --paypal-text-heading: #a9c8ff;
+    --paypal-text-strong: #f3f6fb;
+    --paypal-text-accent: #d1f1ff;
+    --paypal-text-link: #6cb4ff;
+    --paypal-text-emphasis: #f3f6fb;
 }
 
-body[data-theme="dark"] .btn-paypal-primary {
-    color: #ffffff;
+/* El logo del pie de página es negro: en oscuro se pasa a blanco */
+html[data-theme="dark"] .dashboard-footer-brand img {
+    filter: brightness(0) invert(1);
+}
+
+/* SweetAlert2 trae su propio fondo blanco */
+html[data-theme="dark"] .swal2-popup {
+    background: var(--paypal-white);
+    color: var(--paypal-text-dark);
+}
+
+html[data-theme="dark"] .swal2-html-container,
+html[data-theme="dark"] .swal2-validation-message {
+    color: var(--paypal-text-dark);
+}
+
+html[data-theme="dark"] .swal2-validation-message {
+    background: var(--paypal-gray-bg);
+}
+
+html[data-theme="dark"] .swal2-input,
+html[data-theme="dark"] .swal2-select,
+html[data-theme="dark"] .swal2-textarea {
+    border-color: var(--paypal-gray-border);
+    background: var(--paypal-gray-bg);
+    color: var(--paypal-text-dark);
 }
 
 /* =========================================
@@ -83,7 +131,7 @@ h1,
 h2,
 h3 {
     font-family: var(--paypal-font-display);
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
     font-weight: 900;
 }
 
@@ -107,7 +155,7 @@ h3 {
 /* Botón primario corporativo */
 .btn-paypal-primary {
     background-color: var(--paypal-blue-dark);
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
     font-family: var(--paypal-font-body);
     font-weight: 400;
     border: none;
@@ -138,7 +186,7 @@ h3 {
 
 .btn-bloquear-cuenta:hover {
     background-color: var(--paypal-error);
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
     border-color: var(--paypal-error);
 }
 
@@ -221,12 +269,12 @@ button.operaciones.operacion-bloqueada img {
 }
 
 .btn-bloquear-cuenta--desbloquear {
-    color: var(--paypal-blue-dark);
+    color: var(--paypal-text-heading);
     border-color: var(--paypal-gray-border);
 }
 
 .btn-bloquear-cuenta--desbloquear:hover {
     background-color: var(--paypal-blue-dark);
-    color: var(--paypal-white);
+    color: var(--paypal-text-on-color);
     border-color: var(--paypal-blue-dark);
 }

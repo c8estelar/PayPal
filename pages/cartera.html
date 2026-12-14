@@ -7,9 +7,13 @@
     <title>Cartera | PayPal</title>
     <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+    <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../assets/js/tailwind.config.js"></script>
     <link rel="stylesheet" href="../assets/css/base.css">
+    <!-- Sin defer: aplica el modo oscuro antes de pintar la página -->
+    <script src="../assets/js/tema.js"></script>
     <link rel="stylesheet" href="../assets/css/dashboard.css">
     <link rel="stylesheet" href="../assets/css/cartera.css">
     <script type="module" src="../assets/js/cartera.js"></script>
@@ -21,6 +25,7 @@
     <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
     <header class="dashboard-navbar">
         <div class="dashboard-navbar-inner">
+            <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
             <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
 
             <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
@@ -57,13 +62,9 @@
                 <button type="button" id="theme-toggle" class="dashboard-nav-icon" title="cambiar modo oscuro o claro">
                     <span id="theme-toggle-icon">🌙</span>
                 </button>
-                <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente"
-                    aria-disabled="true" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
-                </button>
-                <button type="button" title="Configuracion de perfil" class="dashboard-nav-icon">
-                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"><a href="./perfil.html"></a></span>
-                </button>
+                <a href="./perfil.html" class="dashboard-nav-icon" title="Configuración de perfil" aria-label="Configuración de perfil">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                </a>
                 <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
                 <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú"
                     aria-expanded="false" aria-controls="dashboard-nav-links">
@@ -84,6 +85,7 @@
                     <p id="cartera-conteo" class="m-0 mt-1 text-sm text-white/80"></p>
                 </div>
                 <div class="flex items-center gap-4">
+                    <img src="../assets/img/iconos-Operaciones/cerditoAhorroAnimated.svg" alt=""
                     <img src="../assets/img/iconos-Operaciones/cerditoAhorroAnimated.svg" alt=""
                         class="hidden h-24 w-24 sm:block">
                     <button type="button" id="cartera-crear"
@@ -210,6 +212,7 @@
         <div class="dashboard-footer-inner dashboard-footer-top">
             <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
                 <img src="../assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+                <img src="../assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
             </a>
             <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
                 <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
@@ -243,7 +246,7 @@
     <dialog id="modal-bolsillo" aria-labelledby="modal-bolsillo-titulo"
         class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-0 text-paypal-text shadow-xl backdrop:bg-black/50">
         <form id="form-bolsillo" class="flex flex-col gap-5 p-6" novalidate>
-            <h2 id="modal-bolsillo-titulo" class="m-0 text-xl font-bold text-[var(--paypal-blue-dark)]">Crear</h2>
+            <h2 id="modal-bolsillo-titulo" class="m-0 text-xl font-bold text-paypal-heading">Crear</h2>
 
             <!-- Vista previa en vivo -->
             <div id="vista-previa" class="bolsillo-tarjeta bolsillo-tarjeta--mini" data-color="azul" aria-hidden="true">
@@ -321,7 +324,7 @@
 
             <div class="flex justify-end gap-3">
                 <button type="button" data-cerrar="modal-bolsillo"
-                    class="rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background">
+                    class="rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-link transition-colors hover:bg-paypal-background">
                     Cancelar
                 </button>
                 <button type="submit" id="guardar-bolsillo"
@@ -336,7 +339,7 @@
     <dialog id="modal-monto" aria-labelledby="modal-monto-titulo"
         class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-6 text-paypal-text shadow-xl backdrop:bg-black/50">
         <form id="form-monto" class="flex flex-col gap-4" novalidate>
-            <h2 id="modal-monto-titulo" class="m-0 text-xl font-bold text-[var(--paypal-blue-dark)]"></h2>
+            <h2 id="modal-monto-titulo" class="m-0 text-xl font-bold text-paypal-heading"></h2>
             <p id="monto-disponible" class="m-0 text-sm text-paypal-muted"></p>
             <div class="flex flex-col gap-2">
                 <label for="monto-valor" class="text-sm font-semibold">Monto</label>
@@ -346,7 +349,7 @@
             <p id="error-monto" class="m-0 text-sm font-semibold text-paypal-error" role="alert" hidden></p>
             <div class="flex justify-end gap-3">
                 <button type="button" data-cerrar="modal-monto"
-                    class="rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background">
+                    class="rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-link transition-colors hover:bg-paypal-background">
                     Cancelar
                 </button>
                 <button type="submit" id="confirmar-monto"
@@ -361,7 +364,7 @@
     <dialog id="modal-eliminar" aria-labelledby="modal-eliminar-titulo"
         class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-6 text-paypal-text shadow-xl backdrop:bg-black/50">
         <form id="form-eliminar" class="flex flex-col gap-4">
-            <h2 id="modal-eliminar-titulo" class="m-0 text-xl font-bold text-[var(--paypal-blue-dark)]"></h2>
+            <h2 id="modal-eliminar-titulo" class="m-0 text-xl font-bold text-paypal-heading"></h2>
             <p id="eliminar-detalle" class="m-0 text-sm leading-relaxed text-paypal-muted"></p>
             <div class="flex justify-end gap-3">
                 <button type="button" data-cerrar="modal-eliminar"
@@ -372,7 +375,6 @@
             </div>
         </form>
     </dialog>
-    <script src="../assets/js/tema.js" defer></script>
 </body>
 
 </html>

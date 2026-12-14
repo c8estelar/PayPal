@@ -2,7 +2,7 @@
 // - Navegador: el CDN crea la variable global `tailwind` y aquí le asignamos la config.
 // - Editor (Tailwind CSS IntelliSense): lee este archivo con Node.js, donde existe `module`.
 const config = {
-    content: ["./*.html", "./assets/js/**/*.js"],
+    content: ["./index.html", "./pages/**/*.html", "./assets/js/**/*.js"],
     theme: {
         extend: {
             colors: {
@@ -19,6 +19,14 @@ const config = {
                     muted: "var(--paypal-gray-muted, #687173)",
                     success: "var(--paypal-success, #299976)",
                     error: "var(--paypal-error, #d93600)",
+                    // Colores de texto: cambian con el modo oscuro (ver base.css).
+                    heading: "var(--paypal-text-heading, #142c8e)",
+                    strong: "var(--paypal-text-strong, #000000)",
+                    accent: "var(--paypal-text-accent, #001c64)",
+                    link: "var(--paypal-text-link, #0070e0)",
+                    "on-color": "var(--paypal-text-on-color, #ffffff)",
+                    "accent-soft": "var(--paypal-accent-soft, #d1f1ff)",
+                    "accent-soft-hover": "var(--paypal-accent-soft-hover, #b8e6fb)",
                 },
             },
             fontFamily: {
