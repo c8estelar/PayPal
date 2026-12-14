@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cartera | PayPal</title>
+        <link rel="preload" href="./assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="shortcut icon" href="assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="./assets/js/tailwind.config.js"></script>
+        <link rel="stylesheet" href="./assets/css/base.css">
+        <link rel="stylesheet" href="./assets/css/dashboard.css">
+        <link rel="stylesheet" href="./assets/css/cartera.css">
+        <script type="module" src="./assets/js/cartera.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </head>
+    <body class="dashboard-page m-0 font-body">
+        <a class="dashboard-skip-link" href="#cartera-main">Saltar al contenido</a>
+        <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
+        <header class="dashboard-navbar">
+            <div class="dashboard-navbar-inner">
+                <img src="./assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+
+                <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
+                    <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
+
+                    <div class="dashboard-nav-dropdown">
+                        <button type="button" aria-haspopup="true" class="dashboard-nav-link dashboard-nav-dropdown-button">
+                            Cuenta
+                            <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow" aria-hidden="true"></span>
+                        </button>
+                        <div class="dashboard-nav-dropdown-menu">
+                            <ul class="dashboard-nav-dropdown-list">
+                                <li>
+                                    <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link" data-nav-cuenta="ahorros">Cuenta ahorro</a>
+                                </li>
+                                <li>
+                                    <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link" data-nav-cuenta="corriente">Cuenta corriente</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a href="./dashboard.html#dashboard-quick-access" class="dashboard-nav-link">Enviar y solicitar</a>
+                    <a href="./cartera.html" aria-current="page" class="dashboard-nav-link">Cartera</a>
+                    <a href="./historial.html" class="dashboard-nav-link">Movimientos</a>
+                    <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                </nav>
+
+                <div class="dashboard-nav-actions">
+                    <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
+                        <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" aria-label="Configuración (próximamente)" title="Próximamente" aria-disabled="true" class="dashboard-nav-icon">
+                        <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                    <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dashboard-nav-links">
+                        <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= CONTENIDO ================= -->
+        <main id="cartera-main" tabindex="-1" class="mx-auto w-full max-w-[64rem] px-4 py-8 lg:py-10">
+            <!-- Resumen: total apartado -->
+            <section class="cartera-resumen tarjeta-brillo rounded-2xl text-white" aria-labelledby="cartera-titulo">
+                <div class="relative z-10 flex flex-col gap-6 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+                    <div class="flex flex-col gap-1">
+                        <h1 id="cartera-titulo" class="m-0 text-base font-semibold !text-white/90">Total apartado</h1>
+                        <p id="cartera-total" class="m-0 text-4xl font-light sm:text-5xl" role="status">Consultando…</p>
+                        <p id="cartera-conteo" class="m-0 mt-1 text-sm text-white/80"></p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="./assets/img/iconos-Operaciones/cerditoAhorroAnimated.svg" alt="" class="hidden h-24 w-24 sm:block">
+                        <button type="button" id="cartera-crear"
+                            class="flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 font-bold text-paypal-dark transition-colors hover:bg-paypal-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                            <span aria-hidden="true" class="text-xl leading-none">+</span> Crear
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pestañas -->
+            <div class="mt-8 flex gap-2 border-b border-paypal-border" role="tablist" aria-label="Tipo de ahorro">
+                <button type="button" role="tab" id="tab-bolsillo" aria-controls="panel-bolsillo" aria-selected="true"
+                    class="cartera-tab" data-pestana="bolsillo">
+                    Bolsillos <span class="cartera-tab-contador" data-contador="bolsillo">0</span>
+                </button>
+                <button type="button" role="tab" id="tab-meta" aria-controls="panel-meta" aria-selected="false"
+                    class="cartera-tab" data-pestana="meta">
+                    Metas <span class="cartera-tab-contador" data-contador="meta">0</span>
+                </button>
+            </div>
+
+            <!-- Panel bolsillos -->
+            <section id="panel-bolsillo" role="tabpanel" aria-labelledby="tab-bolsillo" class="mt-6">
+                <p class="m-0 mb-4 text-sm text-paypal-muted">Aparta dinero para tus gastos fijos sin mezclarlo con tu saldo disponible.</p>
+                <ul id="lista-bolsillo" class="cartera-grid m-0 list-none p-0" role="list"></ul>
+            </section>
+
+            <!-- Panel metas -->
+            <section id="panel-meta" role="tabpanel" aria-labelledby="tab-meta" class="mt-6" hidden>
+                <p class="m-0 mb-4 text-sm text-paypal-muted">Define cuánto quieres ahorrar y para cuándo. Te mostramos tu progreso.</p>
+                <ul id="lista-meta" class="cartera-grid m-0 list-none p-0" role="list"></ul>
+            </section>
+        </main>
+
+        <!-- ================= PLANTILLAS ================= -->
+        <template id="plantilla-bolsillo">
+            <li class="bolsillo-tarjeta tarjeta-brillo" data-color="azul">
+                <div class="relative z-10 flex h-full flex-col gap-4 p-5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="m-0 truncate text-lg font-bold" data-nombre></h3>
+                            <p class="m-0 text-xs opacity-80" data-cuenta></p>
+                        </div>
+                        <details class="bolsillo-menu">
+                            <summary aria-label="Más opciones">⋯</summary>
+                            <div class="bolsillo-menu-lista">
+                                <button type="button" data-editar>Editar</button>
+                                <button type="button" data-eliminar class="text-paypal-error">Eliminar</button>
+                            </div>
+                        </details>
+                    </div>
+                    <p class="m-0 mt-auto text-2xl font-semibold" data-saldo></p>
+                    <div class="flex gap-2">
+                        <button type="button" class="bolsillo-accion" data-abonar>+ Abonar</button>
+                        <button type="button" class="bolsillo-accion" data-retirar>− Retirar</button>
+                    </div>
+                </div>
+            </li>
+        </template>
+
+        <template id="plantilla-meta">
+            <li class="meta-tarjeta" data-color="azul">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="flex min-w-0 items-center gap-2">
+                        <span class="meta-punto" aria-hidden="true"></span>
+                        <h3 class="m-0 truncate text-lg font-bold !text-paypal-text" data-nombre></h3>
+                    </div>
+                    <details class="bolsillo-menu">
+                        <summary aria-label="Más opciones">⋯</summary>
+                        <div class="bolsillo-menu-lista">
+                            <button type="button" data-editar>Editar</button>
+                            <button type="button" data-eliminar class="text-paypal-error">Eliminar</button>
+                        </div>
+                    </details>
+                </div>
+                <div class="mt-4 flex items-center gap-5">
+                    <div class="meta-anillo">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="meta-anillo-fondo" cx="60" cy="60" r="52" pathLength="100"></circle>
+                            <circle class="meta-anillo-progreso" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="0 100" data-progreso></circle>
+                        </svg>
+                        <span class="meta-anillo-texto" data-porcentaje></span>
+                    </div>
+                    <div class="flex min-w-0 flex-col gap-1">
+                        <p class="m-0 text-xl font-semibold text-paypal-text" data-saldo></p>
+                        <p class="m-0 text-sm text-paypal-muted" data-objetivo></p>
+                        <p class="m-0 text-xs text-paypal-muted" data-fecha></p>
+                        <p class="meta-cumplida" data-cumplida hidden>🎉 ¡Meta cumplida!</p>
+                    </div>
+                </div>
+                <p class="m-0 mt-3 text-xs text-paypal-muted" data-cuenta></p>
+                <div class="mt-4 flex gap-2">
+                    <button type="button" class="meta-accion meta-accion--principal" data-abonar>+ Abonar</button>
+                    <button type="button" class="meta-accion" data-retirar>− Retirar</button>
+                </div>
+            </li>
+        </template>
+
+        <template id="plantilla-nuevo">
+            <li>
+                <button type="button" class="cartera-nuevo" data-nuevo>
+                    <span class="cartera-nuevo-icono" aria-hidden="true">+</span>
+                    <span data-nuevo-texto></span>
+                    <span class="text-xs font-normal text-paypal-muted" data-nuevo-ayuda></span>
+                </button>
+            </li>
+        </template>
+
+        <template id="plantilla-confeti">
+            <div class="confeti" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </template>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="dashboard-footer">
+            <div class="dashboard-footer-inner dashboard-footer-top">
+                <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
+                    <img src="./assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+                </a>
+                <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
+                    <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                    <a href="https://www.paypal.com/smarthelp/contact-us" target="_blank" rel="noopener noreferrer">Contactar</a>
+                    <a href="https://www.paypal.com/webapps/mpp/paypal-safety-and-security" target="_blank" rel="noopener noreferrer">Seguridad</a>
+                </nav>
+            </div>
+            <div class="dashboard-footer-bottom">
+                <div class="dashboard-footer-inner">
+                    <div class="dashboard-footer-meta">
+                        <p class="dashboard-footer-copyright">©1999–2026 PayPal, Inc. Todos los derechos reservados.</p>
+                        <nav class="dashboard-footer-links dashboard-footer-legal-links" aria-label="Privacidad y condiciones legales">
+                            <a href="https://www.paypal.com/privacy-center" target="_blank" rel="noopener noreferrer">Privacidad</a>
+                            <a href="https://www.paypal.com/myaccount/privacy/cookiePrefs" target="_blank" rel="noopener noreferrer">Cookies</a>
+                            <a href="https://www.paypal.com/webapps/mpp/ua/legalhub-full" target="_blank" rel="noopener noreferrer">Legal</a>
+                        </nav>
+                    </div>
+                    <p class="dashboard-footer-legal">PayPal Pte. Ltd. cuenta con licencia de la Autoridad Monetaria de Singapur como institución de pagos principal en virtud de la Ley de Servicios de Pago de 2019.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ================= MODAL CREAR / EDITAR ================= -->
+        <dialog id="modal-bolsillo" aria-labelledby="modal-bolsillo-titulo"
+            class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-0 text-paypal-text shadow-xl backdrop:bg-black/50">
+            <form id="form-bolsillo" class="flex flex-col gap-5 p-6" novalidate>
+                <h2 id="modal-bolsillo-titulo" class="m-0 text-xl font-bold text-[var(--paypal-blue-dark)]">Crear</h2>
+
+                <!-- Vista previa en vivo -->
+                <div id="vista-previa" class="bolsillo-tarjeta bolsillo-tarjeta--mini" data-color="azul" aria-hidden="true">
+                    <div class="relative z-10 flex items-center justify-between gap-3 p-4">
+                        <div class="min-w-0">
+                            <p class="m-0 text-xs opacity-80" data-vista-tipo>Bolsillo</p>
+                            <p class="m-0 truncate text-lg font-bold" data-vista-nombre>Nuevo bolsillo</p>
+                        </div>
+                        <p class="m-0 text-sm font-semibold" data-vista-detalle>COP 0,00</p>
+                    </div>
+                </div>
+
+                <fieldset id="campo-tipo" class="m-0 border-0 p-0">
+                    <legend class="mb-2 text-sm font-semibold">¿Qué quieres crear?</legend>
+                    <div class="cartera-segmento">
+                        <label>
+                            <input type="radio" name="tipo" value="bolsillo" class="sr-only" checked>
+                            <span>Bolsillo</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="tipo" value="meta" class="sr-only">
+                            <span>Meta de ahorro</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="flex flex-col gap-2">
+                    <label for="bolsillo-nombre" class="text-sm font-semibold">Nombre</label>
+                    <input type="text" id="bolsillo-nombre" maxlength="30" autocomplete="off" placeholder="Ej.: Arriendo, Viaje, Emergencias"
+                        class="w-full rounded-xl border border-paypal-border bg-paypal-surface px-4 py-3 text-base text-paypal-text outline-none transition-colors placeholder:text-paypal-muted focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
+                </div>
+
+                <fieldset class="m-0 border-0 p-0">
+                    <legend class="mb-2 text-sm font-semibold">Color</legend>
+                    <div class="flex flex-wrap gap-3">
+                        <label class="cartera-color" data-color="marino"><input type="radio" name="color" value="marino" class="sr-only"><span></span><span class="sr-only">Azul marino</span></label>
+                        <label class="cartera-color" data-color="azul"><input type="radio" name="color" value="azul" class="sr-only" checked><span></span><span class="sr-only">Azul</span></label>
+                        <label class="cartera-color" data-color="cian"><input type="radio" name="color" value="cian" class="sr-only"><span></span><span class="sr-only">Cian</span></label>
+                        <label class="cartera-color" data-color="verde"><input type="radio" name="color" value="verde" class="sr-only"><span></span><span class="sr-only">Verde</span></label>
+                        <label class="cartera-color" data-color="dorado"><input type="radio" name="color" value="dorado" class="sr-only"><span></span><span class="sr-only">Dorado</span></label>
+                        <label class="cartera-color" data-color="naranja"><input type="radio" name="color" value="naranja" class="sr-only"><span></span><span class="sr-only">Naranja</span></label>
+                    </div>
+                </fieldset>
+
+                <div id="campo-cuenta" class="flex flex-col gap-2">
+                    <label for="bolsillo-cuenta" class="text-sm font-semibold">Cuenta de origen</label>
+                    <select id="bolsillo-cuenta"
+                        class="w-full rounded-xl border border-paypal-border bg-paypal-surface px-4 py-3 text-base text-paypal-text outline-none focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
+                        <option value="ahorros">Cuenta de ahorros</option>
+                        <option value="corriente">Cuenta corriente</option>
+                    </select>
+                </div>
+
+                <div id="campos-meta" class="grid gap-4 sm:grid-cols-2" hidden>
+                    <div class="flex flex-col gap-2">
+                        <label for="meta-monto" class="text-sm font-semibold">¿Cuánto quieres ahorrar?</label>
+                        <input type="text" id="meta-monto" inputmode="numeric" placeholder="0" autocomplete="off"
+                            class="w-full rounded-xl border border-paypal-border bg-paypal-surface px-4 py-3 text-base text-paypal-text outline-none transition-colors placeholder:text-paypal-muted focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="meta-fecha" class="text-sm font-semibold">¿Para cuándo?</label>
+                        <input type="date" id="meta-fecha"
+                            class="w-full rounded-xl border border-paypal-border bg-paypal-surface px-4 py-3 text-base text-paypal-text outline-none transition-colors focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
+                    </div>
+                </div>
+
+                <p id="error-bolsillo" class="m-0 text-sm font-semibold text-paypal-error" role="alert" hidden></p>
+
+                <div class="flex justify-end gap-3">
+                    <button type="button" data-cerrar="modal-bolsillo"
+                        class="rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="guardar-bolsillo"
+                        class="rounded-full bg-paypal-primary px-6 py-2 font-semibold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary">
+                        Crear
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- ================= MODAL ABONAR / RETIRAR ================= -->
+        <dialog id="modal-monto" aria-labelledby="modal-monto-titulo"
+            class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-6 text-paypal-text shadow-xl backdrop:bg-black/50">
+            <form id="form-monto" class="flex flex-col gap-4" novalidate>
+                <h2 id="modal-monto-titulo" class="m-0 text-xl font-bold text-[var(--paypal-blue-dark)]"></h2>
+                <p id="monto-disponible" class="m-0 text-sm text-paypal-muted"></p>
+                <div class="flex flex-col gap-2">
+                    <label for="monto-valor" class="text-sm font-semibold">Monto</label>
+                    <input type="text" id="monto-valor" inputmode="numeric" placeholder="0" autocomplete="off"
+                        class="w-full rounded-xl border border-paypal-border bg-paypal-surface px-4 py-3 text-2xl text-paypal-text outline-none transition-colors placeholder:text-paypal-muted focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
+                </div>
+                <p id="error-monto" class="m-0 text-sm font-semibold text-paypal-error" role="alert" hidden></p>
+                <div class="flex justify-end gap-3">
+                    <button type="button" data-cerrar="modal-monto"
+                        class="rounded-full border border-paypal-primary px-6 py-2 font-semibold text-paypal-primary transition-colors hover:bg-paypal-background">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="confirmar-monto"
+                        class="rounded-full bg-paypal-primary px-6 py-2 font-semibold text-white transition-colors hover:bg-paypal-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paypal-primary">
+                        Abonar
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- ================= MODAL ELIMINAR ================= -->
+        <dialog id="modal-eliminar" aria-labelledby="modal-eliminar-titulo"
+            class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[var(--paypal-gray-border-soft)] bg-paypal-surface p-6 text-paypal-text shadow-xl backdrop:bg-black/50">
+            <form id="form-eliminar" class="flex flex-col gap-4">
+                <h2 id="modal-eliminar-titulo" class="m-0 text-xl font-bold text-[var(--paypal-blue-dark)]"></h2>
+                <p id="eliminar-detalle" class="m-0 text-sm leading-relaxed text-paypal-muted"></p>
+                <div class="flex justify-end gap-3">
+                    <button type="button" data-cerrar="modal-eliminar"
+                        class="rounded-full border border-[var(--paypal-gray-border)] bg-transparent px-4 py-2 text-sm font-bold text-[var(--paypal-text-dark)] transition-colors hover:bg-[var(--paypal-surface-hover)]">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-bloquear-cuenta">Eliminar</button>
+                </div>
+            </form>
+        </dialog>
+    </body>
+</html>
