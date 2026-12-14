@@ -15,6 +15,7 @@ import {
 
 const profilePhoto = document.querySelector("#profile-photo");
 const changePhotoButton = document.querySelector("#change-photo");
+const changePasswordButton = document.querySelector("#change-password");
 const profileName = document.querySelector("#dashboard-user-name");
 const profileEmail = document.querySelector("#profile-email");
 const profilePhone = document.querySelector("#profile-phone");
@@ -39,6 +40,7 @@ let currentAccounts = [];
 iniciarMenuNavbar();
 
 changePhotoButton.addEventListener("click", openPhotoEditModal);
+changePasswordButton.addEventListener("click", openChangePasswordModal);
 
 function readSession() {
     const storedSession = sessionStorage.getItem(SESSION_KEY);
@@ -544,6 +546,108 @@ async function openUserEditModal(field) {
             icon: "success",
             title: "Dato actualizado",
             text: "El cambio se guardó correctamente.",
+            confirmButtonText: "Listo",
+        });
+    }
+}
+
+async function openChangePasswordModal() {
+    if (
+        !currentUser ||
+        typeof currentUser.contrasena !== "string" ||
+        !currentUser.contrasena
+    ) {
+        await Swal.fire({
+            ...estiloPaypal,
+            icon: "error",
+            title: "No se pudo cargar el perfil",
+            text: "Intenta de nuevo antes de cambiar tu contraseña.",
+        });
+        return;
+    }
+
+    const currentPassword = createModalField(
+        "Contraseña actual",
+        "password",
+        "",
+        { autocomplete: "current-password" },
+    );
+    const newPassword = createModalField(
+        "Nueva contraseña",
+        "password",
+        "",
+        { autocomplete: "new-password" },
+    );
+    const confirmPassword = createModalField(
+        "Confirmar nueva contraseña",
+        "password",
+        "",
+        { autocomplete: "new-password" },
+    );
+    const content = createModalContent();
+    content.append(
+        currentPassword.wrapper,
+        newPassword.wrapper,
+        confirmPassword.wrapper,
+    );
+    appendModalText(
+        content,
+        "Usa al menos 8 caracteres, con mayúscula, minúscula, número y símbolo.",
+    );
+
+    const result = await openEditModal(
+        "Cambiar contraseña",
+        content,
+        async () => {
+            const currentValue = currentPassword.input.value;
+            const newValue = newPassword.input.value;
+            const confirmationValue = confirmPassword.input.value;
+
+            if (currentValue !== currentUser.contrasena) {
+                Swal.showValidationMessage("La contraseña actual no es correcta.");
+                return false;
+            }
+            if (
+                !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(
+                    newValue,
+                )
+            ) {
+                Swal.showValidationMessage(
+                    "La nueva contraseña no cumple los requisitos indicados.",
+                );
+                return false;
+            }
+            if (newValue === currentValue) {
+                Swal.showValidationMessage(
+                    "La nueva contraseña debe ser diferente a la actual.",
+                );
+                return false;
+            }
+            if (newValue !== confirmationValue) {
+                Swal.showValidationMessage("Las contraseñas nuevas no coinciden.");
+                return false;
+            }
+
+            try {
+                await saveUserChanges({ contrasena: newValue });
+                return true;
+            } catch (error) {
+                console.error("No se pudo cambiar la contraseña.", error);
+                Swal.showValidationMessage(
+                    "No se pudo guardar la nueva contraseña. Inténtalo nuevamente.",
+                );
+                return false;
+            }
+        },
+        () => currentPassword.input.focus(),
+    );
+
+    if (result.isConfirmed) {
+        await Swal.fire({
+            ...estiloPaypal,
+            icon: "success",
+            title: "Contraseña actualizada",
+            text: "La nueva contraseña quedó guardada.",
             confirmButtonText: "Listo",
         });
     }

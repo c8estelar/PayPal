@@ -76,7 +76,7 @@
         <div class="mx-auto grid w-full max-w-[74rem] grid-cols-1 gap-8 xl:grid-cols-2 xl:gap-12">
             <div class="order-1 flex min-w-0 flex-col gap-8 xl:col-start-1 xl:row-start-1">
                 <section aria-labelledby="profile-title"
-                    class="w-full max-w-[32rem] self-start overflow-hidden rounded-t-2xl rounded-b-[1.75rem] bg-[var(--paypal-white)] shadow-sm">
+                    class="w-full self-start overflow-hidden rounded-t-2xl rounded-b-[1.75rem] bg-[var(--paypal-white)] shadow-sm">
                 <div class="h-44 bg-[var(--paypal-blue-dark)] px-6 pt-7 sm:px-8 sm:pt-8">
                     <div
                         class="flex items-center justify-between gap-3 text-xs font-semibold text-[var(--paypal-nav-text)] sm:text-base">
@@ -111,7 +111,7 @@
                 </div>
                 </section>
 
-                <section aria-labelledby="account-options-title">
+                <section aria-labelledby="account-options-title" class="w-full self-start">
                     <h2 id="account-options-title"
                         class="mb-4 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
                         Opciones de cuenta
@@ -171,7 +171,7 @@
                             </div>
                         </dl>
 
-                        <button type="button"
+                        <button id="change-password" type="button"
                             class="flex min-h-24 w-full items-center gap-4 rounded-2xl border border-[var(--paypal-gray-border)] px-6 py-5 text-left text-base text-[var(--paypal-black)] transition-colors hover:bg-[var(--paypal-gray-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--paypal-blue-primary)]">
                             <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6 shrink-0" fill="none"
                                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
