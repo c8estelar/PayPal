@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad | PayPal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <script type="module" src="../assets/js/historial.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+</head>
+
+<body class="m-0 bg-paypal-surface font-body text-paypal-text">
+    <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
+    <header class="dashboard-navbar">
+        <div class="dashboard-navbar-inner">
+            <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+
+            <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
+                <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
+
+                <div class="dashboard-nav-dropdown">
+                    <button type="button" aria-haspopup="true" class="dashboard-nav-link dashboard-nav-dropdown-button">
+                        Cuenta
+                        <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow"
+                            aria-hidden="true"></span>
+                    </button>
+                    <div class="dashboard-nav-dropdown-menu">
+                        <ul class="dashboard-nav-dropdown-list">
+                            <li>
+                                <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link"
+                                    data-nav-cuenta="ahorros">Cuenta ahorro</a>
+                            </li>
+                            <li>
+                                <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link"
+                                    data-nav-cuenta="corriente">Cuenta corriente</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="./dashboard.html#dashboard-quick-access" class="dashboard-nav-link">Enviar y solicitar</a>
+                <a href="./dashboard.html#dashboard-accounts" class="dashboard-nav-link">Cartera</a>
+                <a href="./historial.html" aria-current="page" class="dashboard-nav-link">Movimientos</a>
+                <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank"
+                    rel="noopener noreferrer">Ayuda</a>
+            </nav>
+
+            <div class="dashboard-nav-actions">
+                <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente"
+                    aria-disabled="true" class="dashboard-nav-icon">
+                    <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="dashboard-nav-icon">
+                    <a href="./perfil.html" class="dashboard-nav-icon" aria-label="Perfil">
+                        <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                    </a>
+                </button>
+                <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú"
+                    aria-expanded="false" aria-controls="dashboard-nav-links">
+                    <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= CONTENIDO ================= -->
+    <main class="mx-auto w-full max-w-[56rem] px-4 py-8 lg:py-10">
+        <form id="historial-filtros" role="search" class="mb-8 flex flex-col gap-4">
+            <div class="flex items-center gap-2">
+                <div class="relative flex-1">
+                    <img src="../assets/img/buscar.svg" alt=""
+                        class="pointer-events-none absolute left-6 top-1/2 h-5 w-5 -translate-y-1/2">
+                    <label for="historial-buscar" class="sr-only">Buscar movimientos</label>
+                    <input type="search" id="historial-buscar" name="buscar" placeholder="Buscar por descripción"
+                        class="h-16 w-full rounded-full border border-paypal-muted bg-paypal-surface pl-14 pr-6 text-lg text-paypal-text outline-none transition-colors placeholder:text-paypal-muted hover:border-paypal-text focus:border-paypal-primary focus:ring-1 focus:ring-paypal-primary">
+                </div>
+                <button type="button" id="historial-toggle-filtros" aria-label="Mostrar filtros" aria-expanded="false"
+                    aria-controls="historial-panel-filtros"
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paypal-background transition-colors hover:bg-[#e6ecf2] aria-expanded:bg-[#d1f1ff]">
+                    <img src="../assets/img/filtros.svg" alt="" class="h-5 w-5">
+                </button>
+            </div>
+            <div id="historial-panel-filtros" hidden>
+                <div class="flex flex-col gap-4">
+                    <p class="m-0 text-base text-paypal-text">Filtrar por</p>
+                    <div class="flex flex-wrap gap-2">
+                        <div class="relative">
+                            <label for="historial-tipo" class="sr-only">Tipo de movimiento</label>
+                            <select id="historial-tipo" name="tipo"
+                                class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary">
+                                <option value="">Todos los tipos</option>
+                                <option value="deposito">Depósitos</option>
+                                <option value="retiro">Retiros</option>
+                                <option value="transferencia">Transferencias</option>
+                            </select>
+                            <img src="../assets/img/flecha-abajo.svg" alt=""
+                                class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2">
+                        </div>
+                        <div class="relative">
+                            <label for="historial-cuenta" class="sr-only">Cuenta</label>
+                            <select id="historial-cuenta" name="cuenta"
+                                class="h-11 cursor-pointer appearance-none rounded-full border-0 bg-[#d1f1ff] pl-4 pr-10 text-sm font-semibold text-paypal-navy outline-none transition-colors hover:bg-[#b8e6fb] focus-visible:ring-2 focus-visible:ring-paypal-primary">
+                                <option value="">Todas las cuentas</option>
+                                <option value="ahorros">Cuenta de ahorros</option>
+                                <option value="corriente">Cuenta corriente</option>
+                            </select>
+                            <img src="../assets/img/flecha-abajo.svg" alt=""
+                                class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <section aria-labelledby="historial-titulo">
+            <h2 id="historial-titulo" class="m-0 mb-3 text-sm font-semibold text-paypal-muted">Completados</h2>
+            <ul id="historial-lista" class="m-0 list-none divide-y divide-paypal-border p-0">
+            </ul>
+
+            <div id="historial-vacio" hidden>
+                <div class="flex flex-col items-center gap-1 px-6 py-16 text-center">
+                    <p class="m-0 font-display text-2xl font-normal text-paypal-navy">Sin transacciones todavía.</p>
+                    <p class="m-0 text-base text-paypal-navy">¿Desea intentarlo de nuevo con otros filtros?</p>
+                </div>
+            </div>
+
+            <p id="historial-estado" class="sr-only" aria-live="polite"></p>
+        </section>
+        <nav aria-label="Paginación de movimientos" class="mt-6 flex items-center justify-between gap-4">
+            <p id="historial-pagina-info" class="m-0 text-sm text-paypal-muted"></p>
+            <div class="flex items-center gap-2">
+                <button type="button" id="historial-anterior"
+                    class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-primary transition-colors hover:bg-paypal-background disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted">Anterior</button>
+                <button type="button" id="historial-siguiente"
+                    class="rounded-full border border-paypal-primary px-4 py-2 text-sm font-semibold text-paypal-primary transition-colors hover:bg-paypal-background disabled:pointer-events-none disabled:border-paypal-border disabled:text-paypal-muted">Siguiente</button>
+            </div>
+        </nav>
+    </main>
+    <footer class="dashboard-footer">
+        <div class="dashboard-footer-inner dashboard-footer-top">
+            <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
+                <img src="../assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+            </a>
+            <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
+                <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                <a href="https://www.paypal.com/smarthelp/contact-us" target="_blank"
+                    rel="noopener noreferrer">Contactar</a>
+                <a href="https://www.paypal.com/webapps/mpp/paypal-safety-and-security" target="_blank"
+                    rel="noopener noreferrer">Seguridad</a>
+            </nav>
+        </div>
+        <div class="dashboard-footer-bottom">
+            <div class="dashboard-footer-inner">
+                <div class="dashboard-footer-meta">
+                    <p class="dashboard-footer-copyright">©1999–2026 PayPal, Inc. Todos los derechos reservados.</p>
+                    <nav class="dashboard-footer-links dashboard-footer-legal-links"
+                        aria-label="Privacidad y condiciones legales">
+                        <a href="https://www.paypal.com/privacy-center" target="_blank"
+                            rel="noopener noreferrer">Privacidad</a>
+                        <a href="https://www.paypal.com/myaccount/privacy/cookiePrefs" target="_blank"
+                            rel="noopener noreferrer">Cookies</a>
+                        <a href="https://www.paypal.com/webapps/mpp/ua/legalhub-full" target="_blank"
+                            rel="noopener noreferrer">Legal</a>
+                    </nav>
+                </div>
+                <p class="dashboard-footer-legal">PayPal Pte. Ltd. cuenta con licencia de la Autoridad Monetaria de
+                    Singapur como institución de pagos principal en virtud de la Ley de Servicios de Pago de 2019.</p>
+            </div>
+        </div>
+    </footer>
+    <template id="historial-fila">
+        <li class="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-paypal-background sm:px-5">
+            <div class="w-10 shrink-0 text-center">
+                <p data-mes class="m-0 text-xs font-semibold uppercase text-paypal-muted"></p>
+                <p data-dia class="m-0 text-lg font-semibold leading-tight text-paypal-text"></p>
+            </div>
+            <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paypal-background transition-colors group-hover:bg-paypal-surface">
+                <img data-icono src="" alt="" class="h-5 w-5">
+            </span>
+            <div class="min-w-0 flex-1">
+                <p data-detalle class="m-0 truncate text-sm font-semibold text-paypal-text"></p>
+                <p data-descripcion class="m-0 truncate text-xs text-paypal-muted"></p>
+
+            </div>
+            <!-- Entrada: agregar text-paypal-success. Salida: text-paypal-text -->
+            <p data-monto class="m-0 shrink-0 text-right text-sm font-semibold"></p>
+        </li>
+    </template>
+</body>
+
+</html>

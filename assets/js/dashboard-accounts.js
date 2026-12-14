@@ -56,7 +56,7 @@ export function iniciarMenuNavbar() {
     });
 }
 
-function renderNavCuentas(cuentas) {
+export function renderNavCuentas(cuentas) {
     if (!cuentas) return;
     navbarCuentas.forEach((cuentaNav) => {
         const tipoCuenta = cuentaNav.dataset.navCuenta;

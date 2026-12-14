@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <script type="module" src="../assets/js/perfil.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+    <title>PayPal Configuración</title>
+
+</head>
+
+<body class="m-0 bg-[var(--paypal-bg-alt)] font-body text-paypal-text">
+    <!-- ================= NAVBAR (mismo diseño que dashboard.html, estilos en dashboard.css) ================= -->
+    <header class="dashboard-navbar">
+        <div class="dashboard-navbar-inner">
+            <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+
+            <nav id="dashboard-nav-links" class="dashboard-navbar-links" aria-label="Navegación principal">
+                <a href="./dashboard.html" class="dashboard-nav-link">Inicio</a>
+
+                <div class="dashboard-nav-dropdown">
+                    <button type="button" aria-haspopup="true"
+                        class="dashboard-nav-link dashboard-nav-dropdown-button">
+                        Cuenta
+                        <span class="dashboard-icon dashboard-icon--arrow dashboard-nav-arrow"
+                            aria-hidden="true"></span>
+                    </button>
+                    <div class="dashboard-nav-dropdown-menu">
+                        <ul class="dashboard-nav-dropdown-list">
+                            <li>
+                                <a href="./cuenta.html?tipo=ahorros" class="dashboard-nav-dropdown-link"
+                                    data-nav-cuenta="ahorros">Cuenta ahorro</a>
+                            </li>
+                            <li>
+                                <a href="./cuenta.html?tipo=corriente" class="dashboard-nav-dropdown-link"
+                                    data-nav-cuenta="corriente">Cuenta corriente</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="./dashboard.html#dashboard-quick-access" class="dashboard-nav-link">Enviar y solicitar</a>
+                <a href="./dashboard.html#dashboard-accounts" class="dashboard-nav-link">Cartera</a>
+                <a href="./historial.html" class="dashboard-nav-link">Movimientos</a>
+                <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank"
+                    rel="noopener noreferrer">Ayuda</a>
+            </nav>
+
+            <div class="dashboard-nav-actions">
+                <button type="button" aria-label="Notificaciones (próximamente)" title="Próximamente"
+                    aria-disabled="true" class="dashboard-nav-icon">
+                    <span class="dashboard-icon dashboard-icon--bell" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="dashboard-nav-icon">
+                    <a href="./perfil.html" class="dashboard-nav-icon" aria-label="Perfil">
+                        <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                    </a>
+                </button>
+                <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú"
+                    aria-expanded="false" aria-controls="dashboard-nav-links">
+                    <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="bg-[var(--paypal-bg-alt)] py-8 sm:px-6 lg:px-6 lg:py-12">
+        <p id="profile-data-status" class="sr-only" role="status" aria-live="polite"></p>
+        <div class="mx-auto grid w-full max-w-[74rem] grid-cols-1 gap-8 xl:grid-cols-2 xl:gap-12">
+            <div class="order-1 flex min-w-0 flex-col gap-8 xl:col-start-1 xl:row-start-1">
+                <section aria-labelledby="profile-title"
+                    class="w-full max-w-[32rem] self-start overflow-hidden rounded-t-2xl rounded-b-[1.75rem] bg-[var(--paypal-white)] shadow-sm">
+                <div class="h-44 bg-[var(--paypal-blue-dark)] px-6 pt-7 sm:px-8 sm:pt-8">
+                    <div
+                        class="flex items-center justify-between gap-3 text-xs font-semibold text-[var(--paypal-nav-text)] sm:text-base">
+                        <h1 id="profile-title" class="m-0 text-inherit">Perfil</h1>
+                        <p class="m-0 text-right">Se unió en <span id="profile-joined-year">—</span></p>
+                    </div>
+                </div>
+
+                <!--imagen del perfil del usuario-->
+                <div class="relative px-5 pb-7 pt-20 sm:pl-5 sm:pr-8 sm:pt-20">
+                    <div class="absolute -top-14 left-5 z-10 h-[6.5rem] w-[6.5rem] sm:left-8">
+                        <div class="grid h-full w-full place-items-center overflow-hidden rounded-full bg-[var(--paypal-white)] p-1">
+                            <img id="profile-photo" src="../assets/img/userPerfil.svg" alt="Foto de perfil"
+                                class="h-full w-full rounded-full object-cover">
+                        </div>
+                        <button id="change-photo" type="button" aria-label="Cambiar foto de perfil"
+                            class="absolute bottom-0 right-0 grid h-7 w-7 place-items-center rounded-full bg-[var(--paypal-gray-bg)] shadow-sm">
+                            <img src="../assets/img/pencilPerfil.svg" alt="" class="h-5 w-5">
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <p
+                            class="m-0 min-w-0 break-words text-2xl font-black tracking-tight text-[var(--paypal-black)] xl:text-[1.8rem]">
+                            <span id="dashboard-user-name"></span>
+                        </p>
+                        <button id="edit-profile-name" data-edit-field="nombre" type="button" aria-label="Editar nombre" title="Editar nombre"
+                            class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--paypal-gray-bg)] ml-auto">
+                            <img src="../assets/img/pencilPerfil.svg" alt="" class="h-5 w-5">
+                        </button>
+                    </div>
+                </div>
+                </section>
+
+                <section aria-labelledby="account-options-title">
+                    <h2 id="account-options-title"
+                        class="mb-4 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
+                        Opciones de cuenta
+                    </h2>
+                    <div class="space-y-4 rounded-[1.75rem] bg-[var(--paypal-white)] p-4 sm:p-5">
+                        <label class="relative block rounded-xl border border-[var(--paypal-gray-border)] px-3 py-2">
+                            <span class="block text-sm text-[var(--paypal-gray-muted)]">Idioma <img src="../assets/img/arrowDown.svg" alt="flecha down" class="h-4 w-3 mx-2 ml-auto"></span>
+                            <select id="profile-language"
+                                class="w-full appearance-none bg-transparent pr-8 text-base text-[var(--paypal-black)] focus:outline-none">
+                                <option value="es">Español</option>
+                                <option value="en">English</option>
+                            </select>
+                            
+                        </label>
+
+                        <label class="relative block rounded-xl border border-[var(--paypal-gray-border)] px-3 py-2">
+                            <span class="block text-sm text-[var(--paypal-gray-muted)]">Zona horaria <img src="../assets/img/arrowDown.svg" alt="flecha down" class="h-4 w-3 mx-2 ml-auto"></span>
+                            <select id="profile-time-zone"
+                                class="w-full appearance-none bg-transparent pr-8 text-base text-[var(--paypal-black)] focus:outline-none">
+                                <option value="America/Los_Angeles">(GMT-08:00) hora del Pacífico (Los Ángeles)</option>
+                                <option value="America/Bogota">(GMT-05:00) hora de Colombia</option>
+                            </select>
+                        </label>
+
+                        <dl class="space-y-3 px-1 py-1">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <dt class="text-sm text-[var(--paypal-gray-muted)]">Nacionalidad</dt>
+                                    <dd id="profile-nationality" class="m-0 mt-1 text-base text-[var(--paypal-black)]">Cargando…</dd>
+                                </div>
+                            </div>
+                            <div>
+                                <dt class="text-sm text-[var(--paypal-gray-muted)]">ID de usuario</dt>
+                                <dd id="profile-user-id" class="m-0 mt-1 break-all text-base text-[var(--paypal-black)]">Cargando…</dd>
+                            </div>
+                            <div class="flex items-end justify-between gap-4">
+                                <div>
+                                    <dt class="text-sm text-[var(--paypal-gray-muted)]">Identificación nacional</dt>
+                                    <dd id="profile-document" class="m-0 mt-1 text-base text-[var(--paypal-black)]">Cargando…</dd>
+                                </div>
+                                <button id="edit-profile-document" data-edit-field="documento" type="button" aria-label="Editar identificación nacional"
+                                    title="Editar identificación nacional"
+                                    class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--paypal-gray-bg)]">
+                                    <img src="../assets/img/pencilPerfil.svg" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                            <div class="flex items-end justify-between gap-4">
+                                <div>
+                                    <dt class="text-sm text-[var(--paypal-gray-muted)]">Fecha de nacimiento</dt>
+                                    <dd id="profile-birth-date" class="m-0 mt-1 text-base text-[var(--paypal-black)]">Cargando…</dd>
+                                </div>
+                                <button id="edit-profile-birth-date" data-edit-field="fechaNacimiento" type="button" aria-label="Editar fecha de nacimiento"
+                                    title="Editar fecha de nacimiento"
+                                    class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--paypal-gray-bg)]">
+                                    <img src="../assets/img/pencilPerfil.svg" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </dl>
+
+                        <button type="button"
+                            class="flex min-h-24 w-full items-center gap-4 rounded-2xl border border-[var(--paypal-gray-border)] px-6 py-5 text-left text-base text-[var(--paypal-black)] transition-colors hover:bg-[var(--paypal-gray-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--paypal-blue-primary)]">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6 shrink-0" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="4" y="10" width="16" height="11" rx="2" />
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                                <circle cx="12" cy="15" r="1" />
+                                <path d="M12 16v2" />
+                            </svg>
+                            <span>Cambiar contraseña</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div aria-label="Datos de contacto" class="order-2 space-y-8 xl:col-start-2 xl:row-start-1">
+                <section aria-labelledby="emails-title">
+                    <div class="mb-6 flex items-center justify-between gap-4">
+                        <h2 id="emails-title" class="m-0 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
+                            Correos electrónicos
+                        </h2>
+                        
+                    </div>
+                    <div class="flex min-h-24 items-center gap-4 rounded-[1.75rem] bg-[var(--paypal-white)] px-5 py-4 sm:px-6">
+                        <img src="../assets/img/mailPerfil.svg" alt="icono correo" class="h-6 w-6 shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <span class="rounded-full bg-[var(--paypal-gray-border)] px-1.5 py-0.5 text-sm font-semibold">
+                                Principal
+                            </span>
+                            <p id="profile-email" class="m-0 mt-1 truncate text-base text-[var(--paypal-black)]">Cargando correo…</p>
+                        </div>
+                        <button id="edit-profile-email" data-edit-field="email" type="button" aria-label="Editar correo electrónico"
+                            title="Editar correo electrónico"
+                            class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--paypal-gray-bg)]">
+                            <img src="../assets/img/pencilPerfil.svg" alt="" class="h-5 w-5">
+                        </button>
+                    </div>
+                </section>
+
+                <section aria-labelledby="phones-title">
+                    <div class="mb-6 flex items-center justify-between gap-4">
+                        <h2 id="phones-title" class="m-0 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
+                            Números de teléfono
+                        </h2>
+                        
+                    </div>
+                    <div class="flex min-h-24 items-center gap-4 rounded-[1.75rem] bg-[var(--paypal-white)] px-5 py-4 sm:px-6">
+                        <img src="../assets/img/telephonePerfil.svg" alt="telefonito" class="h-7 w-7 shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <span class="rounded-full bg-[var(--paypal-gray-border)] px-1.5 py-0.5 text-sm font-semibold">
+                                Principal
+                            </span>
+                            <p id="profile-phone" class="m-0 mt-1 text-base text-[var(--paypal-black)]">Cargando teléfono…</p>
+                            <p class="m-0 text-sm text-[var(--paypal-gray-muted)]">Móvil</p>
+                        </div>
+                        <button id="edit-profile-phone" data-edit-field="telefono" type="button" aria-label="Editar teléfono"
+                            title="Editar teléfono"
+                            class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--paypal-gray-bg)]">
+                            <img src="../assets/img/pencilPerfil.svg" alt="" class="h-5 w-5">
+                        </button>
+                    </div>
+                </section>
+
+                <section aria-labelledby="profile-accounts-title">
+                    <div class="mb-6 flex items-center justify-between gap-4">
+                        <h2 id="profile-accounts-title" class="m-0 text-2xl font-bold text-[var(--paypal-black)] sm:text-3xl">
+                            Cuentas
+                        </h2>
+                    </div>
+                    <div class="rounded-[1.75rem] bg-[var(--paypal-white)] px-5 py-2 sm:px-6">
+                        <ul id="profile-accounts-list" class="m-0 list-none divide-y divide-[var(--paypal-gray-border)] p-0"></ul>
+                        <p id="profile-accounts-status" class="m-0 py-5 text-sm text-[var(--paypal-gray-muted)]"
+                            role="status" aria-live="polite">Cargando cuentas…</p>
+                    </div>
+                    <template id="profile-account-template">
+                        <li class="flex min-w-0 items-center gap-3 py-4">
+                            <img src="../assets/img/bankPerfil.svg" alt="" class="h-6 w-6 shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <p data-account-name class="m-0 font-semibold text-[var(--paypal-black)]"></p>
+                                <p data-account-number class="m-0 text-sm text-[var(--paypal-gray-muted)]"></p>
+                                <p data-account-created class="m-0 text-xs text-[var(--paypal-gray-muted)]"></p>
+                            </div>
+                            <p data-account-balance class="m-0 shrink-0 text-right text-sm font-semibold text-[var(--paypal-black)]"></p>
+                            <button type="button" data-edit-account aria-label="Editar cuenta" title="Editar cuenta"
+                                class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--paypal-gray-bg)]">
+                                <img src="../assets/img/pencilPerfil.svg" alt="" class="h-5 w-5">
+                            </button>
+                        </li>
+                    </template>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="dashboard-footer">
+        <div class="dashboard-footer-inner dashboard-footer-top">
+            <a class="dashboard-footer-brand" href="./dashboard.html" aria-label="PayPal: volver al inicio">
+                <img src="../assets/img/loginLogo.svg" alt="PayPal" width="92" height="33">
+            </a>
+            <nav class="dashboard-footer-links" aria-label="Ayuda y soporte">
+                <a href="https://www.paypal.com/cshelp/personal" target="_blank" rel="noopener noreferrer">Ayuda</a>
+                <a href="https://www.paypal.com/smarthelp/contact-us" target="_blank"
+                    rel="noopener noreferrer">Contactar</a>
+                <a href="https://www.paypal.com/webapps/mpp/paypal-safety-and-security" target="_blank"
+                    rel="noopener noreferrer">Seguridad</a>
+            </nav>
+        </div>
+        <div class="dashboard-footer-bottom">
+            <div class="dashboard-footer-inner">
+                <div class="dashboard-footer-meta">
+                    <p class="dashboard-footer-copyright">©1999–2026 PayPal, Inc. Todos los derechos reservados.</p>
+                    <nav class="dashboard-footer-links dashboard-footer-legal-links"
+                        aria-label="Privacidad y condiciones legales">
+                        <a href="https://www.paypal.com/privacy-center" target="_blank"
+                            rel="noopener noreferrer">Privacidad</a>
+                        <a href="https://www.paypal.com/myaccount/privacy/cookiePrefs" target="_blank"
+                            rel="noopener noreferrer">Cookies</a>
+                        <a href="https://www.paypal.com/webapps/mpp/ua/legalhub-full" target="_blank"
+                            rel="noopener noreferrer">Legal</a>
+                    </nav>
+                </div>
+                <p class="dashboard-footer-legal">PayPal Pte. Ltd. cuenta con licencia de la Autoridad Monetaria de
+                    Singapur como institución de pagos principal en virtud de la Ley de Servicios de Pago de 2019.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
