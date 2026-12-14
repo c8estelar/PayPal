@@ -55,6 +55,20 @@
     --paypal-font-body: "Inter", Arial, sans-serif;
 }
 
+body[data-theme="dark"]{
+    color-scheme: dark;
+    --paypal-bg-alt: #0b1220;
+    --paypal-gray-bg: #111827;
+    --paypal-white: #1b2638;
+    --paypal-gray-border: #344158;
+    --paypal-gray-muted: #aab7ca;
+    --paypal-text-dark: #e5eaf2;
+}
+
+body[data-theme="dark"] .btn-paypal-primary {
+    color: #ffffff;
+}
+
 /* =========================================
    EJEMPLO DE APLICACIÓN BASE
    ========================================= */
