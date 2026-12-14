@@ -9,9 +9,9 @@ let porPagina = 10;
 let paginaActual = 1;
 let listaFiltrada = [];
 const iconos = {
-    deposito: "./assets/img/depositar.svg",
-    retiro: "./assets/img/retirar.svg",
-    transferencia: "./assets/img/transferir.svg",
+    deposito: "../assets/img/depositar.svg",
+    retiro: "../assets/img/retirar.svg",
+    transferencia: "../assets/img/transferir.svg",
 };
 const etiquetas = {
     deposito: "Depósito",

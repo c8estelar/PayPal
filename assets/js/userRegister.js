@@ -102,5 +102,6 @@ export function createUserObject() {
         documento: userFields[3].value.trim(),
         telefono: userFields[4].value.trim(),
         contrasena: userFields[5].value,
+        fotoPerfil: null,
     };
 }

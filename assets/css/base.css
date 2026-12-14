@@ -31,6 +31,7 @@
      ========================================= */
     --paypal-white: #ffffff;
     --paypal-gray-bg: #f5f7fa; /* Fondo claro de secciones y tarjetas */
+    --paypal-bg-alt: #f0f2f9; /*Fondo sección perfil*/
     --paypal-gray-border: #cbd2d6; /* Bordes e inputs */
     --paypal-gray-muted: #687173; /* Texto secundario o deshabilitado */
     --paypal-text-dark: #2c2e2f; /* Texto principal de lectura */

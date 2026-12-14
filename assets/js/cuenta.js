@@ -29,9 +29,9 @@ const tablaUltimosMovimientos = document.getElementById(
 );
 const filaUltimosMovimientos = document.getElementById("movimiento-fila");
 const iconos = {
-    deposito: "./assets/img/depositar.svg",
-    retiro: "./assets/img/retirar.svg",
-    transferencia: "./assets/img/transferir.svg",
+    deposito: "../assets/img/depositar.svg",
+    retiro: "../assets/img/retirar.svg",
+    transferencia: "../assets/img/transferir.svg",
 };
 const etiquetas = {
     deposito: "Depósito",
@@ -44,8 +44,8 @@ const descripcionPorDefecto = {
     transferencia: "Transferencia entre cuentas",
 };
 const iconosCuenta = {
-    ahorros: "./assets/img/cerdito.svg",
-    corriente: "./assets/img/billetera.svg",
+    ahorros: "../assets/img/cerdito.svg",
+    corriente: "../assets/img/billetera.svg",
 };
 const CANDADO_BLOQUEAR_SRC = "./assets/img/iconos-Operaciones/candado-bloquear.svg";
 const CANDADO_DESBLOQUEAR_SRC = "./assets/img/iconos-Operaciones/candado-desbloquear.svg";

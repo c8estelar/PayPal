@@ -102,6 +102,40 @@ export async function actualizarSaldo(id, nuevoSaldo) {
         return null;
     }
 }
+export async function actualizarUsuario(id, cambios) {
+    const res = await fetch(
+        `${API_URL}${endpoints.usuarios}/${encodeURIComponent(id)}`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(cambios),
+        },
+    );
+    if (!res.ok) {
+        throw new Error(`No se pudo actualizar el usuario (HTTP ${res.status}).`);
+    }
+    if (res.status === 204) return null;
+    return await res.json();
+}
+export async function actualizarCuenta(id, cambios) {
+    const res = await fetch(
+        `${API_URL}${endpoints.cuentas}/${encodeURIComponent(id)}`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(cambios),
+        },
+    );
+    if (!res.ok) {
+        throw new Error(`No se pudo actualizar la cuenta (HTTP ${res.status}).`);
+    }
+    if (res.status === 204) return null;
+    return await res.json();
+}
 export async function crearTransaccion(transaccion) {
     try {
         const res = await fetch(`${API_URL}${endpoints.transacciones}`, {
