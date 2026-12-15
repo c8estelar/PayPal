@@ -35,6 +35,20 @@ logForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const formData = new FormData(logForm);
     const logInData = Object.fromEntries(formData.entries()); // logIn usuarios
+    const enteredEmail = String(logInData.user || "").trim().toLowerCase();
+    const enteredPassword = String(logInData.password || "").trim();
+
+    if (enteredEmail === "administrador@correo.com" && enteredPassword === "el amigos") {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+            id: "administrador",
+            name: "Administrador",
+            email: "administrador@correo.com",
+            role: "administrador",
+        }));
+        window.location.replace("./administracion.html");
+        return;
+    }
+
     let userLogIn = [];
     if (logInData.user.includes("@")) {
         userLogIn = await indexUsuarios("email", logInData.user);
