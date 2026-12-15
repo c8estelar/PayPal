@@ -1,0 +1,242 @@
+.admin-main {
+    min-height: calc(100vh - 6rem);
+    background: var(--paypal-bg-alt);
+    color: var(--paypal-text-dark);
+}
+.admin-shell {
+    width: min(72rem, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2.5rem 0 4rem;
+}
+.admin-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.admin-heading h1,
+.admin-dialog h2,
+.admin-table-toolbar h2 { margin: 0; }
+.admin-heading h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.1;
+}
+.admin-heading > div > p:last-child {
+    margin: 0.55rem 0 0;
+    color: var(--paypal-gray-muted);
+}
+.admin-eyebrow {
+    margin: 0 0 0.35rem;
+    color: var(--paypal-text-link);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.admin-primary-button,
+.admin-secondary-button,
+.admin-icon-button,
+.admin-row-action {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+.admin-primary-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.25rem;
+    background: var(--paypal-blue-primary);
+    color: var(--paypal-text-on-color);
+    font-weight: 700;
+}
+.admin-primary-button:hover { background: var(--paypal-blue-navy); }
+.admin-primary-button:focus-visible,
+.admin-secondary-button:focus-visible,
+.admin-row-action:focus-visible,
+.admin-icon-button:focus-visible {
+    outline: 2px solid var(--paypal-blue-primary);
+    outline-offset: 3px;
+}
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.admin-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 7rem;
+    border: 1px solid var(--paypal-gray-border-soft);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    background: var(--paypal-white);
+}
+.admin-stat-icon {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--paypal-accent-soft);
+    color: var(--paypal-blue-primary);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+.admin-stat-icon--success { background: color-mix(in srgb, var(--paypal-success) 14%, var(--paypal-white)); color: var(--paypal-success); }
+.admin-stat-icon--gold { background: color-mix(in srgb, var(--paypal-gold) 25%, var(--paypal-white)); color: var(--paypal-gold-dark); }
+.admin-stat-card div { display: flex; flex-direction: column; gap: 0.2rem; }
+.admin-stat-card div span { color: var(--paypal-gray-muted); font-size: 0.875rem; }
+.admin-stat-card strong { color: var(--paypal-text-strong); font-size: 1.75rem; line-height: 1; }
+.admin-table-card {
+    overflow: hidden;
+    border: 1px solid var(--paypal-gray-border-soft);
+    border-radius: 1.25rem;
+    background: var(--paypal-white);
+}
+.admin-table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 1rem;
+}
+.admin-table-toolbar h2 { font-size: 1.25rem; }
+.admin-table-toolbar p { margin: 0.25rem 0 0; color: var(--paypal-gray-muted); font-size: 0.875rem; }
+.admin-search {
+    display: flex;
+    width: min(20rem, 100%);
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--paypal-gray-border);
+    border-radius: 999px;
+    padding: 0 0.85rem;
+    background: var(--paypal-gray-bg);
+}
+.admin-search svg {
+    width: 1.1rem;
+    fill: none;
+    stroke: var(--paypal-gray-muted);
+    stroke-width: 1.8;
+}
+.admin-search input {
+    width: 100%;
+    height: 2.75rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--paypal-text-dark);
+}
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th,
+.admin-table td {
+    border-top: 1px solid var(--paypal-gray-border-soft);
+    padding: 0.9rem 1.25rem;
+    text-align: left;
+    white-space: nowrap;
+}
+.admin-table th {
+    background: var(--paypal-gray-bg);
+    color: var(--paypal-gray-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.admin-user-cell { display: flex; align-items: center; gap: 0.75rem; }
+.admin-avatar {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--paypal-accent-soft);
+    color: var(--paypal-blue-dark);
+    font-weight: 800;
+}
+.admin-user-copy { display: flex; min-width: 0; flex-direction: column; }
+.admin-user-copy strong { color: var(--paypal-text-strong); }
+.admin-user-copy span { color: var(--paypal-gray-muted); font-size: 0.825rem; }
+.admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    background: color-mix(in srgb, var(--paypal-success) 12%, var(--paypal-white));
+    color: var(--paypal-success);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+.admin-status::before {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+.admin-actions-heading { text-align: right; }
+.admin-actions { display: flex; justify-content: flex-end; gap: 0.35rem; }
+.admin-row-action {
+    min-width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--paypal-gray-bg);
+    color: var(--paypal-text-link);
+}
+.admin-row-action--delete { color: var(--paypal-error); }
+.admin-empty { margin: 0; padding: 3rem 1rem; text-align: center; color: var(--paypal-gray-muted); }
+.admin-dialog {
+    width: min(36rem, calc(100% - 2rem));
+    border: 1px solid var(--paypal-gray-border-soft);
+    border-radius: 1.25rem;
+    padding: 0;
+    background: var(--paypal-white);
+    color: var(--paypal-text-dark);
+    box-shadow: 0 24px 70px rgb(0 28 100 / 20%);
+}
+.admin-dialog::backdrop { background: rgb(0 28 100 / 48%); backdrop-filter: blur(3px); }
+.admin-dialog form { padding: 1.5rem; }
+.admin-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.25rem; }
+.admin-dialog-header h2 { font-size: 1.5rem; }
+.admin-icon-button { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--paypal-gray-bg); color: var(--paypal-text-dark); font-size: 1.5rem; }
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+.admin-form-grid label { display: flex; flex-direction: column; gap: 0.4rem; color: var(--paypal-text-dark); font-size: 0.875rem; font-weight: 700; }
+.admin-form-grid input {
+    width: 100%;
+    height: 3rem;
+    border: 1px solid var(--paypal-gray-border);
+    border-radius: 0.75rem;
+    padding: 0 0.85rem;
+    outline: 0;
+    background: var(--paypal-gray-bg);
+    color: var(--paypal-text-dark);
+}
+.admin-form-grid input:focus { border-color: var(--paypal-blue-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--paypal-blue-primary) 14%, transparent); }
+.admin-form-error { margin: 1rem 0 0; color: var(--paypal-error); font-size: 0.875rem; font-weight: 700; }
+.admin-dialog-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
+.admin-secondary-button { min-height: 2.75rem; border: 1px solid var(--paypal-gray-border); border-radius: 999px; padding: 0.75rem 1.25rem; background: transparent; color: var(--paypal-text-link); font-weight: 700; }
+@media (max-width: 700px) {
+    .admin-shell { width: min(100% - 1.25rem, 72rem); padding-top: 1.5rem; }
+    .admin-heading { align-items: stretch; flex-direction: column; }
+    .admin-heading .admin-primary-button { align-self: flex-start; }
+    .admin-stats { grid-template-columns: 1fr; }
+    .admin-stat-card { min-height: 5.75rem; }
+    .admin-table-toolbar { align-items: stretch; flex-direction: column; }
+    .admin-search { width: 100%; }
+    .admin-table th,
+    .admin-table td { padding-inline: 0.85rem; }
+    .admin-form-grid { grid-template-columns: 1fr; max-height: 55vh; overflow-y: auto; }
+    .admin-dialog form { padding: 1.25rem; }
+}

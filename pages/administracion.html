@@ -1,1 +1,327 @@
-<h1>Administración</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | PayPal</title>
+    <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="shortcut icon" href="../assets/img/paypal-svgrepo-com.svg" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <script src="../assets/js/tema.js"></script>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/administracion.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="dashboard-page m-0 font-body">
+    <header class="dashboard-navbar">
+        <div class="dashboard-navbar-inner">
+            <img src="../assets/img/Panel.svg" alt="PayPal" class="dashboard-navbar-brand">
+                <button type="button" id="theme-toggle" class="dashboard-nav-icon" title="Cambiar modo oscuro o claro">
+                    <span id="theme-toggle-icon">🌙</span>
+                </button>
+                <a href="./perfil.html" class="dashboard-nav-icon" title="Configuración de perfil" aria-label="Configuración de perfil">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                </a>
+                <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
+                <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="dashboard-nav-links">
+                    <span class="dashboard-icon dashboard-icon--menu" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-shell">
+            <section class="admin-heading" aria-labelledby="admin-title">
+                <div>
+                    <p class="admin-eyebrow">Centro de control</p>
+                    <h1 id="admin-title">Administración de usuarios</h1>
+                    <p>Gestiona los perfiles registrados en el sistema.</p>
+                </div>
+                <button type="button" id="add-user" class="admin-primary-button">
+                    <span aria-hidden="true">+</span> Nuevo usuario
+                </button>
+            </section>
+
+            <section class="admin-stats" aria-label="Resumen de usuarios">
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon" aria-hidden="true">◎</span>
+                    <div><span>Usuarios registrados</span><strong id="admin-total">0</strong></div>
+                </article>
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon admin-stat-icon--success" aria-hidden="true">✓</span>
+                    <div><span>Perfiles completos</span><strong id="admin-complete">0</strong></div>
+                </article>
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon admin-stat-icon--gold" aria-hidden="true">↗</span>
+                    <div><span>Registros recientes</span><strong id="admin-recent">0</strong></div>
+                </article>
+            </section>
+
+            <section class="admin-table-card" aria-labelledby="users-table-title">
+                <div class="admin-table-toolbar">
+                    <div>
+                        <h2 id="users-table-title">Usuarios</h2>
+                        <p id="admin-result-count">Cargando usuarios…</p>
+                    </div>
+                    <label class="admin-search">
+                        <span class="sr-only">Buscar usuario</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15A6.5 6.5 0 1 1 5 11.5a6.5 6.5 0 0 1 13 0Z"/></svg>
+                        <input id="admin-search" type="search" placeholder="Buscar por nombre, correo o documento">
+                    </label>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Usuario</th>
+                                <th scope="col">Documento</th>
+                                <th scope="col">Teléfono</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col" class="admin-actions-heading">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-body"></tbody>
+                    </table>
+                    <p id="admin-empty" class="admin-empty" hidden>No se encontraron usuarios.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="user-dialog" class="admin-dialog">
+        <form id="user-form">
+            <div class="admin-dialog-header">
+                <div><p class="admin-eyebrow">Datos del perfil</p><h2 id="dialog-title">Nuevo usuario</h2></div>
+                <button type="button" id="close-dialog" class="admin-icon-button" aria-label="Cerrar">×</button>
+            </div>
+            <input id="user-id" type="hidden">
+            <div class="admin-form-grid">
+                <label><span>Nombre completo</span><input id="user-name" type="text" autocomplete="name" required></label>
+                <label><span>Correo electrónico</span><input id="user-email" type="email" autocomplete="email" required></label>
+                <label><span>Documento</span><input id="user-document" type="text" inputmode="numeric" required></label>
+                <label><span>Teléfono</span><input id="user-phone" type="tel" inputmode="tel" required></label>
+                <label><span>Fecha de nacimiento</span><input id="user-birth-date" type="date" required></label>
+                <label><span id="password-label">Contraseña</span><input id="user-password" type="password" autocomplete="new-password" required></label>
+            </div>
+            <p id="admin-form-error" class="admin-form-error" role="alert" hidden></p>
+            <div class="admin-dialog-actions">
+                <button type="button" id="cancel-dialog" class="admin-secondary-button">Cancelar</button>
+                <button type="submit" id="save-user" class="admin-primary-button">Guardar usuario</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module">
+        import { API_URL, SESSION_KEY } from "../assets/js/config.js";
+
+        const storedSession = sessionStorage.getItem(SESSION_KEY);
+        const session = storedSession ? JSON.parse(storedSession) : null;
+        if (!session || session.role !== "administrador") {
+            window.location.replace("./login.html");
+            throw new Error("Acceso restringido.");
+        }
+
+        const body = document.getElementById("admin-users-body");
+        const search = document.getElementById("admin-search");
+        const empty = document.getElementById("admin-empty");
+        const resultCount = document.getElementById("admin-result-count");
+        const dialog = document.getElementById("user-dialog");
+        const form = document.getElementById("user-form");
+        const formError = document.getElementById("admin-form-error");
+        const passwordInput = document.getElementById("user-password");
+        let users = [];
+
+        async function request(path, options = {}) {
+            const response = await fetch(`${API_URL}${path}`, options);
+            if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
+            if (response.status === 204) return null;
+            return response.json();
+        }
+
+        function initials(name) {
+            return String(name || "?").trim().split(/\s+/).slice(0, 2)
+                .map((part) => part[0]).join("").toUpperCase();
+        }
+
+        function renderUsers() {
+            const query = search.value.trim().toLowerCase();
+            const filtered = users.filter((user) => [user.nombre, user.email, user.documento, user.telefono]
+                .some((value) => String(value || "").toLowerCase().includes(query)));
+
+            body.replaceChildren();
+            filtered.forEach((user) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td><div class="admin-user-cell"><span class="admin-avatar"></span><span class="admin-user-copy"><strong></strong><span></span></span></div></td>
+                    <td></td><td></td><td><span class="admin-status">Activo</span></td>
+                    <td><div class="admin-actions">
+                        <button type="button" class="admin-row-action" data-action="edit" title="Editar usuario" aria-label="Editar usuario">✎</button>
+                        <button type="button" class="admin-row-action admin-row-action--delete" data-action="delete" title="Eliminar usuario" aria-label="Eliminar usuario">⌫</button>
+                    </div></td>`;
+                row.querySelector(".admin-avatar").textContent = initials(user.nombre);
+                row.querySelector(".admin-user-copy strong").textContent = user.nombre || "Sin nombre";
+                row.querySelector(".admin-user-copy span").textContent = user.email || "Sin correo";
+                row.children[1].textContent = user.documento || "—";
+                row.children[2].textContent = user.telefono || "—";
+                row.dataset.userId = user.id;
+                body.appendChild(row);
+            });
+
+            empty.hidden = filtered.length !== 0;
+            resultCount.textContent = `${filtered.length} usuario${filtered.length === 1 ? "" : "s"} encontrado${filtered.length === 1 ? "" : "s"}`;
+        }
+
+        function updateStats() {
+            document.getElementById("admin-total").textContent = users.length;
+            document.getElementById("admin-complete").textContent = users.filter((user) =>
+                user.nombre && user.email && user.documento && user.telefono
+            ).length;
+        }
+
+        async function loadUsers() {
+            resultCount.textContent = "Cargando usuarios…";
+            try {
+                users = await request("/usuarios");
+                if (!Array.isArray(users)) users = [];
+                updateStats();
+                renderUsers();
+            } catch (error) {
+                users = [];
+                renderUsers();
+                resultCount.textContent = "No se pudieron cargar los usuarios";
+            }
+        }
+
+        function openCreateDialog() {
+            form.reset();
+            document.getElementById("user-id").value = "";
+            document.getElementById("dialog-title").textContent = "Nuevo usuario";
+            document.getElementById("password-label").textContent = "Contraseña";
+            passwordInput.required = true;
+            formError.hidden = true;
+            dialog.showModal();
+        }
+
+        function openEditDialog(user) {
+            document.getElementById("user-id").value = user.id;
+            document.getElementById("user-name").value = user.nombre || "";
+            document.getElementById("user-email").value = user.email || "";
+            document.getElementById("user-document").value = user.documento || "";
+            document.getElementById("user-phone").value = user.telefono || "";
+            document.getElementById("user-birth-date").value = user.fechaNacimiento || "";
+            document.getElementById("dialog-title").textContent = "Editar usuario";
+            document.getElementById("password-label").textContent = "Nueva contraseña (opcional)";
+            passwordInput.value = "";
+            passwordInput.required = false;
+            formError.hidden = true;
+            dialog.showModal();
+        }
+
+        function closeDialog() {
+            if (dialog.open) dialog.close();
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const id = document.getElementById("user-id").value;
+            const values = {
+                nombre: document.getElementById("user-name").value.trim(),
+                email: document.getElementById("user-email").value.trim(),
+                documento: document.getElementById("user-document").value.trim(),
+                telefono: document.getElementById("user-phone").value.trim(),
+                fechaNacimiento: document.getElementById("user-birth-date").value,
+                contrasena: passwordInput.value,
+            };
+
+            if (!values.nombre || !values.email || !values.documento || !values.telefono || !values.fechaNacimiento) {
+                formError.textContent = "Completa todos los datos del usuario.";
+                formError.hidden = false;
+                return;
+            }
+
+            try {
+                if (id) {
+                    const changes = { ...values };
+                    if (!changes.contrasena) delete changes.contrasena;
+                    await request(`/usuarios/${encodeURIComponent(id)}`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(changes),
+                    });
+                } else {
+                    await request("/usuarios", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            id: typeof crypto?.randomUUID === "function"
+                                ? crypto.randomUUID()
+                                : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+                            ...values,
+                            fotoPerfil: null,
+                        }),
+                    });
+                }
+                closeDialog();
+                await loadUsers();
+                await Swal.fire({ icon: "success", title: id ? "Usuario actualizado" : "Usuario creado", confirmButtonText: "Aceptar", buttonsStyling: false });
+            } catch (error) {
+                formError.textContent = "No se pudo guardar el usuario.";
+                formError.hidden = false;
+            }
+        });
+
+        body.addEventListener("click", async (event) => {
+            const button = event.target.closest("[data-action]");
+            if (!button) return;
+            const user = users.find((item) => String(item.id) === String(button.closest("tr").dataset.userId));
+            if (!user) return;
+
+            if (button.dataset.action === "edit") {
+                openEditDialog(user);
+                return;
+            }
+
+            const confirmed = await Swal.fire({
+                icon: "warning",
+                title: "¿Eliminar usuario?",
+                text: `Se eliminará el perfil de ${user.nombre}.`,
+                showCancelButton: true,
+                confirmButtonText: "Sí, eliminar",
+                cancelButtonText: "Cancelar",
+                reverseButtons: true,
+                buttonsStyling: false,
+            });
+            if (!confirmed.isConfirmed) return;
+
+            try {
+                await request(`/usuarios/${encodeURIComponent(user.id)}`, { method: "DELETE" });
+                await loadUsers();
+                await Swal.fire({ icon: "success", title: "Usuario eliminado", confirmButtonText: "Aceptar", buttonsStyling: false });
+            } catch (error) {
+                await Swal.fire({ icon: "error", title: "No se pudo eliminar", confirmButtonText: "Entendido", buttonsStyling: false });
+            }
+        });
+
+        document.getElementById("add-user").addEventListener("click", openCreateDialog);
+        document.getElementById("close-dialog").addEventListener("click", closeDialog);
+        document.getElementById("cancel-dialog").addEventListener("click", closeDialog);
+        search.addEventListener("input", renderUsers);
+        document.getElementById("logout").addEventListener("click", () => {
+            sessionStorage.removeItem(SESSION_KEY);
+            window.location.replace("./login.html");
+        });
+
+        const header = document.querySelector(".dashboard-navbar");
+        const menu = document.querySelector(".dashboard-nav-toggle");
+        menu.addEventListener("click", () => {
+            const open = header.classList.toggle("menu-abierto");
+            menu.setAttribute("aria-expanded", String(open));
+        });
+
+        loadUsers();
+    </script>
+</body>
+</html>
