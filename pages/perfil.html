@@ -47,8 +47,8 @@
                     </div>
                 </div>
 
-                <a href="./dashboard.html#dashboard-quick-access" class="dashboard-nav-link">Enviar y solicitar</a>
-                <a href="./dashboard.html#dashboard-accounts" class="dashboard-nav-link">Cartera</a>
+                <a href="./simulador.html" class="dashboard-nav-link">Simulador</a>
+                <a href="./cartera.html" class="dashboard-nav-link">Cartera</a>
                 <a href="./historial.html" class="dashboard-nav-link">Movimientos</a>
                 <a href="https://www.paypal.com/cshelp/personal" class="dashboard-nav-link" target="_blank"
                     rel="noopener noreferrer">Ayuda</a>
@@ -58,11 +58,10 @@
                 <button type="button" id="theme-toggle" class="dashboard-nav-icon" title="cambiar modo oscuro o claro">
                     <span id="theme-toggle-icon">🌙</span>
                 </button>
-                <button type="button" class="dashboard-nav-icon">
-                    <a href="./perfil.html" class="dashboard-nav-icon" aria-label="Perfil">
-                        <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
-                    </a>
-                </button>
+                <a href="./perfil.html" class="dashboard-nav-icon" title="Configuración de perfil"
+                    aria-label="Configuración de perfil" aria-current="page">
+                    <span class="dashboard-icon dashboard-icon--settings" aria-hidden="true"></span>
+                </a>
                 <button type="button" id="logout" class="dashboard-nav-logout">Cerrar sesión</button>
                 <button type="button" class="dashboard-nav-icon dashboard-nav-toggle" aria-label="Abrir menú"
                     aria-expanded="false" aria-controls="dashboard-nav-links">
@@ -86,7 +85,6 @@
                     </div>
                 </div>
 
-                <!--imagen del perfil del usuario-->
                 <div class="relative px-5 pb-7 pt-20 sm:pl-5 sm:pr-8 sm:pt-20">
                     <div class="absolute -top-14 left-5 z-10 h-[6.5rem] w-[6.5rem] sm:left-8">
                         <div class="grid h-full w-full place-items-center overflow-hidden rounded-full bg-[var(--paypal-white)] p-1">

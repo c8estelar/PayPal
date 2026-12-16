@@ -4,7 +4,7 @@ import {
     indexCuentas,
     indexUsuarios,
 } from "./api.js";
-import { estiloPaypal } from "./Alerts.js";
+import { estiloPaypal, logoutAlert } from "./Alerts.js";
 import { SESSION_KEY } from "./config.js";
 import {
     accountTypes,
@@ -41,6 +41,7 @@ iniciarMenuNavbar();
 
 changePhotoButton.addEventListener("click", openPhotoEditModal);
 changePasswordButton.addEventListener("click", openChangePasswordModal);
+document.getElementById("logout")?.addEventListener("click", logoutAlert);
 
 function readSession() {
     const storedSession = sessionStorage.getItem(SESSION_KEY);
