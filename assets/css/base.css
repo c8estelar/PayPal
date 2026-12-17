@@ -166,8 +166,10 @@ h3 {
 }
 
 .btn-paypal-primary:hover {
-    border: 1px solid var(--paypal-blue-primary);
+    border: 1px solid var(--paypal-blue-primary);    
 }
+
+
 
 /* Botón bloquear cuenta */
 .btn-bloquear-cuenta {

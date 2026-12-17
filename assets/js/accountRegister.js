@@ -5,6 +5,7 @@ const accountNumberInput = document.getElementById("accountNumber");
 import { createUserObject } from "./userRegister.js";
 import { estiloPaypal } from "./Alerts.js";
 import { accountTypes } from "./dashboard-accounts.js";
+import { getNextAccountNumber } from "./account-number.js";
 
 let selectedAccount = null;
 
@@ -13,15 +14,6 @@ function generateUniqueId() {
         return crypto.randomUUID();
     }
     return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
-function getNextAccountNumber(accountType) {
-    const key = `accountNumber_${accountType}`;
-    const lastNumber = Number(localStorage.getItem(key) || "0");
-    const nextNumber = lastNumber + 1;
-
-    localStorage.setItem(key, String(nextNumber));
-    return nextNumber;
 }
 
 function updateAccountSelectionUI(account) {
@@ -88,7 +80,7 @@ export function createAccountObject(userId) {
         throw new Error("No se ha seleccionado un tipo de cuenta.");
     }
 
-    const accountNumber = getNextAccountNumber(selectedAccount);
+    const accountNumber = getNextAccountNumber();
     const accountLabel = accountTypes.get(selectedAccount);
 
     accountNumberInput.value = String(accountNumber);
