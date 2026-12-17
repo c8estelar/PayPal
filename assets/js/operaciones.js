@@ -151,7 +151,7 @@ export async function retirarSaldo(cuentaActual) {
     mostrarComprobante(Enviartransaccion, [cuentaActualizada], true)
     return cuentaActualizada
 }
-function armarDeposito(cuentaId,monto, moneda,  fecha, descripcion){
+function armarDeposito(cuentaId, monto, moneda,  fecha, descripcion){
     return {
         cuentaId : cuentaId,
         cuentaDestinoId : cuentaId,
